@@ -243,7 +243,7 @@ header>*+*,.row>*+*,.lvl>*+*,.gain>*+*,.prize>*+*,.tabs>*+*,main button.wide>*+*
 <pattern id="plaid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 11h44M11 0v44" stroke="#1f2f55" stroke-width="13" opacity=".42"/><path d="M0 30h44M30 0v44" stroke="#dca53a" stroke-width="3" opacity=".7"/></pattern>
 <pattern id="quilt" width="86" height="86" patternUnits="userSpaceOnUse"><path d="M0 0L86 86M86 0L0 86" stroke="#6d1526" stroke-width="5" opacity=".5"/><path d="M0 0L86 86M86 0L0 86" stroke="#f3b9a0" stroke-width="1.8" stroke-dasharray="7 6" opacity=".6"/></pattern></defs></svg>
 <div id="world" aria-hidden="true"></div>
-<header><span id="ver">v3.0.2</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
+<header><span id="ver">v3.0.3</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
 <div id="wrap">
 <div id="stage"><svg id="back" aria-hidden="true"></svg><main id="main"></main><svg id="front" aria-hidden="true"></svg></div>
 <section id="calc" tabindex="-1" aria-label="Calculator" hidden>
@@ -1416,7 +1416,7 @@ function record(save,q,ok,hint){
 /*GEN-END*/
 </script>
 <script>
-{
+(function(){
 // ---------- State (plain data, so it can be saved whole) ----------
 const KEY='accounting-practice-v1';
 const empty=save=>({save,quiz:null,confirm:false,home:false,code:'',check:null,tour:null});
@@ -1820,7 +1820,7 @@ function boot(d){S=(d&&d.save?d:null)||load()||S;S.tour=null;show()}
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
-}
+})();
 </script>
 </body>
 </html>
