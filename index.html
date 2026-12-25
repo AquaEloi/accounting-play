@@ -104,7 +104,7 @@ body[data-place=home] header{top:42px}
 /* my game */
 #mine{border:0;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px;color:var(--ink);background:var(--weave),#fbf2df;box-shadow:0 8px 0 #0004,0 18px 34px #0006}#mine::backdrop{background:#1a1230b8}
 .sheet{padding:18px 26px 22px;margin:7px;border:2px dashed #a32c45;border-radius:11px}.sheet h2{margin:10px 0 6px}.sheet p{margin:6px 0}.sheet .big{width:100%;min-height:54px;margin:8px 0 4px;font-size:19px;--btn:#ffd668;--btn2:#c98d2a}
-.sheet textarea{display:block;width:100%;margin:6px 0;padding:9px 11px;font:15px/1.4 Lexend,sans-serif;color:var(--ink);background:#fffdf6;border:2px solid #7d1f35;border-radius:8px;resize:vertical;overflow-wrap:anywhere}.sheet textarea:focus-visible{outline:3px solid #0a4fb3;outline-offset:2px}
+.sheet textarea{display:block;width:100%;margin:6px 0;padding:9px 11px;font:16px/1.4 Lexend,sans-serif;color:var(--ink);background:#fffdf6;border:2px solid #7d1f35;border-radius:8px;resize:vertical;overflow-wrap:anywhere}.sheet textarea:focus-visible{outline:3px solid #0a4fb3;outline-offset:2px}
 .sheet .small{min-height:0}.sheet hr{border:0;border-top:2px dashed #a32c4566;margin:18px 0 10px}
 /* sticker book */
 .bookbtn{background:none;box-shadow:none;border-radius:14px;padding:0;width:120px;line-height:0;flex:none;transition:transform .15s}.bookbtn::before{display:none}.bookbtn:active:not(:disabled):not(.term){box-shadow:none;transform:scale(.96)}
@@ -209,7 +209,7 @@ body[data-place=mint] #wrap,body[data-place=dunes] #wrap,body[data-place=oasis] 
 .hero h1{top:52px}
 header{padding:10px 12px;gap:8px}header button{min-height:44px;padding:8px 11px}
 .lvl.across{gap:8px;padding:0 10px 0 6px}.lvl.across .num{font-size:17px;padding:8px 9px 5px}.verdict{bottom:9%}.gain{font-size:18px}.gain span{font-size:15px}.verdict h2{margin-bottom:8px}#soundbtn{padding:8px 9px}.prog{margin-right:20px}.tag strong{font-size:19px}
-#calc,body[data-place=home] #calc{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;border-radius:18px 18px 0 0;padding:8px 14px 12px;z-index:4}
+#calc,body[data-place=home] #calc{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;border-radius:18px 18px 0 0;padding:8px 14px 12px;z-index:140}
 #cexp{min-height:18px;line-height:18px}#cout{font-size:21px;margin-bottom:4px}#keys{gap:6px}
 #keys button{min-height:44px}
 #book{padding:8px;gap:10px;justify-content:flex-start}
@@ -228,6 +228,9 @@ header{padding:10px 12px;gap:8px}header button{min-height:44px;padding:8px 11px}
 @supports(height:100dvh){.spread{--pw:min((100vw - 116px)/2,(100dvh - 190px)*4/3,640px)}@media(max-width:720px){.spread{--pw:min(100vw - 40px,(100dvh - 330px)*4/3)}}}
 #oops{position:relative;z-index:5;max-width:460px;margin:150px auto 40px;padding:20px 24px;border-radius:14px;background:#fbf2df;color:#2a1c22;box-shadow:0 6px 0 #0003}#oops h2{margin:0 0 8px}#oops small{color:#5c4a50;word-break:break-word}
 .actor.still{animation:rest 3.6s ease-in-out infinite!important;transform-origin:50% 100%}@keyframes rest{50%{transform:scaleY(1.018)}}@media(prefers-reduced-motion:reduce){.actor.still{animation:none!important}}
+html,body,main,button,input,textarea,.hero,#calc,#calc *,#tip,#book,#mine{touch-action:manipulation}
+button,#calc{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+header button{white-space:nowrap}
 dialog:not([open]){display:none}#mine.old[open]{display:block;position:fixed;z-index:200;left:0;right:0;top:12px;margin:0 auto;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 0 0 100vmax #1a1230b8}
 @supports not (overflow:clip){body{overflow-x:hidden}}
 @supports not (aspect-ratio:1){.land0::before{content:"";display:block;padding-top:75%}
@@ -243,7 +246,7 @@ header>*+*,.row>*+*,.lvl>*+*,.gain>*+*,.prize>*+*,.tabs>*+*,main button.wide>*+*
 <pattern id="plaid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 11h44M11 0v44" stroke="#1f2f55" stroke-width="13" opacity=".42"/><path d="M0 30h44M30 0v44" stroke="#dca53a" stroke-width="3" opacity=".7"/></pattern>
 <pattern id="quilt" width="86" height="86" patternUnits="userSpaceOnUse"><path d="M0 0L86 86M86 0L0 86" stroke="#6d1526" stroke-width="5" opacity=".5"/><path d="M0 0L86 86M86 0L0 86" stroke="#f3b9a0" stroke-width="1.8" stroke-dasharray="7 6" opacity=".6"/></pattern></defs></svg>
 <div id="world" aria-hidden="true"></div>
-<header><span id="ver">v3.0.3</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
+<header><span id="ver">v3.0.4</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
 <div id="wrap">
 <div id="stage"><svg id="back" aria-hidden="true"></svg><main id="main"></main><svg id="front" aria-hidden="true"></svg></div>
 <section id="calc" tabindex="-1" aria-label="Calculator" hidden>
@@ -1803,7 +1806,7 @@ function press(k){
 const NAMES={C:'Clear','⌫':'Backspace','÷':'Divide','×':'Multiply','−':'Subtract','+':'Add','=':'Equals','.':'Decimal point'};
 for(const k of['C','⌫','÷','×','7','8','9','−','4','5','6','+','1','2','3','=','0','.']){const b=btn(k,()=>press(k));if(NAMES[k])b.setAttribute('aria-label',NAMES[k]);if(k==='=')b.style.gridRow='span 2';if(k==='0')b.style.gridColumn='span 2';keys.append(b)}
 function fit(){document.body.style.paddingBottom=!calc.hidden&&matchMedia('(max-width:720px)').matches?calc.offsetHeight+16+'px':''}
-function toggle(){calc.hidden=!calc.hidden;if(calc.hidden)press('C');cbtn.setAttribute('aria-expanded',String(!calc.hidden));cbtn.textContent=calc.hidden?'Calculator':'Close calculator';const c2=document.getElementById('calc2');if(c2)c2.textContent=cbtn.textContent;fit();if(!calc.hidden)calc.focus({preventScroll:true})}
+function toggle(){calc.hidden=!calc.hidden;if(calc.hidden)press('C');cbtn.setAttribute('aria-expanded',String(!calc.hidden));const word=calc.hidden?'Calculator':'Close calculator',c2=document.getElementById('calc2');cbtn.textContent=!calc.hidden&&innerWidth<=720?'Close':word;cbtn.setAttribute('aria-label',word);if(c2)c2.textContent=word;fit();if(!calc.hidden)calc.focus({preventScroll:true})}
 cbtn.onclick=toggle;addEventListener('resize',fit);
 addEventListener('keydown',e=>{
   if(!bookEl.hidden||calc.hidden||e.ctrlKey||e.metaKey||e.altKey)return;
