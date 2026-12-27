@@ -43,6 +43,7 @@ td.num{text-align:right;font-weight:700}
 .ask{font-weight:700}main>.ask{font-size:19px}
 .side{display:inline-block;margin:4px 0 0;padding:3px 16px 1px;font:800 19px/1.5 Grandstander,sans-serif;color:#fff8e6;background:var(--weave),#a32c45;border-radius:7px;transform:rotate(-2deg);outline:1.6px dashed #ffe1c4;outline-offset:-4px;box-shadow:0 3px 0 #0003}
 .box{background:#fffaf0;border:2px dashed var(--edge);border-radius:12px;padding:4px 16px 12px;margin:18px 0}
+.eg{margin-bottom:2px}
 .box.good{background:#e7f0d2;border-color:#4c7350}.box.bad{background:#fbe2d6;border-color:#b8433a}
 .small{font-size:15px;color:#56404a}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
@@ -259,7 +260,7 @@ header>*+*,.row>*+*,.lvl>*+*,.gain>*+*,.prize>*+*,.tabs>*+*,main button.wide>*+*
 <pattern id="plaid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 11h44M11 0v44" stroke="#1f2f55" stroke-width="13" opacity=".42"/><path d="M0 30h44M30 0v44" stroke="#dca53a" stroke-width="3" opacity=".7"/></pattern>
 <pattern id="quilt" width="86" height="86" patternUnits="userSpaceOnUse"><path d="M0 0L86 86M86 0L0 86" stroke="#6d1526" stroke-width="5" opacity=".5"/><path d="M0 0L86 86M86 0L0 86" stroke="#f3b9a0" stroke-width="1.8" stroke-dasharray="7 6" opacity=".6"/></pattern></defs></svg>
 <div id="world" aria-hidden="true"></div>
-<header><span id="ver">v3.8</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
+<header><span id="ver">v4.0</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
 <div id="wrap">
 <div id="stage"><svg id="back" aria-hidden="true"></svg><main id="main"></main><svg id="front" aria-hidden="true"></svg></div>
 <section id="calc" tabindex="-1" aria-label="Calculator" hidden>
@@ -1442,17 +1443,255 @@ Object.assign(FLIPS,{
  reo:[['the stock you have','daily use','how many days it lasts','Stock ÷ daily use',['Stock × daily use','Stock − daily use','Daily use ÷ stock'],'Each day uses the same amount, so divide'],['daily use','delivery days','the amount used while waiting','Daily use × delivery days',['Daily use ÷ delivery days','Daily use + delivery days','Delivery days ÷ daily use'],'Each day of waiting uses the same amount, so multiply']],
  inv:[['inventory turnover','average inventory','cost of goods sold','Inventory turnover × average inventory',['Inventory turnover ÷ average inventory','Average inventory ÷ inventory turnover','Inventory turnover + average inventory'],'Average inventory was divided out, so multiply it back in'],['cost of goods sold','inventory turnover','average inventory','Cost of goods sold ÷ inventory turnover',['Cost of goods sold × inventory turnover','Inventory turnover ÷ cost of goods sold','Cost of goods sold − inventory turnover'],'Turnover is how many times that stock was sold, so divide by it']]
 });
+const metTerms=s=>{const t=termsOf(s),m=t.filter(x=>KNOWN[PAGE[x]]);return m.length?m:t};
 const three=l=>shuffle(l).slice(0,3),termsOf=s=>Object.keys(IDEAS).filter(t=>IDEAS[t][0]===s);
 for(const s of EVERY){
-  KINDS[s+'.def']={s,l:1,c:1,label:'pick the meaning',f(){const t=pick(termsOf(s)),[,m,mix]=IDEAS[t],a=pick(m);return{
+  KINDS[s+'.def']={s,l:1,c:1,label:'pick the meaning',f(){const t=pick(metTerms(s)),[,m,mix]=IDEAS[t],a=pick(m);return{
     ask:/s$/.test(t)&&!/loss$/.test(t)?`What are ${low(t)}?`:`What is ${/(loss|Bottleneck|Supplier|chain|point)$/.test(t)?'a ':''}${low(t)}?`,a,wrong:three(mix).map(x=>pick(IDEAS[x][1])),steps:[`${t}: ${low(a)}.`]}}};
-  KINDS[s+'.term']={s,l:1,c:1,label:'pick the term',f(){const t=pick(termsOf(s)),[,m,mix]=IDEAS[t],d=pick(m);return{
+  KINDS[s+'.term']={s,l:1,c:1,label:'pick the term',f(){const t=pick(metTerms(s)),[,m,mix]=IDEAS[t],d=pick(m);return{
     text:`${d}.`,ask:'What is this called?',a:t,wrong:three(mix),steps:[`${t}: ${low(d)}.`]}}};
   if(FILLS[s])KINDS[s+'.fill']={s,l:1,c:1,label:'complete the equation',f(){const[e,a,w]=pick(FILLS[s]);return{
-    text:e,ask:'What goes in the blank?',a:cap(a),wrong:w.map(cap),steps:[EQN[s]]}}};
+    text:e,topics:['fill'],ask:'What goes in the blank?',a:cap(a),wrong:w.map(cap),steps:[EQN[s]]}}};
   KINDS[s+'.flip']={s,l:2,c:1,label:'rearrange the equation',f(){const[x,y,z,a,w,why]=pick(FLIPS[s]);return{
-    text:`You know ${x} and ${y}.`,ask:`How do you find ${z}?`,a,wrong:w,steps:[`Start with: ${EQN[s]}`,`${why}: ${cap(z)} = ${low(a)}`]}}};
+    text:`You know ${x} and ${y}.`,topics:['flip'],ask:`How do you find ${z}?`,a,wrong:w,steps:[`Start with: ${EQN[s]}`,`${why}: ${cap(z)} = ${low(a)}`]}}};
 }
+
+// ---------- Real-life scenarios about the key terms ----------
+// per skill, three stages: name what is happening / decide what to do / work out what it means. [what happens, question, answer, wrong answers, why]
+const STORIES={
+rev:[[
+ ['At the end of the day, a lemonade stand counts everything customers paid for drinks. It hasn’t taken out any costs.','What did it count?','Revenue',['Net income','Gross profit','Equity'],'Revenue is all the money earned from sales, before any costs come out.'],
+ ['A bike shop earns $700 from selling bikes and $300 from fixing them.','Which part is revenue?','All $1,000',['Only the $700','Only the $300','The $400 difference'],'Revenue is everything customers paid for, both goods and services.'],
+ ['A dog groomer washes 10 dogs, and each owner pays $30.','What are those payments to the groomer?','Revenue',['Liabilities','Total expenses','Cost of goods sold'],'Money customers pay for the work is revenue.'],
+ ['A music teacher gets paid for lessons, buys sheet music and pays rent on a studio.','Which one is revenue?','The payments for lessons',['The sheet music','The studio rent','All three together'],'Revenue is money coming in from customers. The other two are costs.'],
+ ['A movie theater sells tickets and popcorn, and pays people to clean up.','What brings in revenue?','Both the tickets and the popcorn',['Only the tickets','Only the popcorn','The cleaning'],'Everything it sells adds to revenue. Cleaning is a cost.']
+],[
+ ['A baker delivers a $40 cake today. The customer will pay next week.','Has she earned the revenue yet?','Yes, when she delivered the cake',['No, not until the customer pays','No, because cakes are an expense','Only if the customer pays in cash'],'Revenue is earned when the goods are delivered, even if the money comes later.'],
+ ['A photographer gets a $200 deposit in May for a wedding in August.','When does she earn it as revenue?','In August, when she does the work',['In May, when she gets the money','Never, because it’s a deposit','Half in May and half in August'],'A deposit becomes revenue once the work is done.'],
+ ['A shop sells the same number of shirts as last month, but at a higher price.','What happens to its revenue?','It goes up',['It goes down','It stays the same','It turns into an expense'],'Revenue is quantity sold × price, so a higher price brings in more.'],
+ ['A shop owner puts $2,000 of her own savings into her business.','Is that revenue?','No, it didn’t come from sales',['Yes, because the business got cash','Yes, because it raises net income','No, because it’s an expense'],'Revenue comes from customers. This is the owner adding to her equity.'],
+ ['A customer returns $90 boots and gets a full refund.','What does that do to the store’s revenue?','It lowers it by $90',['It raises it by $90','Nothing, because the sale still counts','It lowers it by half of $90'],'A refund takes the sale back out of revenue.']
+],[
+ ['A café’s revenue doubled this year, but its costs tripled.','What do you know for sure?','It earned more from sales, but may not have kept more',['It kept twice as much','It must have a net loss','Its costs are part of its revenue'],'Revenue doesn’t show costs, so it can’t tell you what was kept.'],
+ ['A juice bar cuts its price in half and sells three times as many drinks.','What happens to its revenue?','It goes up, because 3 × half is more than 1',['It goes down, because the price is lower','It stays the same, because they cancel out','It can’t change unless costs change'],'Three times the drinks at half the price brings in one and a half times the revenue.'],
+ ['Store A sells 10 lamps for $50 each. Store B sells 100 candles for $5 each.','Which has more revenue?','Neither, because they’re the same',['Store A, because its price is higher','Store B, because it sold more','You can’t tell without their costs'],'Both have revenue of $500.']
+]],
+exp:[[
+ ['A dog walker pays for ads, buys new leashes, puts gas in her work car and gets paid by a client.','Which one isn’t an expense?','Getting paid by a client',['The ads','The leashes','The gas'],'Expenses are costs. Money from a client is revenue.'],
+ ['Every month, a salon pays its rent, its workers and its electric bill.','What are these costs called?','Expenses',['Revenue','Assets','Equity'],'Expenses are the costs of running the business.'],
+ ['A food truck owner adds up his gas, wages and insurance for the month. Those are all of his costs.','What did he find?','Total expenses',['Revenue','Gross profit','Equity'],'Total expenses is every expense added together.'],
+ ['A gym pays for electricity, water and internet.','What kind of expense is that?','Utilities',['Wages','Advertising','Insurance'],'Utilities are services such as electricity, water and internet.'],
+ ['A pizza shop pays to put its name on a billboard.','What kind of expense is that?','Advertising',['Rent','Utilities','Wages'],'Advertising is what a business pays to promote itself.']
+],[
+ ['A bakery owner uses the business’s money to buy her son a birthday gift.','Is that a business expense?','No, because it’s for personal use',['Yes, because the business paid','Yes, because it cost money','No, because it’s revenue'],'It’s an owner’s withdrawal, not a cost of running the business.'],
+ ['A café uses electricity in December and pays the bill in January.','Which month does the expense belong to?','December, when it used the electricity',['January, when it paid','Half in each month','Neither, because it was paid late'],'An expense belongs to the time it was used, even if it’s paid later.'],
+ ['A tutor wants to lower her expenses.','Which one would do it?','Renting a cheaper office',['Raising her price','Teaching more students','Getting paid sooner'],'Rent is an expense. The others change the money coming in.'],
+ ['A shop pays back a $3,000 loan, plus $100 of interest.','Which part is an expense?','Only the $100 of interest',['The whole $3,100','Only the $3,000','None of it'],'Paying back a loan returns borrowed money. The interest is the cost of borrowing it.']
+],[
+ ['Two cafés each earn $10,000. The first has $9,000 of expenses, and the second has $6,000.','What does that tell you?','The second one keeps more of what it earns',['The first one has more revenue','They keep the same amount','The first one must have more customers'],'With the same revenue, lower expenses mean more is left.'],
+ ['A shop’s expenses went up this year, but it also sold a lot more.','Is that a problem?','Not if its revenue went up by more',['Yes, because expenses should never go up','Yes, because it means a net loss','No, because expenses add to revenue'],'What matters is how much is left after expenses.'],
+ ['A print shop buys $500 of paper and uses $300 of it this month.','How much is this month’s supplies expense?','$300, the part it used',['$500, the amount it paid','$200, the part left over','$800, both together'],'Supplies become an expense as they get used.']
+]],
+ni:[[
+ ['A café earns $8,000 in a month. Its rent, wages and other costs add up to $9,000.','What does it have?','A net loss',['Net income','Gross profit','Equity'],'When expenses are more than revenue, the gap is a net loss.'],
+ ['A gardener pays every one of her costs, then looks at how much of her revenue is left.','What is she looking at?','Net income',['Total expenses','Liabilities','Cost of goods sold'],'Net income is what’s left after all expenses are paid.'],
+ ['A toy store starts with its revenue and subtracts every expense, including rent and wages.','What is it finding?','Net income',['Gross profit','Equity','Cost of goods sold'],'Net income is revenue − total expenses.'],
+ ['A taxi driver earns $900 in a week and spends $900 on costs.','What is his net income?','Zero, because he broke even',['$900','$1,800','A net loss of $900'],'Nothing is left over, and nothing is missing.'],
+ ['A pet sitter wants to know if her business made money after everything was paid.','Which number should she look at?','Net income',['Revenue','Liabilities','Total expenses'],'Net income shows what’s left after all of the costs.']
+],[
+ ['A car wash earns the same as last month, but its water bill goes up.','What happens to its net income?','It goes down',['It goes up','It stays the same','It turns into revenue'],'Higher expenses leave less behind.'],
+ ['A bakery wants a higher net income.','What would help most?','Selling more while costs stay the same',['Spending more while sales stay the same','Moving cash into a savings account','Paying its workers in cash'],'Net income grows when revenue rises faster than expenses.'],
+ ['A shop had a net loss of $500 last month.','What does that mean?','Its expenses were $500 more than its revenue',['Its revenue was only $500','It lost $500 worth of goods','Its customers owe it $500'],'A net loss is the gap between higher expenses and lower revenue.'],
+ ['A store pays back $1,000 of a bank loan.','Does that lower its net income?','No, paying back a loan isn’t an expense',['Yes, by the full $1,000','Yes, by half of it','No, it raises it by $1,000'],'It lowers cash and the amount owed. Only the interest is an expense.']
+],[
+ ['Business A earns $50,000 and has $48,000 of expenses. Business B earns $20,000 and has $12,000 of expenses.','Which one made more?','Business B, because it kept $8,000',['Business A, because it earned more','Business A, because it spent more','Neither, because they made the same'],'Business A kept $2,000 and Business B kept $8,000.'],
+ ['A shop raises its prices and loses a few customers, but its net income still goes up.','What must be true?','The gap between revenue and expenses grew',['Its revenue doubled','It has no expenses','It sold more items'],'Net income is the gap between revenue and total expenses.'],
+ ['A new shop has a net loss in its first year.','What does that tell you?','It spent more than it earned that year',['It has to close','It had no customers','It doesn’t own anything'],'A net loss covers one stretch of time. It doesn’t say what comes next.']
+]],
+gp:[[
+ ['A hat seller takes his sales and subtracts only what the hats cost him.','What did he find?','Gross profit',['Net income','Revenue','Equity'],'Gross profit is sales revenue − cost of goods sold.'],
+ ['A bookstore paid $600 for the books its customers bought this month.','What is the $600?','Cost of goods sold',['Gross profit','Revenue','Liabilities'],'It’s what the business paid for the goods it sold.'],
+ ['A candle shop pays for wax, rent, ads and insurance.','Which one is part of its cost of goods sold?','The wax',['The rent','The ads','The insurance'],'Only the cost of the candles themselves counts.'],
+ ['A shop buys a lamp for $30 and sells it for $50.','What is the $20 left over?','Gross profit',['Cost of goods sold','Total expenses','Revenue'],'Gross profit is what’s left after paying for the goods that were sold.'],
+ ['A shoe store pays for shoes to sell, a cashier, an electric bill and a sign.','Which one is part of its cost of goods sold?','The shoes it sold',['The cashier','The electric bill','The sign'],'Cost of goods sold is only the cost of the items customers bought.']
+],[
+ ['A candle shop’s wax gets more expensive, but it sells the same number at the same prices.','What happens to its gross profit?','It goes down',['It goes up','It stays the same','It turns into revenue'],'A higher cost of goods sold leaves less from each sale.'],
+ ['A grocer buys 100 melons and sells 70 of them this week.','Which melons count in this week’s cost of goods sold?','Only the 70 it sold',['All 100 it bought','Only the 30 left over','None of them'],'The other 30 are still inventory.'],
+ ['A bookstore’s rent goes up.','What happens to its gross profit?','Nothing, because rent isn’t part of it',['It goes down by the same amount','It goes up by the same amount','It becomes a net loss'],'Rent comes out later, when you find net income.'],
+ ['A jewelry maker wants more gross profit on each ring.','What would help?','Finding cheaper metal and keeping her price',['Renting a smaller studio','Canceling her insurance','Running fewer ads'],'Metal is part of what each ring costs. The others come out after gross profit.']
+],[
+ ['A store has a high gross profit but a very low net income.','Where is the money going?','To other costs, such as rent and wages',['To the cost of the goods it sold','To its customers','Nowhere, because they’re the same number'],'Those costs come out between gross profit and net income.'],
+ ['Two shops each sell $1,000 of mugs. Shop A paid $700 for its mugs, and Shop B paid $400.','What does that tell you?','Shop B has the higher gross profit',['Shop A has the higher gross profit','Their gross profits are the same','Shop A has more revenue'],'Shop A has $300 left, and Shop B has $600 left.'],
+ ['A lamp cost a store $25. In a sale, the store sells it for $20.','What happens on each lamp?','It loses $5 before any other costs',['It makes $20 of gross profit','It makes $5 of gross profit','It breaks even'],'The price doesn’t cover what the lamp cost.']
+]],
+ae:[[
+ ['A florist borrows $5,000 from the bank.','What is the loan to her business?','A liability',['An asset','Equity','Revenue'],'A liability is something the business owes.'],
+ ['A florist’s business owns a delivery van.','What is the van?','An asset',['A liability','Equity','Revenue'],'An asset is something the business owns.'],
+ ['Imagine a shop sold everything it owns and paid everything it owes. The money left would belong to the owner.','What is that amount called?','Equity',['Assets','Liabilities','Revenue'],'Equity is the owner’s share of the business.'],
+ ['A café has ovens, cash in the bank and coffee it hasn’t sold yet.','What are these?','Assets',['Liabilities','Expenses','Equity'],'They’re all things the business owns.'],
+ ['A store got new shelves last week and will pay for them next month.','What is the amount it still has to pay?','A liability',['An asset','Equity','Revenue'],'Until it pays, the store owes that money.']
+],[
+ ['A shop uses cash to pay off part of a loan.','What changes?','Assets and liabilities both go down',['Assets go up and liabilities go down','Only equity goes down','Nothing changes'],'It has less cash, and it owes less.'],
+ ['A bakery buys a $2,000 oven with cash.','What happens to its total assets?','They stay the same',['They go up by $2,000','They go down by $2,000','They become liabilities'],'One asset, cash, turned into another asset, an oven.'],
+ ['An owner puts $1,000 of her own money into her shop.','What changes?','Assets and equity both go up',['Assets and liabilities both go up','Only liabilities go up','Equity goes down'],'The shop has more cash, and the owner’s share grows.'],
+ ['A gym borrows $10,000 and keeps it in the bank.','What changes?','Assets and liabilities both go up',['Assets and equity both go up','Only assets go up','Only liabilities go up'],'It has more cash, and it owes the same amount more.']
+],[
+ ['Two shops each have $50,000 of assets. Shop A owes $10,000, and Shop B owes $40,000.','What does that tell you?','Shop A’s owner has the bigger share',['Shop B’s owner has the bigger share','Both owners have the same share','Shop B owns more than Shop A'],'Equity is $40,000 at Shop A and $10,000 at Shop B.'],
+ ['A business owes more than the value of everything it owns.','What does that mean?','Its equity is below zero',['Its assets are below zero','It has no liabilities','Its revenue is zero'],'Equity is assets − liabilities, so bigger liabilities push it below zero.'],
+ ['A shop’s assets stay the same while its liabilities go down.','What happens to its equity?','It goes up',['It goes down','It stays the same','It turns into a liability'],'Less is owed, so more of the assets belong to the owner.']
+]],
+prod:[[
+ ['On Monday, a shop makes 60 sandwiches in 3 hours. On Tuesday, the same workers make 90 in 3 hours.','What went up?','Productivity',['Safety stock','Lead time','Average inventory'],'Productivity is how much gets made for the time put in.'],
+ ['A manager checks how many boxes each worker packs per hour.','What is she measuring?','Productivity',['Lead time','Inventory turnover','Safety stock'],'Productivity compares the amount done with the hours it took.'],
+ ['A pizza shop takes orders, makes dough, bakes and serves, all day long.','What is this everyday work called?','Operations',['Safety stock','Inventory turnover','Lead time'],'Operations is the everyday work of making a product or running a service.'],
+ ['A hospital plans its nurses’ shifts, cleans rooms and gets patients to their tests.','Does it have operations?','Yes, because running a service counts too',['No, because only factories do','No, because it doesn’t make a product','Only when it buys supplies'],'Operations covers services as well as products.'],
+ ['A car wash gets through more cars each hour than it used to, with the same workers.','What improved?','Its productivity',['Its lead time','Its safety stock','Its reorder point'],'More work done in the same hours means higher productivity.']
+],[
+ ['One baker makes 40 loaves in 4 hours. Another makes 30 loaves in 2 hours.','Who is more productive?','The second, at 15 loaves an hour',['The first, with 40 loaves','The first, at 10 loaves an hour','Neither, because they’re the same'],'The first makes 10 an hour, and the second makes 15.'],
+ ['A workshop wants to raise its productivity.','What would help most?','Keeping tools close so less time is wasted',['Working longer hours at the same pace','Storing more materials in the back','Raising its prices'],'Productivity goes up when more gets made in the same time.'],
+ ['A factory makes twice as many chairs because everyone works twice as many hours.','What happens to its productivity?','It stays the same',['It doubles','It’s cut in half','It drops to zero'],'It made more, but it used just as many more hours.'],
+ ['With a new machine, the same workers make 50 cups an hour instead of 40.','What changed?','Productivity went up',['Productivity went down','Lead time went up','Safety stock went down'],'They make more in each hour.']
+],[
+ ['A factory adds 5 workers. It makes more in total, but each worker makes fewer items an hour.','What does that mean?','Output rose, but productivity fell',['Output and productivity both rose','Output and productivity both fell','Productivity rose, but output fell'],'Productivity is the amount made for each hour worked, not the total.'],
+ ['A team works faster, but now 1 in 4 of its items has to be thrown away.','What’s the best way to measure its productivity?','Count only the good items',['Count every item it starts','Count the bad items twice','Ignore the hours it worked'],'Items that get thrown away can’t be sold.'],
+ ['Two shops each make 200 candles a day. Shop A uses 10 hours of work, and Shop B uses 20.','What does that tell you?','Shop A is twice as productive',['Shop B is twice as productive','They’re equally productive','Shop B makes more candles'],'Shop A makes 20 for each hour of work, and Shop B makes 10.']
+]],
+btl:[[
+ ['A bakery’s mixer makes dough for 50 loaves an hour, but its oven can bake only 20. Dough piles up, waiting for the oven.','What is the oven?','The bottleneck',['The safety stock','The supplier','The lead time'],'A bottleneck is the slowest step, and it holds up everything else.'],
+ ['A printing press can make 500 posters an hour and no more.','What is that limit called?','Capacity',['Lead time','Safety stock','Reorder point'],'Capacity is the most that can be made in a certain amount of time.'],
+ ['At a car wash, washing takes 5 minutes and drying takes 15. Cars line up to be dried.','What is the bottleneck?','Drying',['Washing','Paying','Every step equally'],'The slowest step sets the pace for the rest.'],
+ ['At a coffee shop, orders come in quickly, but the only coffee machine can’t keep up.','What is the bottleneck?','The coffee machine',['The cash register','The customers','The menu'],'Everything has to wait for the slowest part.'],
+ ['A kitchen can cook 80 meals an hour at the very most.','What does that number tell you?','Its capacity',['Its lead time','Its reorder point','Its safety stock'],'Capacity is the limit on how much it can handle.']
+],[
+ ['In an hour, a workshop can cut 30 bags, sew 10 and pack 40. It can buy one new machine.','Which would help most?','Another sewing machine',['A faster cutting machine','Another packing machine','Any of them would help the same'],'Sewing is the bottleneck, so speeding it up is what gets more finished.'],
+ ['A factory speeds up a step that isn’t its bottleneck.','What happens to the number of items it finishes?','It stays the same',['It goes up','It goes down','It doubles'],'The slowest step still sets the pace.'],
+ ['Chairs keep piling up, waiting to be painted.','What does that tell you?','Painting is probably the bottleneck',['Painting is the fastest step','The step after painting is too slow','The factory needs more wood'],'Work piles up in front of the step that can’t keep up.'],
+ ['A bakery can bake 200 loaves a day. Someone orders 260 for tomorrow.','What’s the problem?','The order is more than its capacity',['Its safety stock is too high','Its lead time is too short','Its flour costs too much'],'Capacity is the most it can make in that time.']
+],[
+ ['A shop speeds up its slowest step a lot, but it finishes only a few more items than before.','What’s the most likely reason?','Another step is now the bottleneck',['Speeding up a bottleneck never helps','It has no bottleneck anymore','It charges too little'],'Once one bottleneck is fixed, the next slowest step sets the pace.'],
+ ['A factory can make 1,000 toys a day, but it sells only 400 a day.','What should it do about its capacity?','Leave it alone for now',['Buy more machines','Add a night shift','Build a second factory'],'It already has more capacity than it needs.'],
+ ['A clinic has 4 exam rooms and one doctor, who is always busy.','Would a fifth room help it see more patients?','No, because the doctor is the bottleneck',['Yes, because more rooms mean more patients','Yes, because the rooms are the bottleneck','No, because it has too many patients'],'Adding to a step that isn’t the bottleneck doesn’t speed things up.']
+]],
+sup:[[
+ ['Cotton is grown on a farm, spun into thread, sewn into shirts and driven to a store.','What is this whole path called?','A supply chain',['A bottleneck','Safety stock','Productivity'],'A supply chain is every step that gets a product to the customer.'],
+ ['A café buys its coffee beans from a roaster.','What is the roaster to the café?','A supplier',['A customer','A bottleneck','A lender'],'A supplier is a business you buy from.'],
+ ['A juice company buys oranges from a farm and sells juice to stores.','Who is its supplier?','The farm',['The stores','The people who drink the juice','The juice company itself'],'The supplier is the one selling to the juice company.'],
+ ['A builder pays for tiles, shipping and a handling fee. He also buys himself lunch.','Which one isn’t part of what the order cost?','The lunch',['The tiles','The shipping','The handling fee'],'The cost of an order is everything it takes to get the items.'],
+ ['A storm closes a port, so a toy maker’s parts are stuck on a ship.','What did the storm interrupt?','Its supply chain',['Its inventory turnover','Its equity','Its reorder point'],'Getting parts from a supplier is one link in the supply chain.']
+],[
+ ['Supplier A has a lower price but charges a lot for shipping. Supplier B has a higher price and free shipping.','How should a shop choose by cost?','Compare the total cost of each order',['Pick the lowest price for one item','Pick the one with free shipping','Pick the one that is closest'],'The total cost includes the items and the shipping.'],
+ ['A bakery buys all of its flour from one supplier, which suddenly closes.','What would have helped?','Having a second supplier',['Ordering less flour each time','Paying the supplier sooner','Charging more for bread'],'A backup supplier keeps the supply chain moving.'],
+ ['A shop pays $50 for shipping no matter how many mugs it orders.','How can it lower the shipping cost for each mug?','Order more mugs at once',['Order one mug at a time','Order more often','Charge more for each mug'],'The same $50 gets spread over more mugs.'],
+ ['A supplier gives 10% off for buying 1,000 cups. The shop uses about 50 cups a year.','Should it take the deal?','No, because most would sit for years',['Yes, because a discount always saves money','Yes, because the shipping must be free','No, because discounts raise the price'],'A lower price doesn’t help if the goods aren’t needed.']
+],[
+ ['A shop’s cheapest supplier often sends broken parts.','What does that mean?','Its real cost is higher than its price',['It’s the cheapest no matter what','Broken parts lower the total cost','It has the shortest lead time'],'Replacing broken parts costs money and time too.'],
+ ['A phone maker gets one tiny part from a single factory. That factory shuts down.','What could happen?','It may have to stop making phones',['Nothing, because the part is tiny','Its phones cost less to make','Its customers become its suppliers'],'One missing link can stop the whole supply chain.'],
+ ['Supplier A is cheaper but takes 6 weeks. Supplier B costs a little more and takes 1 day. A shop will run out in 2 days.','Which should it use this time?','Supplier B, because it can’t wait',['Supplier A, because it’s cheaper','Supplier A, because slower is safer','Neither, because both cost money'],'Running out can cost more than the higher price.']
+]],
+reo:[[
+ ['A pet store orders more dog food every time it gets down to 50 bags.','What are the 50 bags?','Its reorder point',['Its lead time','Its capacity','Its inventory turnover'],'The reorder point is how much is left when it’s time to order more.'],
+ ['A clinic keeps an extra box of gloves in case a delivery is late.','What is the extra box?','Safety stock',['Lead time','A bottleneck','Capacity'],'Safety stock is kept for surprises.'],
+ ['A shop orders paper on Monday, and it arrives on Friday.','What are those four days called?','Lead time',['Safety stock','Capacity','Inventory turnover'],'Lead time is how long you wait for an order.'],
+ ['A bakery never wants to run out of flour.','When should it order more?','While there’s enough left to last until delivery',['On the day it runs out','Once a year, no matter what','After customers start to complain'],'That’s the idea behind a reorder point.'],
+ ['A supplier says, “Orders take 10 days to arrive.”','What is it telling you?','Its lead time',['Its capacity','Your safety stock','Your reorder point'],'Lead time is the wait between ordering and getting the goods.']
+],[
+ ['A toy shop’s deliveries often come late, and it keeps running out.','What would help most?','Keeping more safety stock',['Waiting until it runs out to order','Lowering its reorder point','Keeping less in stock'],'Safety stock covers the days when a delivery is late.'],
+ ['A supplier used to deliver in 5 days. Now it takes 10.','What should the shop do with its reorder point?','Raise it, so it orders sooner',['Lower it, so it orders later','Keep it the same','Set it to zero'],'A longer lead time means more gets used while waiting.'],
+ ['A shop’s supplier moves next door and now delivers the same day, every time.','What can the shop do?','Keep less safety stock',['Keep more safety stock','Raise its reorder point','Order a year’s worth at once'],'With quick, steady deliveries, there’s less to guard against.'],
+ ['In summer, an ice cream shop uses twice as many cones a day.','What should it do with its reorder point?','Raise it, because cones run out faster',['Lower it, because summer is short','Keep it, because the delivery time is the same','Set it to zero'],'Higher daily use means more gets used while waiting.']
+],[
+ ['Every time a delivery comes, a shop still has weeks of stock left.','What does that tell you?','It could wait longer before ordering',['It should order sooner','It needs more safety stock','Its supplier is too slow'],'Its reorder point is higher than it needs to be.'],
+ ['A store keeps a huge safety stock of fresh milk.','What’s the biggest risk?','The milk could spoil before it sells',['It will run out every day','Its lead time will get longer','Its supplier will stop delivering'],'Safety stock helps, but too much of it can go to waste.'],
+ ['A shop ordered at its reorder point, and the delivery came on time. It still ran out early.','What most likely happened?','It used its stock faster than usual',['It had too much safety stock','Its lead time was zero','Its reorder point was too high'],'The reorder point is based on usual daily use, so a rush can empty the shelves.']
+]],
+inv:[[
+ ['A grocery store sells through its stock 20 times a year.','What is the 20?','Its inventory turnover',['Its average inventory','Its reorder point','Its lead time'],'Inventory turnover is how many times the stock is sold in a year.'],
+ ['A store had $4,000 of goods in January and $6,000 in December. It uses $5,000 as the usual amount.','What is the $5,000?','Its average inventory',['Its inventory turnover','Its safety stock','Its capacity'],'Average inventory is the start plus the end, divided by two.'],
+ ['Think about how quickly different stores sell what’s on their shelves.','Which one likely has the highest inventory turnover?','A grocery store',['A jewelry store','A piano store','An antique store'],'Food sells and gets replaced every few days.'],
+ ['A shop owner wants to know how quickly her goods sell and get replaced.','Which number should she look at?','Inventory turnover',['Capacity','Lead time','Safety stock'],'A higher inventory turnover means goods sell faster.'],
+ ['A shoe store sells its whole stock and replaces it about once every three months.','What is its inventory turnover for the year?','About 4',['About 3','About 12','About 1'],'There are four sets of three months in a year.']
+],[
+ ['A store’s inventory turnover drops from 8 to 3.','What does that tell you?','Goods are taking longer to sell',['Goods are selling faster','Its supplier is quicker','Its goods sell out every day'],'A lower turnover means stock sits around for longer.'],
+ ['A store wants a higher inventory turnover.','What would help?','Stocking less of what sells slowly',['Ordering more of everything','Holding on to old items longer','Renting a bigger storage room'],'Turnover rises when less stock sits unsold.'],
+ ['A pile of snow shovels sits unsold at a store all year.','What does that do to its inventory turnover?','It lowers it',['It raises it','It has no effect','It doubles it'],'Unsold goods add to average inventory without adding to sales.'],
+ ['A toy store sells the same amount as last year but keeps half as much in stock.','What happens to its inventory turnover?','It doubles',['It’s cut in half','It stays the same','It drops to zero'],'The same sales divided by half the inventory is twice the turnover.']
+],[
+ ['A store has a very high inventory turnover, but its shelves are often empty and customers leave.','What would help?','Keeping a little more in stock',['Keeping even less in stock','Raising its turnover more','Ordering less often'],'High turnover is good only if there’s enough to sell.'],
+ ['Two shoe stores have the same cost of goods sold. Store A’s inventory turnover is 4, and Store B’s is 8.','What does that tell you?','Store B keeps less money tied up in stock',['Store A keeps less money tied up in stock','Store B sells half as much','They keep the same amount in stock'],'With the same cost of goods sold, a higher turnover means a smaller average inventory.'],
+ ['A fruit stand has an inventory turnover of 4, so its fruit sits for about three months.','What’s the likely problem?','A lot of fruit is spoiling',['It sells out every morning','It needs much more fruit','Its fruit is too fresh'],'Fresh food needs a much higher turnover.']
+]]};
+// ---------- Small teaching pages: shown once, right before the first question that needs them ----------
+// [title, what it means, a quick example]
+const TEACH={
+ rev:['Revenue','Revenue is all the money a business earns from its sales. No costs have been taken out yet.','If a car wash cleans 5 cars for $10 each, its revenue is $50, whatever it spent on soap.'],
+ when:['When revenue counts','A business earns revenue when it does the work or hands over the goods. The day the money arrives doesn’t matter.','A painter finishes a fence today and gets paid next month. She earned the revenue today.'],
+ refund:['Refunds','When a customer returns something and gets the money back, that sale comes out of revenue.','A store sells 3 hats for $10 each, and one comes back for a refund. Its revenue is $20.'],
+ own:['The owner’s own money','Money an owner puts into the business isn’t revenue, because no customer paid it. Money the owner takes out for personal use isn’t an expense, either.','A barber takes $50 from the shop to buy groceries for home. That isn’t one of the shop’s expenses.'],
+ exp:['Expenses','Expenses are the costs of running a business. Total expenses is all of them added together.','A car wash pays $300 for rent and $100 for soap. Its total expenses are $400.'],
+ types:['Kinds of expenses','Rent pays for the space, wages pay the workers, and insurance covers accidents. Utilities are services like power and water. Advertising is paying to get noticed.','A bakery’s heating bill is a utility. Its radio ad is advertising.'],
+ used:['When an expense counts','An expense counts when the business uses something, not when it pays for it.','A shop uses its phone in March and pays the bill in April. That’s a March expense.'],
+ loan:['Loans and interest','Borrowed money has to be given back, so paying back a loan isn’t an expense. Interest is the extra charge for borrowing, and it is an expense.','A farmer pays back $500 plus $20 of interest. Only the $20 is an expense.'],
+ ni:['Net income','Net income is what’s left of revenue after every expense is paid.','A tailor earns $900 and has $600 of expenses. The net income is $300.'],
+ loss:['Net loss','When expenses are more than revenue, nothing is left over. The gap is called a net loss.','A shop earns $400 and has $450 of expenses. That’s a net loss of $50.'],
+ even:['Breaking even','When revenue and expenses are the same, a business breaks even. There’s no net income and no net loss.','A stand earns $60 and spends $60, so it broke even.'],
+ gp:['Gross profit','Gross profit is what’s left from sales after paying only for the goods that were sold. Rent and wages aren’t taken out yet.','A shop sells a chair for $80 that cost it $50. The gross profit is $30.'],
+ cogs:['Cost of goods sold','This is what a business paid for the items its customers bought. It leaves out rent, wages, ads and anything still on the shelf.','A toy shop buys 10 kites for $4 each and sells 6. Its cost of goods sold is $24.'],
+ assets:['Assets','Assets are things a business owns that are worth something.','A barber shop’s chairs, mirrors and cash are all assets.'],
+ liab:['Liabilities','Liabilities are what a business owes and still has to pay.','A farm hasn’t paid for the tractor it got last month. The amount it owes is a liability.'],
+ equity:['Equity','Equity is the owner’s share: what the business owns minus what it owes.','A bakery owns $900 of things and owes $200. The owner’s equity is $700.'],
+ sides:['Both sides stay equal','Assets always equal liabilities plus equity, so a change shows up in two places. It can also swap one asset for another.','A shop gets $100 of supplies and will pay later. Assets go up $100, and so do liabilities.'],
+ ops:['Operations','Operations is the everyday work of making a product or running a service.','At a school, teaching classes, serving lunch and running the buses are all operations.'],
+ prod:['Productivity','Productivity is how much gets made for the time put in. Longer hours alone don’t raise it.','Painting 4 doors in 2 hours is 2 doors an hour. Painting 6 in 2 hours is better productivity.'],
+ btl:['Bottleneck','A bottleneck is the slowest step. Everything else has to wait for it.','Three people wash dishes and one person dries them. Wet dishes pile up, so drying is the bottleneck.'],
+ cap:['Capacity','Capacity is the most that can be done in a certain amount of time.','A ferry can carry 90 cars a day at most. That’s its capacity.'],
+ chain:['Supply chain','A supply chain is every step and business that gets a product from raw materials to the customer.','Wood goes from a forest to a sawmill to a table maker to a store. That’s a supply chain.'],
+ sup:['Supplier','A supplier is a business that sells you the goods or materials you need.','A pizza shop buys cheese from a dairy. The dairy is its supplier.'],
+ order:['What an order really costs','An order’s total cost is the price of the items plus shipping and fees. Things that get wasted or go unused cost money too.','Ten plants for $5 each with $20 shipping cost $70, or $7 for each plant.'],
+ rop:['Reorder point','The reorder point is how much stock is left when it’s time to order more. It has to last until the delivery comes.','A salon uses 2 bottles of shampoo a day and waits 3 days for more, so it orders when 6 are left.'],
+ safe:['Safety stock','Safety stock is a little extra kept in case something goes wrong. Too much of it takes up space and can go to waste.','A camp uses 10 flashlights but keeps 3 spares, just in case.'],
+ lead:['Lead time','Lead time is how long you wait between placing an order and getting it.','You order a desk on the 1st, and it comes on the 8th. The lead time is 7 days.'],
+ turn:['Inventory turnover','Inventory turnover is how many times a business sells through its stock in a year. Fast sales and small stock make it higher.','A card shop sells its whole stock twice a year, so its inventory turnover is 2.'],
+ avg:['Average inventory','Average inventory is the usual value of the goods in stock. Add the start and the end, then divide by two.','A shop starts the year with $200 of goods and ends with $400. Its average is $300.'],
+ fill:['Fill in the blank','Some questions show an equation with one piece missing. Say the equation in your head and ask what would make it true.','Distance = speed × ____. You go farther with more speed or more time, so the missing piece is time.'],
+ flip:['Turning an equation around','To find a different piece of an equation, undo what was done to it. Subtracting undoes adding, and dividing undoes multiplying.','Bill = meal + tip. If you know the bill and the tip, then meal = bill − tip.']
+};
+// which page each key term is on, and what each skill's first page already explains
+const PAGE={'Revenue':'rev','Total expenses':'exp','Net income':'ni','Net loss':'loss','Gross profit':'gp','Cost of goods sold':'cogs','Assets':'assets','Liabilities':'liab','Equity':'equity','Operations':'ops','Productivity':'prod','Bottleneck':'btl','Capacity':'cap','Supply chain':'chain','Supplier':'sup','Reorder point':'rop','Safety stock':'safe','Lead time':'lead','Inventory turnover':'turn','Average inventory':'avg'};
+const FIRST={rev:'rev',exp:'exp',ni:'ni',gp:'gp',prod:'prod',btl:'btl',sup:'sup',reo:'rop',inv:'turn'};
+// what each scenario needs you to know, in the same order as STORIES
+const NEEDS={
+ rev:['rev rev rev rev rev','when when rev own refund','rev rev rev'],
+ exp:['exp exp exp types types','own used exp loan','exp exp used'],
+ ni:['loss ni ni even ni','ni ni loss loan','ni ni loss'],
+ gp:['gp cogs cogs gp cogs','gp cogs gp gp','gp+ni gp gp'],
+ ae:['liab assets equity assets liab','sides sides sides sides','equity equity equity'],
+ prod:['prod prod ops ops prod','prod prod prod prod','prod prod prod'],
+ btl:['btl cap btl btl cap','btl btl btl cap','btl cap btl'],
+ sup:['chain sup sup order chain','order sup order order','order chain sup+lead'],
+ reo:['rop safe lead rop lead','safe rop+lead safe rop','rop safe rop'],
+ inv:['turn avg turn turn turn','turn turn turn+avg turn','turn turn+avg turn']};
+const needsOf=(s,l,i)=>NEEDS[s][l].split(' ')[i].split('+');
+let KNOWN={}; // pages already seen; points at the saved game
+const unknown=q=>(q.topics||(q.concept?[]:[q.kind])).filter(x=>!KNOWN[x]);
+// one line of help for each kind of word problem
+const TIPS={
+ 'rev.total':'Multiply how many were sold by the price of each one.','rev.days':'Find one day’s sales, or multiply it across all of the days.','rev.qty':'Work backward. Divide the revenue by the price to see how many were sold.','rev.price':'Work backward. Divide the revenue by how many were sold.','rev.two':'Find the revenue from each product, then add them together.','rev.extra':'There’s a number you don’t need. Revenue uses only how many were sold and the price.','rev.returns':'Refunds undo sales, so take them back out.',
+ 'exp.sum':'Add every cost on the list.','exp.months':'Multiply the monthly cost by the number of months.','exp.missing':'You know the total and most of the pieces. Subtract the ones you know.','exp.fromni':'Whatever revenue didn’t become net income went to expenses.','exp.extra':'Not all money going out is an expense. Leave out loan payments and the owner’s personal use.','exp.wages':'Find the wages first: hours worked × hourly pay. Then add the rest.',
+ 'ni.basic':'Start with revenue and subtract total expenses.','ni.list':'Add up the expenses first, then subtract them from revenue.','ni.rev':'Work backward. Expenses were taken out, so add them back in.','ni.missing':'Revenue has to cover the expenses and the net income. The missing expense is what’s left.','ni.deposit':'A deposit isn’t earned until the work is done, so leave it out for now.','ni.build':'Find the revenue first: quantity sold × price. Then subtract the expenses.','ni.loss':'Here the expenses are more than the revenue. The gap is the net loss.',
+ 'gp.basic':'Subtract what the goods cost from what they sold for.','gp.each':'Look at just one item: its price minus what it cost.','gp.cogs':'Work backward. The sales money that isn’t gross profit paid for the goods.','gp.sales':'Work backward. The cost was taken out, so add it back in.','gp.units':'Find the gross profit on one item, then multiply by how many were sold.','gp.extra':'Use only sales and the cost of the goods. Rent and wages come out later.',
+ 'ae.assets':'What’s owed plus the owner’s share adds up to everything the business owns.','ae.equity':'Take what’s owed out of what’s owned. The rest is the owner’s.','ae.liab':'Take the owner’s share out of what’s owned. The rest is owed.','ae.list':'Add up everything it owns first, then subtract what it owes.','ae.change':'Ask whether each change brings something in. New cash adds to assets, even when it’s borrowed.','ae.paydown':'Paying cash lowers what it owns and what it owes by the same amount.','ae.extra':'Equity uses only assets and liabilities, so leave out the other number.',
+ 'prod.hour':'Divide how many were made by the hours it took.','prod.total':'Multiply how many it makes in an hour by the hours.','prod.worker':'Find the hours everyone worked in all, then divide the items by that.','prod.time':'Divide the whole order by how many get made in an hour.','prod.compare':'Find how many each worker makes per hour on both teams, then compare.','prod.staff':'Find how many one worker can make in the day. Then see how many workers it takes.',
+ 'btl.find':'Look for the smallest number. Every item has to go through that step.','btl.two':'Every item goes through both steps, so the slower one decides.','btl.day':'Find the slowest step, then multiply it by the hours.','btl.time':'Find the slowest step, then divide the order by it.','btl.faster':'After a step speeds up, look again. A different step may now be the slowest.','btl.pile':'Each hour, the extra items the next step can’t handle get added to the pile.',
+ 'sup.total':'Multiply the price by how many, then add shipping.','sup.fees':'Add up everything on the bill.','sup.compare':'Find the full cost of both orders, with shipping, then subtract.','sup.price':'Take shipping out first. Then divide by how many there are.','sup.each':'Find the cost of the whole order, then share it across every item.','sup.discount':'The discount comes off the items, not the shipping.',
+ 'reo.basic':'Work out how much gets used while waiting for the delivery.','reo.last':'Divide what’s in stock by how much gets used each day.','reo.safety':'Find what gets used while waiting, then add the safety stock.','reo.lead':'Work backward. See how many days the last of the stock covers.','reo.findsafe':'Take out what gets used while waiting. What’s left is the safety stock.','reo.when':'Find the reorder point first. Then see how many days until stock gets down to it.',
+ 'inv.basic':'Divide the cost of goods sold by the average inventory.','inv.avg':'Add the start and the end, then divide by two.','inv.cogs':'Work backward. Multiply how many times the stock sold by its usual value.','inv.find':'Work backward. Divide the cost of goods sold by the turnover.','inv.full':'Find the average inventory first. Then divide the cost of goods sold by it.','inv.days':'Find the turnover first. Then divide the days in the year by it.'
+};
+
+// deals the scenarios like cards, so none comes back until the rest of that pile has been seen
+let DECKS={};
+function dealStory(k,n,fits){let d=DECKS[k];if(!Array.isArray(d))d=[];d=d.filter(i=>Number.isInteger(i)&&i>=0&&i<n);if(!d.length)d=shuffle([...Array(n).keys()]);let i=d.find(fits);if(i==null)i=shuffle([...Array(n).keys()]).find(fits);if(i==null)i=d[0];DECKS[k]=d.filter(x=>x!==i);return i}
+for(const s in STORIES)STORIES[s].forEach((list,l)=>{const id=s+'.'+['spot','act','read'][l];
+  KINDS[id]={s,l:l+1,c:1,story:1,label:['real life: name it','real life: what to do','real life: what it means'][l],f(){const i=dealStory(id,list.length,i=>needsOf(s,l,i).filter(x=>!KNOWN[x]).length<2),[text,ask,a,wrong,why]=list[i];return{text,ask,a,wrong,steps:[why],topics:needsOf(s,l,i)}}}});
 
 function choices(q){
   const a=q.a,out=[a];
@@ -1478,6 +1717,12 @@ function makeQuestion(kind,avoid=[]){
 // ---------- Tappable words: [words to match, title, meaning, basic equation] ----------
 const EQ={rev:'Revenue = quantity sold × price',exp:'Total expenses = every expense added together',ni:'Net income = revenue − total expenses',gp:'Gross profit = sales revenue − cost of goods sold',ae:'Assets = liabilities + equity'};
 const TERMS=[
+ ['productivity|productive','Productivity','How much gets made for the time put in.',EQN.prod],
+ ['bottlenecks?','Bottleneck','The slowest step, which limits how much gets finished.',EQN.btl],
+ ['capacity','Capacity','The most that can be made in a certain amount of time.'],
+ ['operations','Operations','The everyday work of making a product or running a service.'],
+ ['supply chain','Supply chain','All the steps and businesses that get a product from raw materials to the customer.'],
+ ['lead time','Lead time','How long an order takes to arrive.',EQN.reo],
  ['inventory turnover|turned over its inventory','Inventory turnover','How many times a business sells through its stock in a year.',EQN.inv],
  ['average inventory','Average inventory','The usual value of the goods a business has in stock: start plus end, divided by two.',EQN.inv],
  ['reorder point','Reorder point','How much stock should be left when it’s time to order more.',EQN.reo],
@@ -1517,7 +1762,7 @@ const TERMS=[
 ];
 // some questions hide a number, so the usual equation can't be used there: give the one that fits
 const HIDDEN={'exp.missing':w=>`${w} = total expenses − the other expenses`,'ni.missing':w=>`${w} = revenue − net income − the other expenses`,'exp.fromni':()=>'Total expenses = revenue − net income'};
-function equationFor(t,q){const[,name,,eq]=TERMS[t],f=q&&HIDDEN[q.kind];if(q&&SKILLS[q.skill].sc)return eq&&KINDS[q.kind].e;if(!f)return eq;
+function equationFor(t,q){const[,name,,eq]=TERMS[t],f=q&&HIDDEN[q.kind];if(q&&SKILLS[q.skill].sc)return eq&&(q.concept?eq:KINDS[q.kind].e);if(!f)return eq;
   const m=/^How much was (.+)\?$/.exec(q.ask),item=m&&m[1].toLowerCase();
   if(name==='Expenses')return f('Missing expense');
   return item&&new RegExp('^(?:'+TERMS[t][0]+')$','i').test(item)?f(name):eq}
@@ -1535,8 +1780,13 @@ function mark(text,item){ // item: the thing being counted, which opens "Quantit
 }
 
 // ---------- Learning rules ----------
-const freshSave=()=>({level:Object.fromEntries(EVERY.map(s=>[s,1])),right:{},wrong:{},miss:{},seen:{},last:{},sc:0});
-const upgrade=save=>{for(const s of EVERY)if(!save.level[s])save.level[s]=1;save.sc=save.sc||0;return save};
+const freshSave=()=>({level:Object.fromEntries(EVERY.map(s=>[s,1])),right:{},wrong:{},miss:{},seen:{},last:{},sc:0,known:{}});
+const upgrade=save=>{for(const s of EVERY)if(!save.level[s])save.level[s]=1;save.sc=save.sc||0;
+  if(!save.known){ // a game from before the teaching pages: skip the ones easier than where each skill is now
+    const K=save.known={};for(const s of EVERY)if(save.seen[s]){const L=save.level[s];if(FIRST[s])K[FIRST[s]]=1;
+      const own=Object.keys(KINDS).filter(k=>KINDS[k].s===s&&!KINDS[k].c);own.forEach((k,i)=>{if(!i||KINDS[k].l<L)K[k]=1});
+      NEEDS[s].forEach((n,l)=>{if(l+1<L)n.split(/[ +]/).forEach(x=>K[x]=1)});if(L>1)K.fill=1;if(L>2)K.flip=1}}
+  return save};
 // how it is going: last 5 answers in a skill. 0 = struggling, 1 = steady, 2 = strong
 // one level for everything: each right answer earns XP, and each level asks for a little more than the last
 const xpNeed=L=>100+25*(L-1);
@@ -1556,7 +1806,7 @@ function fromCode(code){
 }
 
 // 5 slots: 3 or 4 of the chosen skill, and 1 or 2 side quests from other skills in accounting
-const SIZE=5,BASICS=4; // Li'Ocean Mae's lessons finished before side quests can show up there (and level 5)
+const SIZE=5,BASICS=4,LATE=25; // side quests show up in Li'Ocean Mae's lessons after 4 of them, and not before level 25
 const need=(save,s)=>(save.seen[s]&&rating(save,s)===0?4:1)*(1+Object.keys(KINDS).filter(k=>KINDS[k].s===s).reduce((t,k)=>t+(save.miss[k]||0),0));
 function sideSkills(save,n,not){
   const others=ORDER.filter(s=>s!==not),known=others.filter(s=>save.seen[s]),fresh=others.filter(s=>!save.seen[s]).slice(0,1);
@@ -1574,7 +1824,7 @@ function planChain(save){
   if(next)slots=[mix(),next,next,mix(),next];
   else if(seen.length===CHAIN.length&&ready)slots=shuffle(CHAIN); // it all comes together
   else slots=[mix(),main,mix(),main,main];
-  if(levelOf(xpOf(save)).level>=5&&(save.sc||0)>=BASICS)putSides(slots,slots.map((_,i)=>i).filter(i=>i>0&&slots[i]!==next),sideSkills(save,rnd(1,2)));
+  if(levelOf(xpOf(save)).level>=LATE&&(save.sc||0)>=BASICS)putSides(slots,slots.map((_,i)=>i).filter(i=>i>0&&slots[i]!==next),sideSkills(save,rnd(1,2)));
   return slots}
 function weighted(list,w){let t=list.reduce((n,x)=>n+w(x),0)*Math.random();for(const x of list){t-=w(x);if(t<0)return x}return list[list.length-1]}
 // kinds at the current level, plus earlier kinds still being missed
@@ -1586,17 +1836,22 @@ function pickKind(skill,save,last){
   return weighted(pool,k=>1+2*(save.miss[k]||0));
 }
 // definition or equation kinds for a skill; rearranging starts at level 2
-function pickConcept(skill,save,used){
-  const pool=Object.keys(KINDS).filter(k=>KINDS[k].c&&KINDS[k].s===skill&&KINDS[k].l<=save.level[skill]);
-  const other=pool.filter(k=>k.split('.')[1]!==used);
-  return weighted(other.length?other:pool,k=>1+2*(save.miss[k]||0));
+// key terms: a story from real life, or a question about a meaning or an equation. Stories lean toward the level you're at
+function pickConcept(skill,save,used,story){
+  const pool=Object.keys(KINDS).filter(k=>KINDS[k].c&&KINDS[k].s===skill&&KINDS[k].l<=save.level[skill]&&!KINDS[k].story===!story&&(!/\.(def|term)$/.test(k)||termsOf(skill).some(t=>KNOWN[PAGE[t]])));
+  if(!pool.length)return pickConcept(skill,save,used,!story);
+  const other=pool.filter(k=>!used.includes(k));
+  return weighted(other.length?other:pool,k=>1+2*(save.miss[k]||0)+(story&&KINDS[k].l===save.level[skill]?2:0));
 }
-// 1 of the 5 slots, only once that skill has been introduced and used
+// 2 or 3 of the 5 slots, only once that skill has been introduced and used. At least one is a story
 function planConcepts(slots,save){
-  const ok=slots.map((s,i)=>i).filter(i=>i<slots.length-1&&(save.seen[slots[i]]||slots.indexOf(slots[i])<i));
-  const need=i=>1+2*Object.keys(KINDS).filter(k=>KINDS[k].c&&KINDS[k].s===slots[i]).reduce((t,k)=>t+(save.miss[k]||0),0);
-  return ok.length?[weighted(ok,need)]:[];
+  let ok=slots.map((s,i)=>i).filter(i=>save.seen[slots[i]]||slots.indexOf(slots[i])<i);const all=ok.slice(),n=rnd(2,3);let out;
+  const need=i=>1+Object.keys(KINDS).filter(k=>KINDS[k].c&&KINDS[k].s===slots[i]).reduce((t,k)=>t+(save.miss[k]||0),0);
+  for(let go=0;go<20;go++){ok=all.slice();out=[];while(out.length<n&&ok.length){const i=weighted(ok,need);out.push(i);ok=ok.filter(x=>x!==i)}
+    if(!out.some(i=>out.includes(i+1)&&out.includes(i+2)))break} // not three in a row
+  return out;
 }
+const planStories=c=>shuffle(c).slice(0,c.length>2?2:Math.random()<.5?1:2);
 // a right answer with a hint never hurts, but does not count toward moving up
 function record(save,q,ok,hint){
   const s=q.skill;let move=0;
@@ -1617,7 +1872,7 @@ function record(save,q,ok,hint){
 const KEY='accounting-practice-v1';
 const empty=save=>({save,quiz:null,confirm:false,home:false,code:'',check:null,tour:null});
 let S=empty(freshSave());
-const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const store=()=>{S.deal=DECKS;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.save&&x.save.level)return x}catch(e){}return null};
 
 const main=document.getElementById('main');
@@ -1629,35 +1884,40 @@ const value=(q,n)=>q.concept?n:q.unit?`${num(n)} ${q.unit}`:$(n);
 function start(focus){
   S.confirm=S.home=false;S.check=null;
   const slots=planSlots(focus,S.save);
-  S.quiz={focus,slots,concepts:planConcepts(slots,S.save),usedForm:null,i:0,examples:0,due:rnd(1,8),sinceMiss:0,lastMiss:null,recent:[],lastKind:{},log:[],from:{...S.save.level},xp0:xpOf(S.save),xp:0,view:null};
+  S.quiz={focus,slots,concepts:[],stories:[],used:[],i:0,examples:0,taught:0,ask:null,due:rnd(1,8),sinceMiss:0,lastMiss:null,recent:[],lastKind:{},log:[],from:{...S.save.level},xp0:xpOf(S.save),xp:0,view:null};
+  S.quiz.concepts=planConcepts(slots,S.save);S.quiz.stories=planStories(S.quiz.concepts);
   advance();
 }
+const learn=(...k)=>k.forEach(x=>{if(x)S.save.known[x]=1});
 function advance(){
-  const z=S.quiz;
+  const z=S.quiz;KNOWN=S.save.known;
   if(z.i>=z.slots.length){if(z.sticker===undefined){award(z);if(z.focus==='sc')S.save.sc=(S.save.sc||0)+1}z.view={type:'end'};return show()}
-  const skill=z.slots[z.i],isNew=!S.save.seen[skill];
-  const newLeft=new Set(z.slots.slice(z.i).filter(s=>!S.save.seen[s])).size;
-  const justExample=z.view&&z.view.type==='example',concept=(z.concepts||[]).includes(z.i);
-  let kind=null,why='';
-  if(isNew){kind=Object.keys(KINDS).find(k=>KINDS[k].s===skill);why='first time you meet this skill'}
-  else if(!justExample&&!concept&&z.i>0&&z.examples+newLeft<2){
-    const forced=z.examples===0&&newLeft===0&&z.i>=z.due;
+  const ask=q=>{if(!q.concept)z.lastKind[q.skill]=q.kind;remember(z,q);z.ask=null;
+    z.view={type:'question',...look(),q,typed:'',done:false,why:(mainPart(q.skill)?'the skill you chose':'mixed in from another skill')+(S.save.miss[q.kind]?', and you missed this kind before':'')};show()};
+  if(z.ask)return ask(z.ask); // the question this teaching page was for
+  const skill=z.slots[z.i],isNew=!S.save.seen[skill],concept=(z.concepts||[]).includes(z.i);
+  const newLeft=new Set(z.slots.slice(z.i).filter(s=>!S.save.seen[s])).size,afterPage=z.view&&z.view.type==='example';
+  // a solved example of the same kind as q, with a different business and different numbers
+  const likeIt=q=>{let e,n=0;do e=makeQuestion(q.kind,[q.biz,...z.recent].slice(0,4));while(e.a===q.a&&++n<60);return e};
+  if(isNew){ // first time in this skill: what it is about, and its first kind of problem
+    const q=makeQuestion(Object.keys(KINDS).find(k=>KINDS[k].s===skill),z.recent),e=likeIt(q);
+    S.save.seen[skill]=1;learn(q.kind,FIRST[skill]);z.examples++;z.taught=(z.taught||0)+1;z.ask=q;
+    z.view={type:'example',...look(),q:e,why:'first time you meet this skill',head:'full'};return show()}
+  if(!afterPage&&!concept&&z.i>0&&!z.taught&&z.examples+newLeft<1){
+    const forced=newLeft===0&&z.i>=z.due;
     if(forced||Math.random()<.05+.25*z.sinceMiss){
-      const m=z.sinceMiss&&z.lastMiss;
-      kind=m&&!KINDS[m].c?m:pickKind(m?KINDS[m].s:skill,S.save,z.lastKind[m?KINDS[m].s:skill]);
-      why=z.sinceMiss&&z.lastMiss?'you missed this kind':'surprise example';
+      const m=z.sinceMiss&&z.lastMiss,s=m?KINDS[m].s:skill,kind=m&&!KINDS[m].c?m:pickKind(s,S.save,z.lastKind[s]);
+      if(KNOWN[kind]){const e=makeQuestion(kind,z.recent);z.examples++;z.sinceMiss=0;remember(z,e);
+        z.view={type:'example',...look(),q:e,why:m?'you missed this kind':'surprise example',head:S.save.level[s]===1?'eq':'none'};return show()}
     }
   }
-  if(kind){
-    const q=makeQuestion(kind,z.recent);
-    S.save.seen[q.skill]=1;z.examples++;z.sinceMiss=0;remember(z,q);
-    // the description fades: full the first time, equation only at level 1, then neither
-    z.view={type:'example',...look(),q,why,head:isNew?'full':S.save.level[q.skill]===1?'eq':'none'};
-  }else{
-    const missed=S.save.miss,k=concept?pickConcept(skill,S.save,z.usedForm):pickKind(skill,S.save,z.lastKind[skill]),q=makeQuestion(k,z.recent);
-    if(concept)z.usedForm=k.split('.')[1];else z.lastKind[skill]=k;remember(z,q);
-    z.view={type:'question',...look(),q,typed:'',done:false,why:(mainPart(skill)?'the skill you chose':'mixed in from another skill')+(missed[k]?', and you missed this kind before':'')};
-  }
+  const choose=()=>{const k=concept?pickConcept(skill,S.save,z.used=z.used||[],(z.stories||[]).includes(z.i)):pickKind(skill,S.save,z.lastKind[skill]);return makeQuestion(k,z.recent)};
+  let q=choose();
+  if(afterPage){for(let n=0;unknown(q).length&&n<30;n++)q=choose();if(unknown(q).length)q=makeQuestion(z.view.q.kind,z.recent)} // never two pages in a row
+  if(q.concept){z.used=z.used||[];z.used.push(q.kind)}
+  const x=unknown(q)[0];if(!x)return ask(q);
+  learn(x);z.taught=(z.taught||0)+1;z.ask=q;
+  z.view=q.concept?{type:'teach',...look(),topic:x,skill}:{type:'example',...look(),q:likeIt(q),why:'new kind of question',head:'tip'};
   show();
 }
 const ALL=Object.keys(KINDOF);
@@ -1676,11 +1936,12 @@ function answer(n){
   v.done=true;v.given=n;
   if(!calcBox.hidden)toggle(); // the calculator puts itself away
   v.ok=n===q.a||(q.kind==='ni.loss'&&n===-q.a);
+  const worth=q.concept?S.save.level[q.skill]:KINDS[q.kind].l;
   v.move=record(S.save,q,v.ok,v.hint);v.now=S.save.level[q.skill];
   if(!v.ok){z.sinceMiss++;z.lastMiss=q.kind}
   // XP: more for harder questions, a bonus once three in a row are right, and never taken away
   xpOf(S.save);S.save.hot=v.ok?(S.save.hot||0)+1:0;v.hot=S.save.hot;v.xp=v.bonus=0;
-  if(v.ok){const was=levelOf(S.save.xp).level;v.xp=5+5*KINDS[q.kind].l;v.bonus=v.hot>=3?5:0;S.save.xp+=v.xp+v.bonus;z.xp=(z.xp||0)+v.xp+v.bonus;v.up=levelOf(S.save.xp).level>was}
+  if(v.ok){const was=levelOf(S.save.xp).level;v.xp=5+5*worth;v.bonus=v.hot>=3?5:0;S.save.xp+=v.xp+v.bonus;z.xp=(z.xp||0)+v.xp+v.bonus;v.up=levelOf(S.save.xp).level>was}
   z.log.push({skill:q.skill,kind:q.kind,ok:v.ok});z.i++;
   show(true);
   cheer(v);
@@ -1770,10 +2031,14 @@ function bubble(q,v){const b=el('section',{className:'bubble',ariaLabel:'Questio
 addEventListener('scroll',()=>{if(tipFor)closeTip()},{passive:true});
 function example(v){
   const q=v.q,k=SKILLS[q.skill];
-  return[top('Solved example'),...side(q),el('h2',{textContent:k.name}),...(v.head==='none'?[]:v.head==='eq'?[el('p',{textContent:k.formula})]:[el('p',{textContent:k.idea}),el('p',{textContent:k.formula})]),
-    perch(v,.17),el('div',{className:'box'},problem(q),steps(q),el('p',{className:'ask',textContent:`Answer: ${value(q,q.a)}`})),
-    Object.assign(btn('Next',advance),{id:'next'})];
+  const fresh=v.head==='full'||v.head==='tip';
+  return[top(v.head==='full'?'New skill':v.head==='tip'?'New kind of question':'Solved example'),...side(q),el('h2',{textContent:v.head==='tip'?cap(KINDS[q.kind].label):k.name}),...(v.head==='none'?[]:v.head==='tip'?[el('p',{textContent:TIPS[q.kind]})]:v.head==='eq'?[el('p',{textContent:k.formula})]:[k.sc?rich('p',k.idea):el('p',{textContent:k.idea}),el('p',{textContent:k.formula})]),
+    perch(v,.17),el('div',{className:'box'},fresh?el('p',{className:'ask eg',textContent:'Here’s one already solved'}):null,problem(q),steps(q),el('p',{className:'ask',textContent:`Answer: ${value(q,q.a)}`})),
+    Object.assign(btn(fresh?'Got it':'Next',advance),{id:'next'})];
 }
+function teach(v){const[name,what,eg]=TEACH[v.topic];
+  return[top('Good to know'),...side(v),el('h2',{textContent:name}),el('p',{className:'what',textContent:what}),perch(v,.17),
+    el('div',{className:'box'},el('p',{className:'ask eg',textContent:'For example'}),el('p',{textContent:eg})),Object.assign(btn('Got it',advance),{id:'next'})]}
 function question(v){
   const q=v.q,z=S.quiz,out=[top(),...side(q),bubble(q,v),perch(v,q.format==='choice'?.33:.17)];
   if(q.format==='choice'){
@@ -1908,14 +2173,14 @@ async function packGame(){const z=S.quiz&&S.quiz.view&&S.quiz.view.type!=='end'?
   const body=to64(u);return`${TAG}${kind}:${body}:${sumOf(body)}!`}
 // what a pasted text holds, or a reason it can't be read. Everything is checked before it is used
 async function readGame(text){const old=text.replace(/\s/g,'');
-  if(/^\d{5}(\d{4})?$/.test(old))return{save:fromCode(old),quiz:null,book:null};
+  if(/^\d{5}(\d{4})?$/.test(old)){const c=fromCode(old);delete c.known;return{save:upgrade(c),quiz:null,book:null}};
   const m=new RegExp(TAG+'([uz]):([A-Za-z0-9+/]+):([0-9a-z]+)!').exec(old);if(!m)throw old.includes(TAG)?'cut':'none';if(sumOf(m[2])!==m[3])throw'cut';
   let u=from64(m[2]);if(m[1]==='z'){if(!window.DecompressionStream)throw'old';u=await pipe(u,new DecompressionStream('deflate-raw'))}const d=JSON.parse(new TextDecoder().decode(u)),n=(v,a,b,f)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):f;
   const s=freshSave(),i=d.save||{};s.sc=Math.round(n(i.sc,0,1e6,0));for(const k of EVERY){s.level[k]=Math.round(n((i.level||{})[k],1,3,1));if((i.seen||{})[k])s.seen[k]=1;for(const f of['right','wrong'])if((i[f]||{})[k])s[f][k]=n(i[f][k],0,9,0);const l=(i.last||{})[k];if(Array.isArray(l))s.last[k]=l.slice(-5).map(x=>x?1:0)}
-  for(const k in i.miss||{})if(has(KINDS,k))s.miss[k]=n(i.miss[k],0,3,0);s.xp=Math.round(n(i.xp,0,1e6,0));s.hot=Math.round(n(i.hot,0,1e4,0));
+  for(const k in i.miss||{})if(has(KINDS,k))s.miss[k]=n(i.miss[k],0,3,0);s.xp=Math.round(n(i.xp,0,1e6,0));s.hot=Math.round(n(i.hot,0,1e4,0));if(i.known&&typeof i.known==='object'){for(const k in i.known)if(has(KINDS,k)||has(TEACH,k))s.known[k]=1}else{delete s.known;upgrade(s)}
   const b=d.book||{},ok=x=>typeof x==='string'&&has(STICKERS,x),book={tray:[...new Set((b.tray||[]).filter(ok))],pages:[0,1,2,3].map(p=>((b.pages||[])[p]||[]).filter(x=>Array.isArray(x)&&ok(x[0])).map(x=>({id:x[0],x:n(x[1],.02,.98,.5),y:n(x[2],.02,.98,.5)}))),got:{},page:Math.round(n(b.page,0,3,0))};
   for(const k in b.got||{})if(ok(k))book.got[k]=n(b.got[k],0,1e6,1);
-  const z=d.quiz,good=z&&has(SKILLS,z.focus)&&Array.isArray(z.slots)&&[5,10].includes(z.slots.length)&&z.slots.every(x=>EVERY.includes(x))&&Array.isArray(z.log)&&z.view&&['question','example'].includes(z.view.type)&&z.view.q&&has(KINDS,z.view.q.kind)&&Array.isArray(z.view.q.steps);
+  const fine=q=>!!q&&has(KINDS,q.kind)&&Array.isArray(q.steps),z=d.quiz,good=z&&has(SKILLS,z.focus)&&Array.isArray(z.slots)&&[5,10].includes(z.slots.length)&&z.slots.every(x=>EVERY.includes(x))&&Array.isArray(z.log)&&z.view&&(['question','example'].includes(z.view.type)?fine(z.view.q):z.view.type==='teach'&&has(TEACH,z.view.topic)&&has(SKILLS,z.view.skill)&&fine(z.ask));if(good&&!fine(z.ask))z.ask=null;
   return{save:s,quiz:good?z:null,book}}
 const about=g=>{const n=g.book?g.book.tray.length+g.book.pages.reduce((t,p)=>t+p.length,0):0,w=g.book?g.book.tray.length:0;return[`Level ${levelOf(g.save.xp||0).level}`,g.book?`${n} ${n===1?'sticker':'stickers'}${n&&w<n?` (${n-w} placed)`:''}`:null,g.quiz?`a paused ${SKILLS[g.quiz.focus].name} lesson`:null].filter(Boolean).join(', ')};
 const mine=document.getElementById('mine'),mineBtn=document.getElementById('minebtn');
@@ -1968,7 +2233,7 @@ function show(stay){
   closeTip();
   const w0=S.quiz&&S.quiz.view;if(w0&&w0.type!=='end'){if(!KINDOF[w0.place])Object.assign(w0,look());if(!PEOPLE.includes(w0.who)||(HOME[w0.place]&&HOME[w0.place]!==w0.who))w0.who=castFor(w0.place)}
   const v=cur();
-  main.replaceChildren(...(!v?home():v.type==='tour'?tour(v):v.type==='end'?end():v.type==='example'?example(v):question(v)));
+  main.replaceChildren(...(!v?home():v.type==='tour'?tour(v):v.type==='end'?end():v.type==='example'?example(v):v.type==='teach'?teach(v):question(v)));
   paint();store();act();if(v&&v.type==='end'&&!v.rung){v.rung=1;Snd.play('end');if(S.quiz.sticker)Snd.play('prize');store()}
   if(!stay)scrollTo(0,0);
   const next=document.getElementById('next'),inp=document.getElementById('answer');
@@ -2023,7 +2288,7 @@ addEventListener('keydown',e=>{
 });
 
 // ---------- Boot ----------
-function boot(d){S=(d&&d.save?d:null)||load()||S;upgrade(S.save);S.tour=null;show()}
+function boot(d){S=(d&&d.save?d:null)||load()||S;upgrade(S.save);if(S.deal&&typeof S.deal==='object')DECKS=S.deal;S.tour=null;show()}
 
 
 const hot=window.claude&&window.claude.hot;
