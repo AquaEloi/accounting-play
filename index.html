@@ -260,7 +260,7 @@ header>*+*,.row>*+*,.lvl>*+*,.gain>*+*,.prize>*+*,.tabs>*+*,main button.wide>*+*
 <pattern id="plaid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 11h44M11 0v44" stroke="#1f2f55" stroke-width="13" opacity=".42"/><path d="M0 30h44M30 0v44" stroke="#dca53a" stroke-width="3" opacity=".7"/></pattern>
 <pattern id="quilt" width="86" height="86" patternUnits="userSpaceOnUse"><path d="M0 0L86 86M86 0L0 86" stroke="#6d1526" stroke-width="5" opacity=".5"/><path d="M0 0L86 86M86 0L0 86" stroke="#f3b9a0" stroke-width="1.8" stroke-dasharray="7 6" opacity=".6"/></pattern></defs></svg>
 <div id="world" aria-hidden="true"></div>
-<header><span id="ver">v4.0</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
+<header><span id="ver">v4.1</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
 <div id="wrap">
 <div id="stage"><svg id="back" aria-hidden="true"></svg><main id="main"></main><svg id="front" aria-hidden="true"></svg></div>
 <section id="calc" tabindex="-1" aria-label="Calculator" hidden>
@@ -1305,11 +1305,11 @@ const MAKERS=[
  {n:'skateboard shop',one:'skateboard',many:'skateboards',steps:['Pressing','Sanding','Painting','Assembling'],r:[2,6],pt:'sets of wheels',po:'set',pp:[8,15],use:[10,30]}
 ];
 Object.assign(SKILLS,{
- prod:{sc:1,name:'Productivity',formula:'Productivity = items made ÷ hours worked',idea:'Productivity is how much gets made for the time put in. Making more in the same number of hours means higher productivity.'},
+ prod:{sc:1,name:'Operations',formula:'Productivity = items made ÷ hours worked',idea:'Productivity is how much gets made for the time put in. Making more in the same number of hours means higher productivity.'},
  btl:{sc:1,name:'Bottlenecks',formula:'Items finished per hour = the speed of the slowest step',idea:'A bottleneck is the slowest step in making something. However fast the other steps are, nothing gets finished faster than that one allows.'},
- sup:{sc:1,name:'Supplier Costs',formula:'Total cost = price × quantity + shipping',idea:'A supplier is a business you buy from. The full cost of an order is the price of the items plus getting them to you.'},
+ sup:{sc:1,name:'The Supply Chain',formula:'Total cost = price × quantity + shipping',idea:'A supplier is a business you buy from. The full cost of an order is the price of the items plus getting them to you.'},
  reo:{sc:1,name:'Reorder Points',formula:'Reorder point = daily use × delivery days + safety stock',idea:'The reorder point is how much stock should be left when it’s time to order more, so the new delivery comes before you run out.'},
- inv:{sc:1,name:'Inventory Turnover',formula:'Inventory turnover = cost of goods sold ÷ average inventory',idea:'Inventory turnover is how many times a business sells through its stock in a year. A higher number means goods sit around for less time.'},
+ inv:{sc:1,name:'Inventory',formula:'Inventory turnover = cost of goods sold ÷ average inventory',idea:'Inventory turnover is how many times a business sells through its stock in a year. A higher number means goods sit around for less time.'},
  sc:{sc:1,name:'Supply Chain & Operations'}
 });
 const CHAIN=['prod','btl','sup','reo','inv'],EVERY=[...ORDER,...CHAIN];
@@ -1428,6 +1428,24 @@ Object.assign(IDEAS,{
  'Inventory turnover':['inv',['How many times a business sells through its stock in a year','A number that shows how quickly goods get sold and replaced'],['Average inventory','Productivity','Reorder point','Lead time']],
  'Average inventory':['inv',['The usual value of the goods a business has in stock','The starting and ending stock added together, then divided by two'],['Inventory turnover','Safety stock','Reorder point','Capacity']]
 });
+Object.assign(IDEAS,{
+ 'Raw materials':['prod',['What a product gets made from','The basic things a factory turns into a product'],['Finished goods','Operations','Safety stock','Supplier']],
+ 'Finished goods':['prod',['Products that are made and ready to sell','What comes out at the end, ready for customers'],['Raw materials','Quality control','Backorder','Operations']],
+ 'Quality control':['prod',['Checking that things are made right','Finding and fixing problems before customers see them'],['Forecasting','Logistics','Procurement','Productivity']],
+ 'Outsourcing':['btl',['Paying another business to do some of your work','Having an outside company handle a job for you'],['Quality control','Forecasting','Backorder','Capacity']],
+ 'Procurement':['sup',['Finding, choosing and buying what a business needs','The work of picking suppliers and placing orders'],['Logistics','Forecasting','Quality control','Warehouse']],
+ 'Logistics':['sup',['Moving and storing goods so they get where they need to be','Planning the trucks, routes and storage for goods'],['Procurement','Quality control','Demand','Outsourcing']],
+ 'Warehouse':['sup',['A building where goods are stored until they’re needed','A place that holds stock before it goes to stores or customers'],['Retailer','Supplier','Backorder','Logistics']],
+ 'Distributor':['sup',['A business that gets a maker’s products into stores','A company that connects the maker of a product with the stores that sell it'],['Retailer','Warehouse','Procurement','Raw materials']],
+ 'Wholesaler':['sup',['A business that sells in bulk to other businesses','A company that sells large amounts to stores, not to shoppers'],['Retailer','Warehouse','Procurement','Raw materials']],
+ 'Retailer':['sup',['A business that sells to the people who use the product','A store that sells to everyday shoppers'],['Wholesaler','Warehouse','Procurement','Raw materials']],
+ 'Stockout':['reo',['When an item people want has completely run out','When there’s nothing left to sell on the shelf or in the back'],['Backorder','Safety stock','Lead time','Reorder point']],
+ 'Backorder':['reo',['An order for something sold out, to be sent when more arrives','Buying an item now and getting it once it’s back in stock'],['Stockout','Safety stock','Lead time','Reorder point']],
+ 'Demand':['inv',['How much of something people want to buy','How many customers want a product'],['Capacity','Inventory turnover','Lead time','Average inventory']],
+ 'Forecasting':['inv',['Using clues, like past sales, to guess what comes next','Making a careful guess about future sales'],['Just-in-time','Quality control','Outsourcing','Procurement']],
+ 'Just-in-time':['inv',['Getting things right when they’re needed, not storing a lot','Having parts arrive just before they get used'],['Forecasting','Safety stock','Backorder','Outsourcing']]
+});
+IDEAS['Average inventory'][1][1]='About how much stock a business keeps through the year';
 Object.assign(EQN,{prod:'Productivity = items made ÷ hours worked',btl:'Items finished per hour = the speed of the slowest step',sup:'Total cost = price × quantity + shipping',reo:'Reorder point = daily use × delivery days + safety stock',inv:'Inventory turnover = cost of goods sold ÷ average inventory'});
 Object.assign(FILLS,{
  prod:[[`Productivity = items made ÷ ${BLANK}`,'hours worked',['price','items sold','delivery days']],[`Productivity = ${BLANK} ÷ hours worked`,'items made',['safety stock','shipping','delivery days']],[`Productivity = items made ${BLANK} hours worked`,'÷',['×','+','−']]],
@@ -1446,9 +1464,9 @@ Object.assign(FLIPS,{
 const metTerms=s=>{const t=termsOf(s),m=t.filter(x=>KNOWN[PAGE[x]]);return m.length?m:t};
 const three=l=>shuffle(l).slice(0,3),termsOf=s=>Object.keys(IDEAS).filter(t=>IDEAS[t][0]===s);
 for(const s of EVERY){
-  KINDS[s+'.def']={s,l:1,c:1,label:'pick the meaning',f(){const t=pick(metTerms(s)),[,m,mix]=IDEAS[t],a=pick(m);return{
-    ask:/s$/.test(t)&&!/loss$/.test(t)?`What are ${low(t)}?`:`What is ${/(loss|Bottleneck|Supplier|chain|point)$/.test(t)?'a ':''}${low(t)}?`,a,wrong:three(mix).map(x=>pick(IDEAS[x][1])),steps:[`${t}: ${low(a)}.`]}}};
-  KINDS[s+'.term']={s,l:1,c:1,label:'pick the term',f(){const t=pick(metTerms(s)),[,m,mix]=IDEAS[t],d=pick(m);return{
+  KINDS[s+'.def']={s,l:1,c:1,label:'pick the meaning',f(){const t=pick(metTerms(s)),[,m,mix]=IDEAS[t],a=pick(m);return{term:t,
+    ask:/s$/.test(t)&&!/(loss|Operations|Logistics)$/.test(t)?`What are ${low(t)}?`:`What is ${/(loss|Bottleneck|Supplier|chain|point|Warehouse|Distributor|Wholesaler|Retailer|Stockout|Backorder)$/.test(t)?'a ':''}${low(t)}?`,a,wrong:three(mix).map(x=>pick(IDEAS[x][1])),steps:[`${t}: ${low(a)}.`]}}};
+  KINDS[s+'.term']={s,l:1,c:1,label:'pick the term',f(){const t=pick(metTerms(s)),[,m,mix]=IDEAS[t],d=pick(m);return{term:t,
     text:`${d}.`,ask:'What is this called?',a:t,wrong:three(mix),steps:[`${t}: ${low(d)}.`]}}};
   if(FILLS[s])KINDS[s+'.fill']={s,l:1,c:1,label:'complete the equation',f(){const[e,a,w]=pick(FILLS[s]);return{
     text:e,topics:['fill'],ask:'What goes in the blank?',a:cap(a),wrong:w.map(cap),steps:[EQN[s]]}}};
@@ -1687,11 +1705,267 @@ const TIPS={
  'inv.basic':'Divide the cost of goods sold by the average inventory.','inv.avg':'Add the start and the end, then divide by two.','inv.cogs':'Work backward. Multiply how many times the stock sold by its usual value.','inv.find':'Work backward. Divide the cost of goods sold by the turnover.','inv.full':'Find the average inventory first. Then divide the cost of goods sold by it.','inv.days':'Find the turnover first. Then divide the days in the year by it.'
 };
 
+// ---------- More supply chain situations. Same shape as STORIES, plus the teaching pages each one needs ----------
+const MORE={
+prod:[[
+ ['A desk maker buys wood planks to turn into desks.','What are the planks?','Raw materials',['Finished goods','Quality control','Safety stock'],'Raw materials are what a product gets made from.','raw'],
+ ['Boxed toys sit at the factory, ready to be sent to stores.','What are they?','Finished goods',['Raw materials','Backorders','Suppliers'],'Finished goods are made and ready to sell.','done'],
+ ['At a toy factory, someone checks every toy for loose parts before it goes in a box.','What is this called?','Quality control',['Procurement','Outsourcing','Forecasting'],'Quality control is checking that things are made right.','qc'],
+ ['A bakery has flour, sugar, eggs and a cake in the window.','Which one is a finished good?','The cake',['The flour','The sugar','The eggs'],'The cake is done and ready to sell. The rest get used to make things.','done'],
+ ['A jeans factory has rolls of denim, boxes of zippers, buttons and a stack of jeans.','Which one isn’t a raw material?','The jeans',['The denim','The zippers','The buttons'],'The jeans are what the materials turn into.','raw'],
+ ['A hotel checks guests in, cleans rooms and cooks breakfast every day.','What is all of this called?','Operations',['Forecasting','Safety stock','Logistics'],'Operations is the everyday work of running the business.','ops'],
+ ['A coffee shop moves its cups next to the machine. Now the same workers serve more people each hour.','What improved?','Productivity',['Lead time','Demand','Safety stock'],'More gets done in the same time.','prod'],
+ ['A juice company tastes a little of every batch before selling it.','Why does it do that?','To catch problems before customers do',['To use up extra juice','To make the juice cost more','To slow down its workers'],'That’s the point of quality control.','qc'],
+ ['Think about what a theme park does every day.','Which one is part of its operations?','Running the rides',['The weather','A visitor’s day off work','Another park’s prices'],'Operations is the work the business itself does.','ops'],
+ ['A shop makes candles and sells them.','Which one is a raw material?','Wax',['A finished candle','A customer','The delivery truck'],'Wax gets turned into candles.','raw'],
+ ['A phone company has a team that finds faulty phones before they’re sent out.','What does this team do?','Quality control',['Logistics','Procurement','Forecasting'],'They make sure bad products don’t reach customers.','qc']
+],[
+ ['A toy maker finds loose wheels on several toy cars, right before they ship.','What should it do first?','Hold the cars and fix the problem',['Ship them and wait for complaints','Lower the price and say nothing','Make the next batch faster'],'It’s easier to fix a problem before it reaches customers.','qc'],
+ ['Cooks at a restaurant keep walking across the kitchen to get plates.','What would raise their productivity?','Moving the plates closer',['Buying more plates','Making the menu longer','Asking them to work later'],'Less time wasted means more meals in the same hours.','prod'],
+ ['Customers keep telling a chair factory that the legs are wobbly.','Where should it look first?','The step where legs are attached',['The step where chairs are boxed','Its advertising','The trucks that deliver the wood'],'Quality control works best at the step causing the problem.','qc'],
+ ['A furniture maker has a room full of unsold tables and very little wood.','What should it focus on?','Selling the tables it already has',['Making more tables right away','Buying as much wood as it can','Hiring more people to build'],'It already has plenty of finished goods.','done'],
+ ['A new worker is slow because nobody showed her the steps.','What would help most?','Training her',['Giving her less time','Adding more steps','Buying more materials'],'Knowing how to do the job well raises productivity.','prod'],
+ ['A bakery makes all of its cakes on Monday, and many go stale by Friday.','What should it change?','Bake smaller batches more often',['Bake twice as many on Monday','Stop checking the cakes','Store more flour'],'Some finished goods don’t keep for long.','done'],
+ ['A shirt factory sometimes gets cloth with holes in it.','When is the best time to check for that?','When the cloth arrives',['After the shirts are sewn','After the shirts are sold','When a customer returns one'],'Checking raw materials early means no work is wasted on bad cloth.','raw'],
+ ['A clinic wants to see more patients without hiring anyone.','What should it try?','Cutting steps that waste time',['Making its forms longer','Closing an hour earlier','Ordering more supplies'],'Smoother operations let the same people do more.','ops'],
+ ['A machine at a factory keeps breaking down, and everyone has to stop and wait.','What would help most?','Fixing it up on a regular schedule',['Running it faster','Waiting until it breaks again','Hiring more people to wait'],'Regular care keeps the everyday work moving.','ops'],
+ ['A mug shop’s packers rush to be faster, and now a lot of mugs arrive broken.','What should they do?','Slow down enough to pack safely',['Go even faster','Use less padding','Stop counting broken mugs'],'Speed doesn’t help if the product can’t be used.','prod']
+],[
+ ['A factory stops checking its products to save time. A month later, returns shoot up.','What does that tell you?','The time it saved got lost fixing mistakes',['Checking products causes returns','Its customers changed their minds','Its products got better'],'Quality control costs a little time but can save a lot.','qc'],
+ ['Raw materials keep arriving at a factory, but very few finished goods come out.','What is the most likely reason?','Something inside is slowing the work',['Its suppliers are too slow','Its customers buy too much','It has too few materials'],'There’s plenty going in, so the holdup is in the middle.','raw+done'],
+ ['Two restaurants have the same staff, the same hours and equally good food. One serves many more people.','What does that tell you?','Its operations run more smoothly',['Its food costs less to make','Its workers are paid less','Its supplier is closer'],'With the same people and hours, how the work is done makes the difference.','ops'],
+ ['A factory runs perfectly, but unsold goods keep piling up in the back.','What does that mean?','It’s making more than it can sell',['It isn’t making enough','Its workers are too slow','Its goods aren’t finished'],'Making goods is only half of it. They have to sell, too.','done'],
+ ['A backpack maker switches to cheaper cloth, and now more backpacks fail inspection.','What does that suggest?','The cheap cloth may not be a bargain',['The inspectors are too fast','It should stop inspecting','The cloth is better than before'],'Raw materials affect the quality of everything made from them.','raw'],
+ ['A bank changes how people line up. With the same number of workers, waits get much shorter.','What does that show?','Better operations can help without more staff',['The bank needed far fewer customers','Shorter lines always need more workers','Its workers were all on vacation'],'Changing how work flows can make a big difference.','ops'],
+ ['Workers at a factory make fewer items per hour near the end of very long shifts.','What does that suggest?','Tired workers are less productive',['Longer shifts always raise productivity','The materials got heavier','The morning shift is too short'],'More hours don’t always bring much more work.','prod'],
+ ['For a whole year, quality checks at a factory find almost nothing wrong.','What does that most likely mean?','The work is being done well',['Quality no longer matters','The checks cause problems','It should make its goods worse'],'Few problems is the goal, and the checks help keep it that way.','qc'],
+ ['A paint maker finds the same flaw in every can, but only in cans from one machine.','What is the likely cause?','That machine',['The customers','The delivery trucks','All of its workers'],'Tracing a problem back to one step is part of quality control.','qc']
+]],
+btl:[[
+ ['A small soap brand pays another company to pack its soap.','What is this called?','Outsourcing',['Forecasting','Quality control','A backorder'],'Outsourcing is paying another business to do some of your work.','out'],
+ ['A theater can seat 300 people at the most.','What is that number?','Its capacity',['Its demand','Its lead time','Its reorder point'],'Capacity is the most it can handle at once.','cap'],
+ ['At an airport, check-in is quick, but the security line is very long.','Where is the bottleneck?','Security',['Check-in','The airplane','The parking lot'],'The slowest step holds everyone up.','btl'],
+ ['A dentist pays an outside company to handle her workers’ paychecks.','What is she doing?','Outsourcing',['Forecasting','Adding capacity','Placing a backorder'],'Another business is doing part of her work.','out'],
+ ['A delivery van is packed so full that not one more box will fit.','What has it reached?','Its capacity',['Its reorder point','Its lead time','Its demand'],'It can’t hold any more.','cap'],
+ ['In a school cafeteria, the food is ready, but there’s only one cashier and a long line.','What is the bottleneck?','The cashier',['The food','The tables','The students'],'Everyone has to wait for the slowest step.','btl'],
+ ['A shoe brand designs its own shoes. Another company’s factory makes them.','What did it outsource?','Making the shoes',['Designing the shoes','Both of them','Neither of them'],'Outsourced work is the part another business does.','out'],
+ ['At a laundry, the washers finish on time, but wet clothes pile up because the dryers are always full.','What is the bottleneck?','The dryers',['The washers','The soap','The customers'],'Work piles up in front of the slowest step.','btl'],
+ ['Every room in a hotel is booked tonight.','What does that mean?','It’s at full capacity',['It has a stockout of beds','It has no operations','It has too few guests'],'It can’t take anyone else tonight.','cap'],
+ ['At a sandwich shop, everyone ends up waiting for the toaster.','What is the toaster?','The bottleneck',['The supplier','The safety stock','The finished good'],'It’s the slow step everything else waits for.','btl'],
+ ['A restaurant pays a cleaning company instead of having its own cleaning staff.','What is this called?','Outsourcing',['Just-in-time','Procurement','Quality control'],'The restaurant hands that work to another business.','out']
+],[
+ ['A sandwich shop’s only slow step is toasting.','What should it buy?','A second toaster',['A second cash register','More tables','A bigger sign'],'Adding to the bottleneck speeds up the whole line.','btl'],
+ ['A small bakery gets one huge order that’s far more than it can bake.','What could it do?','Pay another bakery to make part of it',['Buy a second building for one order','Promise it all and hope','Turn away its regular customers'],'Outsourcing can cover a short burst of extra work.','out+cap'],
+ ['A roller coaster leaves with empty seats because it takes so long to load people.','What would help the line move?','Loading riders faster',['Making the ride longer','Building a bigger gift shop','Raising the speed limit'],'Loading is the bottleneck, not the number of seats.','btl'],
+ ['A hospital’s lab can’t keep up, while a trained worker in another room has free time.','What should the hospital do?','Have that worker help in the lab',['Send the lab more tests','Close the lab early','Give the worker a longer break'],'Moving help to the bottleneck gets everything moving.','btl'],
+ ['A game company is great at design but keeps making mistakes with shipping.','What could it outsource?','Shipping',['Design','Both, so it does nothing itself','Nothing, because outsourcing isn’t allowed'],'Businesses often outsource work that others do better.','out'],
+ ['A gym is packed at 6 p.m. and nearly empty at noon.','How can it make better use of its capacity?','Offer a lower price at noon',['Close at noon','Offer a lower price at 6 p.m.','Take out some machines'],'Moving some people to quiet hours uses space that’s sitting empty.','cap'],
+ ['A factory’s slowest machine stops for an hour every day while its worker eats lunch.','What would help most?','Having someone cover the machine at lunch',['Stopping every machine at lunch','Making lunch longer','Speeding up a different machine'],'Every minute the bottleneck stops, the whole factory loses.','btl'],
+ ['A car wash has long lines on Saturdays but not on other days.','What should it do?','Add workers on Saturdays',['Add workers every day','Close on Saturdays','Build a second car wash'],'It needs more capacity only when it’s busy.','cap'],
+ ['A sauce company is famous for its secret recipe. It wants to outsource some work.','What should it probably keep doing itself?','Making the sauce',['Cleaning the offices','Driving the trucks','Printing the labels'],'It makes sense to protect the thing that makes a business special.','out'],
+ ['A factory’s work is slow, and it’s thinking about buying a costly machine.','What should it do first?','Find out which step is slowest',['Buy the biggest machine','Buy one for every step','Hire more salespeople'],'A new machine helps only if it speeds up the bottleneck.','btl']
+],[
+ ['A brand outsources its lamps to another factory, and many of them break. Customers are upset with the brand.','What does that show?','A brand still answers for work it outsources',['Outsourced work is always better','Customers should call the factory','The brand has no customers'],'Customers see the name on the box, whoever made it.','out'],
+ ['A factory is busy every hour of every day, and orders keep growing.','What does that tell you?','It will need more capacity soon',['It should turn off a machine','It has too much capacity','Its orders will stop growing'],'There’s no room left for the extra orders.','cap'],
+ ['The step before a bottleneck gets much faster. Nothing else changes.','What happens?','More unfinished work piles up',['More goods get finished','The bottleneck speeds up too','The pile goes away'],'The slow step still handles the same amount.','btl'],
+ ['A company outsources its work to a cheaper factory far away. It saves money, but orders now take longer.','What does that show?','A lower cost can come with a longer wait',['Outsourcing is always a mistake','Distance doesn’t matter','Its customers will never notice'],'Outsourcing is a choice with good and bad sides.','out'],
+ ['A huge new stadium is mostly empty at every game.','What does that tell you?','It has more capacity than it needs',['It needs more seats','It’s a bottleneck','Its capacity is too low'],'Unused capacity still costs money to keep up.','cap'],
+ ['A restaurant adds tables, but its kitchen was already falling behind.','What will likely happen?','Customers will wait longer for food',['Food will come out faster','The kitchen will catch up','Fewer people will order'],'More orders reach a step that’s already the bottleneck.','btl'],
+ ['A company outsources everything it makes to one factory. That factory closes for a month.','What does that show?','Depending on one partner is risky',['It has too many partners','It should outsource faster','Closing doesn’t affect anyone else'],'With no backup, one closed factory stops everything.','out'],
+ ['A hospital makes check-in much faster, but patients still wait just as long to be seen.','What does that tell you?','Check-in wasn’t the bottleneck',['Check-in is still too slow','The hospital has no bottleneck','Patients arrive too early'],'Speeding up a step helps only if it was the slow one.','btl'],
+ ['A factory never stops its machines, not even for repairs.','What’s the risk?','A breakdown could cut its capacity',['It will finish too early','Its machines will get faster','It will run out of customers'],'Skipping repairs can cost a lot more time later.','cap']
+]],
+sup:[[
+ ['Goods are kept in a huge building until stores need them.','What is the building called?','A warehouse',['A retailer','A bottleneck','A supply chain'],'A warehouse is a place to store goods.','ware'],
+ ['A shoe store sells one pair at a time to people who walk in.','What is the store?','A retailer',['A wholesaler','A warehouse','A raw material'],'A retailer sells to the people who use the product.','retail'],
+ ['A company buys toys by the truckload and sells big boxes of them to toy shops.','What is the company?','A wholesaler',['A retailer','A customer','A bottleneck'],'A wholesaler sells in bulk to other businesses.','whole'],
+ ['A soda brand picks one company to get its drinks into stores all over the state.','What is that company?','A distributor',['A retailer','A raw material','A bottleneck'],'A distributor gets a maker’s products into stores.','dist'],
+ ['Someone plans the trucks, the routes and where goods are stored along the way.','What kind of work is this?','Logistics',['Quality control','Forecasting','Outsourcing'],'Logistics is moving and storing goods.','logi'],
+ ['A hospital worker finds suppliers, compares their offers and places orders.','What kind of work is this?','Procurement',['Logistics','Quality control','Forecasting'],'Procurement is finding and buying what a business needs.','proc'],
+ ['Think about how bread gets to your table.','Which comes first in the supply chain?','Growing the wheat',['Baking the bread','Driving it to the store','Selling it to a shopper'],'A supply chain starts with raw materials.','chain'],
+ ['A toy goes from a factory to a warehouse to a toy store to a child.','Who is the retailer?','The toy store',['The factory','The warehouse','The child'],'The retailer is the one that sells to the person buying the toy.','retail'],
+ ['A company decides which truck goes to which city, and when.','What is it working on?','Logistics',['Procurement','Quality control','Demand'],'Getting goods from place to place is logistics.','logi'],
+ ['Before buying new desks, a school compares three companies.','What is the school doing?','Procurement',['Forecasting','Outsourcing','Logistics'],'Choosing who to buy from is part of procurement.','proc'],
+ ['One business sells soup by the can to shoppers. Another sells it by the truckload to stores.','Which one is the wholesaler?','The one selling by the truckload',['The one selling by the can','Both of them','Neither of them'],'Wholesalers sell a lot at once, to other businesses.','whole']
+],[
+ ['A company’s delivery trucks keep crossing each other’s paths all over town.','What would help?','Planning better routes',['Buying more trucks','Driving at night with no plan','Making each trip longer'],'Good logistics saves time and fuel.','logi'],
+ ['A company’s only warehouse is in the east, and customers in the west wait a long time.','What would help?','Opening a warehouse in the west',['Closing the warehouse in the east','Moving farther east','Asking them to order less'],'Storing goods closer to customers gets them there sooner.','ware'],
+ ['A small shop wants to pay less for each item and can buy a lot at once.','Who should it buy from?','A wholesaler',['Another small shop','Its own customers','A delivery driver'],'Buying in bulk usually costs less for each item.','whole'],
+ ['A restaurant has two fish suppliers with the same price.','What should it look at next?','Which one brings fresh fish on time',['Which one has the nicest logo','Which one is the oldest','Which one has the biggest truck'],'Good procurement looks at quality and timing, not only price.','proc'],
+ ['Workers at a warehouse spend a lot of time hunting for items.','What would help most?','Labeling the shelves and tracking items',['Making the warehouse bigger','Mixing up the shelves','Turning away new orders'],'A warehouse works best when everything has a known place.','ware'],
+ ['Ice cream has to travel across the country in summer.','What does it need?','A refrigerated truck',['The cheapest truck','A longer route','A bigger label'],'Logistics includes keeping goods in good shape on the way.','logi'],
+ ['An inventor makes a great toy but doesn’t know how to get it into stores.','Who could help?','A distributor',['A raw material supplier','A quality inspector','Another inventor'],'Distributors already work with lots of stores.','dist'],
+ ['A shop’s supplier suddenly raises its prices.','What should the shop do first?','Compare offers from other suppliers',['Stop selling everything','Order twice as much','Pay it without looking around'],'Checking other choices is a normal part of procurement.','proc'],
+ ['Every day, a company’s truck leaves half empty.','What would save money?','Combining orders to fill the truck',['Sending two trucks','Using a bigger truck','Driving a longer route'],'A full truck costs about the same to drive as a half-empty one.','logi'],
+ ['A hospital far away needs a medicine by tomorrow.','How should it be sent?','By plane',['By ship','By train, once it’s full','By the cheapest way, however long'],'When time matters most, faster shipping is worth the cost.','logi']
+],[
+ ['Bad weather ruins the cotton crop. Months later, shirts cost more in stores.','What does that show?','A problem at the start travels down the chain',['Stores don’t depend on what farms grow','Bad weather affects only the farmers','The cotton had nothing to do with shirts'],'Every part of a supply chain depends on the ones before it.','chain'],
+ ['A store starts buying straight from a factory instead of from a wholesaler.','What’s the likely trade-off?','It may pay less but has more to handle',['It pays more and does nothing','It no longer needs customers','It turns into a wholesaler'],'The wholesaler was doing work that the store now has to do.','whole'],
+ ['A company picks a cheaper supplier that’s much farther away. Then fuel prices jump.','What could happen?','The savings could disappear',['The supplier moves closer','Shipping becomes free','The goods get cheaper'],'Moving goods is part of what they cost.','logi'],
+ ['A store shares its sales numbers with its suppliers every week.','How does that help?','Suppliers can get the right amount ready',['Suppliers can stop making goods','The store never has to order','Customers pay the suppliers'],'Sharing information helps the whole supply chain plan.','chain+sup'],
+ ['The nearest warehouse is out of an item, so it ships from one across the country.','What’s the likely result?','The delivery costs more and takes longer',['The delivery gets there sooner','The item changes','The warehouse closes'],'That’s why companies think about what to keep in each warehouse.','ware'],
+ ['Shoppers learn that a coffee brand’s supplier treats its workers badly, and they stop buying it.','What does that show?','People care about the whole supply chain',['People care only about price','Suppliers don’t affect a brand','The coffee tastes different'],'What happens at a supplier can affect the brand that uses it.','chain+sup'],
+ ['Drivers at one trucking company stop working, and shelves go empty at many different stores.','What does that show?','Many stores depended on the same link',['The stores don’t need trucks','Each store has its own drivers','The shelves were too big'],'One weak link can affect lots of businesses.','chain'],
+ ['A buyer always picks the lowest price. Orders keep coming late or broken.','What does that show?','Price isn’t the only thing that matters',['The lowest price is always the best','Late and broken orders cost nothing','It should place its orders more often'],'Good procurement weighs price, quality and timing together.','proc'],
+ ['Goods leave the warehouse in perfect shape but reach stores damaged.','Where should the company look?','At how they’re packed and moved',['At how they’re made','At the store’s prices','At its raw materials'],'The damage happens on the way, so it’s a logistics problem.','logi']
+]],
+reo:[[
+ ['A customer wants a game, but the shelf is empty and there’s none in the back.','What is this called?','A stockout',['A backorder','Safety stock','Lead time'],'A stockout is when an item runs out completely.','sout'],
+ ['A jacket is sold out. A customer pays for one now, and the store will send it when more arrive.','What is this called?','A backorder',['A stockout','Safety stock','A forecast'],'A backorder is an order the store will fill later.','back'],
+ ['A shop keeps a few extra umbrellas in case of a surprise storm.','What are they?','Safety stock',['Backorders','Raw materials','Lead time'],'Safety stock is there for surprises.','safe'],
+ ['A line drawn on a bin says, “Order more when you get down to here.”','What does the line mark?','The reorder point',['The lead time','The capacity','A stockout'],'It shows when it’s time to order.','rop'],
+ ['Someone orders a couch in March, and it arrives in May.','What is that wait called?','Lead time',['Safety stock','A forecast','Capacity'],'Lead time runs from placing the order to getting it.','lead'],
+ ['A pharmacy has none of a certain medicine left.','What does it have?','A stockout',['A backorder','Safety stock','A reorder point'],'It has completely run out.','sout'],
+ ['A website says, “Sold out! Order now and we’ll ship it in two weeks.”','What is it offering?','A backorder',['Safety stock','A forecast','A discount'],'You can order now, and it comes once there’s more.','back'],
+ ['A bike shop needs a new part.','Which one likely has the longest lead time?','A part coming by ship from overseas',['A part from the shop next door','A part from across town','A part already on the shelf'],'The farther and slower the trip, the longer the wait.','lead'],
+ ['A bakery always has one spare bag of flour that it uses only in an emergency.','What is the spare bag?','Safety stock',['A finished good','A backorder','The lead time'],'It’s extra, just in case.','safe'],
+ ['A print shop orders more ink whenever it’s down to its last two cartridges.','What are the two cartridges?','Its reorder point',['Its lead time','Its capacity','Its backorder'],'That’s the amount that tells it to order.','rop'],
+ ['A shelf is empty, so a shopper goes to a different store.','What did the stockout cost the first store?','A sale',['A supplier','Its lead time','Its warehouse'],'When something runs out, customers may buy it elsewhere.','sout']
+],[
+ ['A popular doll is sold out, but many customers say they’ll wait for it.','What should the store do?','Take backorders',['Send them to another store','Stop selling the doll for good','Hide the empty shelf'],'Backorders save sales that would have been lost.','back'],
+ ['A shop keeps forgetting to order more until something runs out.','What would help most?','Setting a reorder point for each item',['Ordering only once a year','Waiting for customers to complain','Taking items off the shelf'],'A reorder point is a reminder built into the stock itself.','rop'],
+ ['Some weeks, a supplier delivers in two days. Other weeks, it takes ten.','What should the shop do?','Keep more safety stock',['Keep less safety stock','Order only when it runs out','Count on two days every time'],'When the wait is hard to predict, a little extra helps.','safe'],
+ ['A toy store knows the holidays will be busy.','What should it do?','Order extra ahead of time',['Order after the holidays','Order the same as always','Wait for the shelves to empty'],'Planning ahead helps it avoid a stockout.','sout'],
+ ['A store learns that its backordered shoes will be a month late.','What should it do?','Tell customers and give a new date',['Say nothing and hope','Cancel every order in the store','Send a different pair without asking'],'Customers will often wait if they know what’s going on.','back'],
+ ['Think about what would happen if each of these ran out.','Which one most needs safety stock?','Medical gloves at a hospital',['Postcards at a gift shop','Party hats at a toy store','Mints at a restaurant'],'The more serious a stockout would be, the more it’s worth having extra.','safe'],
+ ['A shop is tired of waiting weeks for deliveries.','What would shorten its lead time?','Using a supplier that’s closer',['Ordering from farther away','Keeping fewer items','Ordering later'],'A shorter trip usually means a shorter wait.','lead'],
+ ['A shop sells fresh flowers, which last only a few days.','How should it order?','Small amounts, often',['Huge amounts, once a month','Once a year','Only after it runs out'],'A big safety stock of flowers would wilt before it sold.','safe'],
+ ['One item at a store sells out all the time. Another hardly ever sells.','Which one should it watch more closely?','The one that sells out',['The one that hardly sells','Neither of them','Whichever is on the top shelf'],'Fast sellers are the ones most likely to have a stockout.','sout'],
+ ['A café set its reorder point for milk two years ago. It’s much busier now.','What should it do?','Raise it, because milk runs out faster',['Lower it, because milk is heavy','Leave it, because it was right once','Stop using one'],'A reorder point has to match how fast things get used today.','rop']
+],[
+ ['A store never runs out of anything, but its back room is overflowing.','What does that suggest?','It may be keeping too much stock',['It needs more safety stock','Its reorder points are too low','It has too many stockouts'],'Extra stock takes up space and money.','safe'],
+ ['A company has a long list of backorders for one new product.','What does that tell you?','People want more than it can supply right now',['Hardly anyone wants to buy the product','It has far too much of it in stock','Its supplier delivers on the same day'],'Backorders pile up when orders come faster than stock.','back'],
+ ['A shop has stockouts, but only on weekends.','What does that suggest?','Items sell faster on weekends than it planned',['Its supplier is closed on Mondays','It has too much stock on weekends','Customers don’t shop on weekends'],'When a stockout happens can tell you why it happens.','sout'],
+ ['More and more customers cancel their backorders.','What’s the likely reason?','The wait is too long for them',['The wait is too short','The item is in stock','They want to order more'],'People will wait, but not forever.','back'],
+ ['A store gets rid of its safety stock to save money. Then a storm delays every truck.','What’s likely to happen?','It will run out of some things',['Its trucks will get there early','It will have too much stock','Nothing, because storms are rare'],'Safety stock covers exactly this kind of surprise.','safe'],
+ ['A shop switches to a cheaper supplier with a much longer lead time.','What does the shop have to do now?','Plan further ahead',['Order later than before','Stop keeping stock','Order only on sunny days'],'A longer wait means ordering sooner.','lead'],
+ ['A shopper’s favorite cereal is sold out, so he tries another brand and likes it better.','What does that show?','A stockout can lose a customer for good',['Stockouts never matter','He’ll always come back','The store has too much cereal'],'It’s not always only one lost sale.','sout'],
+ ['A store’s computer says it has 10 lamps, but the shelf and the back room are empty.','What’s the problem?','Its records are wrong',['Its lead time is too short','It has too much safety stock','Its lamps are on backorder'],'If the records are off, it won’t know when to order.','rop'],
+ ['New stock always arrives just as the last item sells, and the shop keeps nothing extra.','What’s the risk?','One late delivery would leave it with none',['It will soon have far too much stock','Its deliveries will come too early','There’s no risk if sales are good'],'With no safety stock, everything has to go right.','safe']
+]],
+inv:[[
+ ['During a heat wave, lots of people want to buy fans.','What is high?','Demand for fans',['Lead time for fans','The reorder point','The safety stock'],'Demand is how much of something people want to buy.','dem'],
+ ['A store looks at last year’s sales to guess what it will sell this year.','What is it doing?','Forecasting',['Outsourcing','Quality control','Taking backorders'],'Forecasting is making a careful guess about the future.','fore'],
+ ['A car factory gets its seats on the same morning they go into the cars.','What is this called?','Just-in-time',['Safety stock','Outsourcing','A backorder'],'Just-in-time means things arrive right when they’re needed.','jit'],
+ ['It’s the middle of a cold winter.','What is demand for sunscreen probably like?','Low',['High','The same as in summer','Impossible to guess'],'Fewer people want sunscreen in winter.','dem'],
+ ['An ice cream shop checks the weather report to guess how busy it will be.','What is it doing?','Forecasting',['Procurement','Quality control','Outsourcing'],'It’s using a clue about the future to plan.','fore'],
+ ['A burger place starts cooking each burger only after someone orders it.','What idea is it using?','Just-in-time',['Safety stock','Forecasting','A reorder point'],'It makes things only when they’re needed.','jit'],
+ ['People line up around the block for a new video game.','What does that show?','High demand',['Low demand','A long lead time','Low capacity'],'Lots of people want to buy it.','dem'],
+ ['Here are four things you might hear at a clothing store.','Which one is a forecast?','“We’ll probably sell more coats this fall.”',['“We sold a lot of coats last week.”','“The coats are by the front door.”','“This coat comes in three sizes.”'],'A forecast is about what’s likely to happen next.','fore'],
+ ['At a grocery store, milk sells out and gets replaced every couple of days. Candles sit for months.','What does milk have more of?','Inventory turnover',['Lead time','Safety stock','Quality control'],'Milk gets sold and replaced much more often.','turn'],
+ ['A shop near a train station sells umbrellas.','When is demand likely highest?','On rainy days',['On sunny days','Every day the same','When the shop is closed'],'More people want umbrellas when it’s raining.','dem'],
+ ['Some months a shop has a lot of stock, and some months it has less. The owner wants one number for the usual amount.','What should she look at?','Average inventory',['Demand','Lead time','Capacity'],'Average inventory shows how much stock is usually on hand.','avg']
+],[
+ ['A forecast says this summer will be very hot.','What should a store that sells fans do?','Order more fans early',['Order fewer fans','Wait until fall','Put its fans in storage'],'A forecast helps only if the business acts on it.','fore'],
+ ['Everyone wanted a certain toy last month, but now hardly anyone does.','What should a toy store do?','Order less of it',['Order more of it','Order the same amount forever','Raise its price a lot'],'Orders should follow demand.','dem'],
+ ['A factory wants parts to arrive just-in-time.','What does it need most?','Suppliers that are always on time',['The biggest warehouse it can find','A year’s worth of parts','Suppliers that are far away'],'With no extra parts around, a late delivery stops the work.','jit'],
+ ['A store has a pile of old phone cases that nobody is buying.','What would help its inventory turnover?','Putting them on sale',['Ordering more of them','Hiding them in the back','Raising their price'],'Selling slow items clears space for things people want.','turn'],
+ ['A bakery’s forecasts are often wrong.','What would improve them?','Looking at past sales and coming events',['Guessing a random number','Asking one customer','Always picking the highest number'],'Good forecasts are built on good clues.','fore'],
+ ['Every night, a sandwich shop throws out leftover bread.','What should it do?','Buy closer to what it expects to use',['Buy even more bread every morning','Stop trying to guess what will sell','Buy all of its bread once a month'],'Matching orders to a forecast cuts waste.','fore'],
+ ['A clinic is far from its suppliers, and the roads often close.','Is just-in-time a good fit?','No, it should keep some extra supplies',['Yes, because roads don’t matter','Yes, because clinics never run out','No, it should stop ordering'],'Just-in-time works best when deliveries can be trusted.','jit'],
+ ['A company is about to sell something brand new, so it has no past sales to look at.','How can it forecast demand?','Look at how similar products sold',['Skip it and make a million','Assume that nobody will buy it','Wait a few years'],'Similar products give a clue about what to expect.','fore+dem'],
+ ['At a food truck, everyone is ordering tacos and nobody is ordering soup.','What should it do?','Spend more of its time making tacos',['Make more soup in case people change','Stop making tacos for a while','Make the same amount of both'],'It makes sense to put the work where the demand is.','dem'],
+ ['It’s January, and a store still has shelves full of holiday decorations.','What should it probably do?','Sell them at a discount',['Order more of them','Raise their price','Keep the shelves full until December'],'Clearing them out makes room for things people want now.','turn']
+],[
+ ['A store’s forecast was much too high.','What’s the likely result?','It has too much stock left over',['It runs out right away','Its customers want more','Its supplier runs late'],'It ordered for sales that never came.','fore'],
+ ['A store’s forecast was much too low.','What’s the likely result?','It runs out while people still want more',['It has piles of extra stock left over','Demand for its goods drops to zero','Its deliveries start to come early'],'It didn’t order enough for the real demand.','fore'],
+ ['A factory uses just-in-time. One truck is late, and the whole factory stops.','What does that show?','Just-in-time leaves little room for delays',['Just-in-time needs a big warehouse','Trucks aren’t important','The factory had too many parts'],'Less extra stock means less protection.','jit'],
+ ['After switching to just-in-time, a factory no longer needs its big storage room.','What’s the benefit?','Less space and money are tied up in stock',['Its suppliers can deliver late','Its parts last longer','It never has to order again'],'Parts get used right away instead of sitting around.','jit'],
+ ['A snack shows up in a popular video, and sales jump for one week.','Should the store order that much every week from now on?','Not yet, because the jump may not last',['Yes, because demand never drops','Yes, because one week is plenty to go on','No, because the snack is bad'],'A good forecast looks at more than one unusual week.','fore'],
+ ['A town has two bakeries, and one of them closes.','What will likely happen to demand at the other?','It will go up',['It will go down','It will drop to zero','It can’t change'],'People who still want bread have one place to get it.','dem'],
+ ['A store raises the price of a snack a lot, and nothing else changes.','What will likely happen to demand?','Fewer people will buy it',['More people will buy it','Everyone will buy two','Nobody will notice'],'When a price goes up, demand usually goes down.','dem'],
+ ['A manager says, “Our forecasts are never exactly right.”','Are they still useful?','Yes, because they help the business plan',['No, because they have to be perfect','No, because the past never helps','Yes, because they’re always right'],'A close guess is better than no plan at all.','fore'],
+ ['A shop stops carrying the things that hardly ever sold, and its inventory turnover goes up.','What does that mean?','More of its stock is what people want',['Its stock sits around longer','It has fewer customers','Its shelves are empty'],'Turnover rises when goods don’t sit around unsold.','turn']
+]]};
+// the first ones, with the arithmetic taken out: [skill, stage, which one, the new story]
+const REDO=[
+ ['prod',0,0,['A shop’s workers put in the same hours as last week, but they made a lot more sandwiches.','What went up?','Productivity',['Safety stock','Lead time','Average inventory'],'Productivity is how much gets made for the time put in.']],
+ ['prod',1,0,['Two bakers work the same hours and make the same bread. The second one fills far more trays.','Who is more productive?','The second one',['The first one','Neither, because their hours match','You can’t tell without the price'],'More gets made in the same amount of time.']],
+ ['prod',1,3,['With a new machine, the same workers make more cups every hour.','What changed?','Productivity went up',['Productivity went down','Lead time went up','Safety stock went down'],'They make more in each hour.']],
+ ['prod',2,2,['Two shops make the same number of candles every day. Shop A needs far fewer hours of work to do it.','What does that tell you?','Shop A is more productive',['Shop B is more productive','They’re equally productive','Shop B makes more candles'],'Shop A gets the same amount done in less time.']],
+ ['btl',1,0,['At a bag workshop, cutting and packing are quick, but sewing is slow. It can buy one new machine.','Which would help most?','Another sewing machine',['A faster cutting machine','Another packing machine','Any of them would help the same'],'Sewing is the bottleneck, so speeding it up is what gets more finished.']],
+ ['btl',2,1,['A factory can make far more toys each day than it can sell.','What should it do about its capacity?','Leave it alone for now',['Buy more machines','Add a night shift','Build a second factory'],'It already has more capacity than it needs.']],
+ ['sup',1,2,['A shop pays the same amount for shipping no matter how many mugs it orders.','How can it lower the shipping cost for each mug?','Order more mugs at once',['Order one mug at a time','Order more often','Charge more for each mug'],'The same shipping charge gets shared by more mugs.']],
+ ['sup',1,3,['A supplier gives a discount for buying a huge pile of cups. It would take the shop many years to use them.','Should it take the deal?','No, because most would sit for years',['Yes, because a discount always saves money','Yes, because the shipping must be free','No, because discounts raise the price'],'A lower price doesn’t help if the goods aren’t needed.']],
+ ['inv',0,1,['A store’s stock goes up and down all year. The owner finds the usual amount, somewhere in the middle.','What did she find?','Its average inventory',['Its inventory turnover','Its safety stock','Its capacity'],'Average inventory is how much stock is usually on hand.']],
+ ['inv',0,4,['A shoe store sold its whole stock and replaced it four times this year.','What does the four measure?','Its inventory turnover',['Its average inventory','Its lead time','Its safety stock'],'Inventory turnover counts how many times the stock gets sold.']],
+ ['inv',1,3,['A toy store sells the same amount as last year but keeps much less in stock.','What happens to its inventory turnover?','It goes up',['It goes down','It stays the same','It drops to zero'],'The same sales from a smaller stock means the stock sells through more often.']],
+ ['inv',2,1,['Two shoe stores sell the same amount. Store B keeps much less in stock.','What does that tell you?','Store B has the higher inventory turnover',['Store A has the higher inventory turnover','Their inventory turnover is the same','Store B sells less'],'Store B’s stock gets sold and replaced more often.']],
+ ['inv',2,2,['A fruit stand’s inventory turnover is very low, so its fruit sits for a long time.','What’s the likely problem?','A lot of fruit is spoiling',['It sells out every morning','It needs much more fruit','Its fruit is too fresh'],'Fresh food needs a high turnover.']]
+];
+STORIES.reo[0][3][3]=['On the day the last of it runs out','Once a year, no matter how much is left','After customers start to complain'];
+for(const[s,l,i,x]of REDO)STORIES[s][l][i]=x;
+Object.assign(TEACH,{
+ raw:['Raw materials','Raw materials are what a product gets made from, before any work is done on them.','A pizza shop’s flour, cheese and tomatoes are its raw materials.'],
+ done:['Finished goods','Finished goods are products that are made and ready to sell.','Pickles that are jarred, labeled and boxed are finished goods. The cucumbers weren’t.'],
+ qc:['Quality control','Quality control is checking that things are made right, and fixing problems before customers find them.','A balloon maker blows up a few balloons from every batch to make sure they don’t leak.'],
+ out:['Outsourcing','Outsourcing is paying another business to do some of your work.','A florist pays a delivery company to drop off her bouquets instead of driving them herself.'],
+ proc:['Procurement','Procurement is finding, choosing and buying what a business needs.','A hotel compares towel makers, picks one and places the order.'],
+ logi:['Logistics','Logistics is moving and storing goods so they get to the right place at the right time.','A company works out how to get tomatoes from a farm to 50 stores while they’re still fresh.'],
+ ware:['Warehouse','A warehouse is a building where goods are stored until they’re needed.','An online shop keeps its blankets in one until someone orders them.'],
+ dist:['Distributor','A distributor works with the company that makes a product and gets it into stores.','A small chip maker teams up with a distributor, and soon its chips are in shops all over the region.'],
+ whole:['Wholesaler','A wholesaler buys a lot of goods and sells them in bulk to other businesses, not to everyday shoppers.','A corner store buys a hundred candy bars at a time from a wholesaler.'],
+ retail:['Retailer','A retailer sells to the people who will use the product.','The corner store that sells you one candy bar is a retailer.'],
+ sout:['Stockout','A stockout is when something people want has completely run out.','A hardware store sells its last snow shovel, and it’s still snowing.'],
+ back:['Backorder','A backorder is an order for something that’s sold out. The customer gets it once more comes in.','A bookstore is out of a new novel, so it takes your order and calls you when it arrives.'],
+ dem:['Demand','Demand is how much of something people want to buy. It can change with the season, the price and what’s popular.','Demand for pumpkins jumps in October and drops in November.'],
+ fore:['Forecasting','Forecasting is using clues, like past sales, to guess what will happen next.','A pool store sold out of goggles last June, so it expects to sell a lot this June.'],
+ jit:['Just-in-time','Just-in-time means getting or making things right when they’re needed, instead of keeping a lot in storage.','A sushi place gets its fish each morning and uses it that day.'],
+ prod:['Productivity','Productivity is how much gets made for the time put in. Longer hours alone don’t raise it.','Two painters work all morning. The one who finishes more doors is more productive.'],
+ order:['What an order really costs','The price of the items is only part of it. Shipping and fees count too, and so do things that get wasted or go unused.','Plants with a low price and expensive shipping can cost more than pricier plants with free shipping.'],
+ rop:['Reorder point','The reorder point is how much stock is left when it’s time to order more. It has to last until the delivery comes.','A salon orders more shampoo as soon as it’s down to one shelf, because one shelf lasts until the next delivery.'],
+ avg:['Average inventory','Average inventory is how much stock a business usually has. Some days it’s more, and some days it’s less.','A shop is packed with goods in November and nearly empty in January. Its average is somewhere in between.'],
+ turn:['Inventory turnover','Inventory turnover is how many times a business sells through its stock in a year. Fast sales and small stock make it higher.','Bread at a bakery sells out every day, so it has a high turnover. A piano shop’s is low.']
+});
+Object.assign(PAGE,{'Raw materials':'raw','Finished goods':'done','Quality control':'qc','Outsourcing':'out','Procurement':'proc','Logistics':'logi','Warehouse':'ware','Distributor':'dist','Wholesaler':'whole','Retailer':'retail','Stockout':'sout','Backorder':'back','Demand':'dem','Forecasting':'fore','Just-in-time':'jit'});
+const LATER=new Set('raw done qc out proc logi ware dist whole retail sout back dem fore jit'.split(' '));
+FIRST.prod='ops';FIRST.sup='chain'; // each skill opens with its most basic idea
+for(const s in MORE)MORE[s].forEach((L,l)=>L.forEach(x=>{STORIES[s][l].push(x.slice(0,5));NEEDS[s][l]+=' '+x[5]}));
+// right answer -> a fuller first wrong answer, so the right one doesn't stand out by its length
+const EVEN={
+'To catch problems before customers do':'To use up the extra juice it has left over',
+'Cutting steps that waste time':'Adding more forms for patients to fill in',
+'Slow down enough to pack safely':'Go even faster to make up for the breaks',
+'The time it saved got lost fixing mistakes':'Checking products is what causes the returns',
+'Something inside is slowing the work':'Its suppliers take too long to deliver',
+'It’s making more than it can sell':'It isn’t making enough for its customers',
+'Better operations can help without more staff':'Shorter lines are possible only with more staff',
+'The order is more than its capacity':'It has too much safety stock of flour',
+'Having someone cover the machine at lunch':'Stopping all of the other machines at lunch',
+'Find out which step is slowest':'Buy the biggest machine it can afford',
+'A brand still answers for work it outsources':'Customers should complain only to the factory',
+'A lower cost can come with a longer wait':'Factories far away are always the better choice',
+'It has more capacity than it needs':'It needs to add thousands of seats',
+'Customers will wait longer for food':'Food will come out faster than before',
+'A breakdown could cut its capacity':'It will finish its orders too early',
+'The one selling by the truckload':'The one selling by the can to shoppers',
+'Labeling the shelves and tracking items':'Making the warehouse a lot bigger instead',
+'Compare offers from other suppliers':'Pay the new price without looking around',
+'Combining orders to fill the truck':'Sending two half-empty trucks instead',
+'It may pay less but has more to handle':'It pays more but no longer has to do anything',
+'Suppliers can get the right amount ready':'Suppliers no longer have to deliver anything',
+'The delivery costs more and takes longer':'The delivery costs less and gets there sooner',
+'People care about the whole supply chain':'People care only about how the coffee tastes',
+'Many stores depended on the same link':'Each of the stores has its own truck drivers',
+'At how they’re packed and moved':'At how they’re made at the factory',
+'While there’s enough left to last until delivery':'As soon as the last bag of flour has been used up',
+'It could wait longer before ordering':'It should order sooner than it does now',
+'People want more than it can supply right now':'It made far more of them than people want to buy',
+'Items sell faster on weekends than it planned':'It orders far too much stock for the weekends',
+'The wait is too long for them':'The item came back in stock early',
+'A stockout can lose a customer for good':'Customers always come back after a stockout',
+'One late delivery would leave it with none':'One late delivery would leave it with too much',
+'Looking at past sales and coming events':'Picking the highest number it can think of',
+'It has too much stock left over':'It runs out of stock right away',
+'Just-in-time leaves little room for delays':'Just-in-time works only with a big warehouse',
+'Less space and money are tied up in stock':'Its suppliers can deliver late with no problem',
+'More of its stock is what people want':'More of its stock sits around unsold'};
+for(const s in MORE)for(const L of STORIES[s])for(const x of L)if(EVEN[x[2]])x[3]=[EVEN[x[2]],...x[3].slice(1)];
 // deals the scenarios like cards, so none comes back until the rest of that pile has been seen
-let DECKS={};
+let DECKS={},WANT=null; // WANT: the term the next scenario should be about
 function dealStory(k,n,fits){let d=DECKS[k];if(!Array.isArray(d))d=[];d=d.filter(i=>Number.isInteger(i)&&i>=0&&i<n);if(!d.length)d=shuffle([...Array(n).keys()]);let i=d.find(fits);if(i==null)i=shuffle([...Array(n).keys()]).find(fits);if(i==null)i=d[0];DECKS[k]=d.filter(x=>x!==i);return i}
 for(const s in STORIES)STORIES[s].forEach((list,l)=>{const id=s+'.'+['spot','act','read'][l];
-  KINDS[id]={s,l:l+1,c:1,story:1,label:['real life: name it','real life: what to do','real life: what it means'][l],f(){const i=dealStory(id,list.length,i=>needsOf(s,l,i).filter(x=>!KNOWN[x]).length<2),[text,ask,a,wrong,why]=list[i];return{text,ask,a,wrong,steps:[why],topics:needsOf(s,l,i)}}}});
+  KINDS[id]={s,l:l+1,c:1,story:1,label:['real life: name it','real life: what to do','real life: what it means'][l],f(){const i=dealStory(SKILLS[s].sc?id+'/'+list.length:id,list.length,i=>WANT?needsOf(s,l,i).includes(WANT):needsOf(s,l,i).filter(x=>!KNOWN[x]).length<2),[text,ask,a,wrong,why]=list[i];return{text,ask,a,wrong,steps:[why],topics:needsOf(s,l,i)}}}});
 
 function choices(q){
   const a=q.a,out=[a];
@@ -1717,6 +1991,21 @@ function makeQuestion(kind,avoid=[]){
 // ---------- Tappable words: [words to match, title, meaning, basic equation] ----------
 const EQ={rev:'Revenue = quantity sold × price',exp:'Total expenses = every expense added together',ni:'Net income = revenue − total expenses',gp:'Gross profit = sales revenue − cost of goods sold',ae:'Assets = liabilities + equity'};
 const TERMS=[
+ ['raw materials?','Raw materials','What a product gets made from.'],
+ ['finished goods?','Finished goods','Products that are made and ready to sell.'],
+ ['quality control','Quality control','Checking that things are made right.'],
+ ['outsourc(?:ing|ed?)','Outsourcing','Paying another business to do some of your work.'],
+ ['procurement','Procurement','Finding, choosing and buying what a business needs.'],
+ ['logistics','Logistics','Moving and storing goods so they get where they need to be.'],
+ ['warehouses?','Warehouse','A building where goods are stored until they’re needed.'],
+ ['distributors?','Distributor','A business that gets a maker’s products into stores.'],
+ ['wholesalers?','Wholesaler','A business that sells in bulk to other businesses.'],
+ ['retailers?','Retailer','A business that sells to the people who use the product.'],
+ ['stockouts?','Stockout','When an item people want has completely run out.'],
+ ['backorders?|backordered','Backorder','An order for something sold out, to be sent when more arrives.'],
+ ['demand','Demand','How much of something people want to buy.'],
+ ['forecast(?:s|ing)?','Forecasting','Using clues, like past sales, to guess what comes next.'],
+ ['just-in-time','Just-in-time','Getting things right when they’re needed, not storing a lot.'],
  ['productivity|productive','Productivity','How much gets made for the time put in.',EQN.prod],
  ['bottlenecks?','Bottleneck','The slowest step, which limits how much gets finished.',EQN.btl],
  ['capacity','Capacity','The most that can be made in a certain amount of time.'],
@@ -1762,7 +2051,7 @@ const TERMS=[
 ];
 // some questions hide a number, so the usual equation can't be used there: give the one that fits
 const HIDDEN={'exp.missing':w=>`${w} = total expenses − the other expenses`,'ni.missing':w=>`${w} = revenue − net income − the other expenses`,'exp.fromni':()=>'Total expenses = revenue − net income'};
-function equationFor(t,q){const[,name,,eq]=TERMS[t],f=q&&HIDDEN[q.kind];if(q&&SKILLS[q.skill].sc)return eq&&(q.concept?eq:KINDS[q.kind].e);if(!f)return eq;
+function equationFor(t,q){const[,name,,eq]=TERMS[t],f=q&&HIDDEN[q.kind];if(q&&SKILLS[q.skill].sc)return eq&&(q.concept?(mathOpen(S.save)?eq:undefined):KINDS[q.kind].e);if(!f)return eq;
   const m=/^How much was (.+)\?$/.exec(q.ask),item=m&&m[1].toLowerCase();
   if(name==='Expenses')return f('Missing expense');
   return item&&new RegExp('^(?:'+TERMS[t][0]+')$','i').test(item)?f(name):eq}
@@ -1785,7 +2074,7 @@ const upgrade=save=>{for(const s of EVERY)if(!save.level[s])save.level[s]=1;save
   if(!save.known){ // a game from before the teaching pages: skip the ones easier than where each skill is now
     const K=save.known={};for(const s of EVERY)if(save.seen[s]){const L=save.level[s];if(FIRST[s])K[FIRST[s]]=1;
       const own=Object.keys(KINDS).filter(k=>KINDS[k].s===s&&!KINDS[k].c);own.forEach((k,i)=>{if(!i||KINDS[k].l<L)K[k]=1});
-      NEEDS[s].forEach((n,l)=>{if(l+1<L)n.split(/[ +]/).forEach(x=>K[x]=1)});if(L>1)K.fill=1;if(L>2)K.flip=1}}
+      NEEDS[s].forEach((n,l)=>{if(l+1<L)n.split(/[ +]/).forEach(x=>{if(!LATER.has(x))K[x]=1})});if(L>1)K.fill=1;if(L>2)K.flip=1}}
   return save};
 // how it is going: last 5 answers in a skill. 0 = struggling, 1 = steady, 2 = strong
 // one level for everything: each right answer earns XP, and each level asks for a little more than the last
@@ -1806,7 +2095,8 @@ function fromCode(code){
 }
 
 // 5 slots: 3 or 4 of the chosen skill, and 1 or 2 side quests from other skills in accounting
-const SIZE=5,BASICS=4,LATE=25; // side quests show up in Li'Ocean Mae's lessons after 4 of them, and not before level 25
+const SIZE=5,MATH=25,LATE=50; // Li'Ocean Mae's lessons: no math before level 25, and no side quests before level 50
+const mathOpen=save=>levelOf(xpOf(save)).level>=MATH;
 const need=(save,s)=>(save.seen[s]&&rating(save,s)===0?4:1)*(1+Object.keys(KINDS).filter(k=>KINDS[k].s===s).reduce((t,k)=>t+(save.miss[k]||0),0));
 function sideSkills(save,n,not){
   const others=ORDER.filter(s=>s!==not),known=others.filter(s=>save.seen[s]),fresh=others.filter(s=>!save.seen[s]).slice(0,1);
@@ -1819,12 +2109,12 @@ function planSlots(focus,save){
 // supply chain: one new skill at a time, once the newest one is going well; older ones keep coming back
 function planChain(save){
   const seen=CHAIN.filter(s=>save.seen[s]),last=seen[seen.length-1],l=(save.last||{})[last]||[],ready=!last||save.level[last]>1||(l.length>=5&&l.reduce((a,b)=>a+b,0)>=3);
-  const next=ready?CHAIN.find(s=>!save.seen[s]):null,main=next||last,old=seen.filter(s=>s!==main),mix=()=>old.length?weighted(old,s=>need(save,s)):main;
+  const left=last?new Set(NEEDS[last][0].split(/[ +]/).filter(x=>!(save.known||{})[x])).size:0,next=ready&&left<2?CHAIN.find(s=>!save.seen[s]):null,main=next||last,old=seen.filter(s=>s!==main),mix=()=>old.length?weighted(old,s=>need(save,s)):main;
   let slots;
   if(next)slots=[mix(),next,next,mix(),next];
   else if(seen.length===CHAIN.length&&ready)slots=shuffle(CHAIN); // it all comes together
   else slots=[mix(),main,mix(),main,main];
-  if(levelOf(xpOf(save)).level>=LATE&&(save.sc||0)>=BASICS)putSides(slots,slots.map((_,i)=>i).filter(i=>i>0&&slots[i]!==next),sideSkills(save,rnd(1,2)));
+  if(levelOf(xpOf(save)).level>=LATE)putSides(slots,slots.map((_,i)=>i).filter(i=>i>0&&slots[i]!==next),sideSkills(save,rnd(1,2)));
   return slots}
 function weighted(list,w){let t=list.reduce((n,x)=>n+w(x),0)*Math.random();for(const x of list){t-=w(x);if(t<0)return x}return list[list.length-1]}
 // kinds at the current level, plus earlier kinds still being missed
@@ -1838,7 +2128,7 @@ function pickKind(skill,save,last){
 // definition or equation kinds for a skill; rearranging starts at level 2
 // key terms: a story from real life, or a question about a meaning or an equation. Stories lean toward the level you're at
 function pickConcept(skill,save,used,story){
-  const pool=Object.keys(KINDS).filter(k=>KINDS[k].c&&KINDS[k].s===skill&&KINDS[k].l<=save.level[skill]&&!KINDS[k].story===!story&&(!/\.(def|term)$/.test(k)||termsOf(skill).some(t=>KNOWN[PAGE[t]])));
+  const pool=Object.keys(KINDS).filter(k=>KINDS[k].c&&KINDS[k].s===skill&&KINDS[k].l<=save.level[skill]&&!KINDS[k].story===!story&&!(SKILLS[skill].sc&&/\.(fill|flip)$/.test(k))&&(!/\.(def|term)$/.test(k)||termsOf(skill).some(t=>KNOWN[PAGE[t]])));
   if(!pool.length)return pickConcept(skill,save,used,!story);
   const other=pool.filter(k=>!used.includes(k));
   return weighted(other.length?other:pool,k=>1+2*(save.miss[k]||0)+(story&&KINDS[k].l===save.level[skill]?2:0));
@@ -1851,6 +2141,15 @@ function planConcepts(slots,save){
     if(!out.some(i=>out.includes(i+1)&&out.includes(i+2)))break} // not three in a row
   return out;
 }
+// Li'Ocean Mae's lessons are all terms and situations. From level 25, 1 or 2 of the 5 can be math
+function planChainConcepts(slots,save){
+  const all=slots.map((s,i)=>i),side=i=>!SKILLS[slots[i]].sc,fit=all.filter(i=>!side(i)&&(save.seen[slots[i]]||slots.indexOf(slots[i])<i));
+  const math=mathOpen(save)?shuffle(fit).slice(0,rnd(1,2)):[];
+  const concepts=all.filter(i=>side(i)?save.seen[slots[i]]&&Math.random()<.5:!math.includes(i));
+  const fresh=concepts.filter(i=>!save.seen[slots[i]]&&slots.indexOf(slots[i])===i),rest=shuffle(concepts.filter(i=>!fresh.includes(i))); // a new skill opens with a story
+  return{concepts,stories:fresh.concat(rest).slice(0,Math.max(1,concepts.length-(math.length?1:rnd(1,2))))}}
+// a math question from Li'Ocean Mae: mostly word problems, now and then an equation
+function pickMath(skill,save,last){const eq=Object.keys(KINDS).filter(k=>KINDS[k].s===skill&&/\.(fill|flip)$/.test(k)&&KINDS[k].l<=save.level[skill]);return eq.length&&Math.random()<.25?pick(eq):pickKind(skill,save,last)}
 const planStories=c=>shuffle(c).slice(0,c.length>2?2:Math.random()<.5?1:2);
 // a right answer with a hint never hurts, but does not count toward moving up
 function record(save,q,ok,hint){
@@ -1885,7 +2184,7 @@ function start(focus){
   S.confirm=S.home=false;S.check=null;
   const slots=planSlots(focus,S.save);
   S.quiz={focus,slots,concepts:[],stories:[],used:[],i:0,examples:0,taught:0,ask:null,due:rnd(1,8),sinceMiss:0,lastMiss:null,recent:[],lastKind:{},log:[],from:{...S.save.level},xp0:xpOf(S.save),xp:0,view:null};
-  S.quiz.concepts=planConcepts(slots,S.save);S.quiz.stories=planStories(S.quiz.concepts);
+  if(focus==='sc')Object.assign(S.quiz,planChainConcepts(slots,S.save));else{S.quiz.concepts=planConcepts(slots,S.save);S.quiz.stories=planStories(S.quiz.concepts)}
   advance();
 }
 const learn=(...k)=>k.forEach(x=>{if(x)S.save.known[x]=1});
@@ -1895,10 +2194,17 @@ function advance(){
   const ask=q=>{if(!q.concept)z.lastKind[q.skill]=q.kind;remember(z,q);z.ask=null;
     z.view={type:'question',...look(),q,typed:'',done:false,why:(mainPart(q.skill)?'the skill you chose':'mixed in from another skill')+(S.save.miss[q.kind]?', and you missed this kind before':'')};show()};
   if(z.ask)return ask(z.ask); // the question this teaching page was for
-  const skill=z.slots[z.i],isNew=!S.save.seen[skill],concept=(z.concepts||[]).includes(z.i);
+  const skill=z.slots[z.i],isNew=!S.save.seen[skill],concept=(z.concepts||[]).includes(z.i)||(!!SKILLS[skill].sc&&!mathOpen(S.save));
   const newLeft=new Set(z.slots.slice(z.i).filter(s=>!S.save.seen[s])).size,afterPage=z.view&&z.view.type==='example';
   // a solved example of the same kind as q, with a different business and different numbers
   const likeIt=q=>{let e,n=0;do e=makeQuestion(q.kind,[q.biz,...z.recent].slice(0,4));while(e.a===q.a&&++n<60);return e};
+  const choose=()=>{const k=concept?pickConcept(skill,S.save,z.used=z.used||[],isNew||(z.stories||[]).includes(z.i)):(SKILLS[skill].sc?pickMath:pickKind)(skill,S.save,z.lastKind[skill]);return makeQuestion(k,z.recent)};
+  // terms and situations: not the same one twice in a lesson
+  const said=q=>q.concept?[q.ask+(q.text||''),q.term||'']:[],again=q=>said(q).some(x=>x&&(z.said||[]).includes(x));
+  const note=q=>{z.said=(z.said||[]).concat(said(q).filter(Boolean))};
+  if(isNew&&SKILLS[skill].sc){ // Li'Ocean Mae's new skills open with the idea, then a story about it
+    S.save.seen[skill]=1;learn(FIRST[skill]);let q;for(let n=0;n<80;n++){q=makeQuestion(skill+'.spot',z.recent);if(!unknown(q).length)break}
+    z.taught=(z.taught||0)+1;z.used=z.used||[];z.used.push(q.kind);note(q);z.ask=q;z.view={type:'teach',...look(),topic:FIRST[skill],skill,first:1};return show()}
   if(isNew){ // first time in this skill: what it is about, and its first kind of problem
     const q=makeQuestion(Object.keys(KINDS).find(k=>KINDS[k].s===skill),z.recent),e=likeIt(q);
     S.save.seen[skill]=1;learn(q.kind,FIRST[skill]);z.examples++;z.taught=(z.taught||0)+1;z.ask=q;
@@ -1911,10 +2217,11 @@ function advance(){
         z.view={type:'example',...look(),q:e,why:m?'you missed this kind':'surprise example',head:S.save.level[s]===1?'eq':'none'};return show()}
     }
   }
-  const choose=()=>{const k=concept?pickConcept(skill,S.save,z.used=z.used||[],(z.stories||[]).includes(z.i)):pickKind(skill,S.save,z.lastKind[skill]);return makeQuestion(k,z.recent)};
-  let q=choose();
+  let q=null;const due=SKILLS[skill].sc&&concept&&!afterPage&&(z.taught||0)<2&&NEEDS[skill][0].split(/[ +]/).find(x=>!KNOWN[x]);
+  if(due){WANT=due;q=makeQuestion(skill+'.spot',z.recent);WANT=null}else q=choose();
+  if(SKILLS[skill].sc&&!due)for(let n=0;(again(q)||(z.taught||0)>2&&unknown(q).length)&&n<40;n++)q=choose();
   if(afterPage){for(let n=0;unknown(q).length&&n<30;n++)q=choose();if(unknown(q).length)q=makeQuestion(z.view.q.kind,z.recent)} // never two pages in a row
-  if(q.concept){z.used=z.used||[];z.used.push(q.kind)}
+  if(q.concept){z.used=z.used||[];z.used.push(q.kind);if(SKILLS[skill].sc)note(q)}
   const x=unknown(q)[0];if(!x)return ask(q);
   learn(x);z.taught=(z.taught||0)+1;z.ask=q;
   z.view=q.concept?{type:'teach',...look(),topic:x,skill}:{type:'example',...look(),q:likeIt(q),why:'new kind of question',head:'tip'};
@@ -2037,7 +2344,7 @@ function example(v){
     Object.assign(btn(fresh?'Got it':'Next',advance),{id:'next'})];
 }
 function teach(v){const[name,what,eg]=TEACH[v.topic];
-  return[top('Good to know'),...side(v),el('h2',{textContent:name}),el('p',{className:'what',textContent:what}),perch(v,.17),
+  return[top(v.first?'New skill':'Good to know'),...side(v),el('h2',{textContent:name}),el('p',{className:'what',textContent:what}),perch(v,.17),
     el('div',{className:'box'},el('p',{className:'ask eg',textContent:'For example'}),el('p',{textContent:eg})),Object.assign(btn('Got it',advance),{id:'next'})]}
 function question(v){
   const q=v.q,z=S.quiz,out=[top(),...side(q),bubble(q,v),perch(v,q.format==='choice'?.33:.17)];
