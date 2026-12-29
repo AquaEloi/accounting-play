@@ -76,7 +76,7 @@ main button.term{display:inline;min-height:0;padding:3px 0;border:0;border-radiu
 .pick:focus-visible{outline:4px dashed #fff3da;outline-offset:2px}
 .tag{position:absolute;left:50%;top:50%;width:max-content;max-width:min(270px,64vw);transform:translate(-50%,-40%) scale(.7);opacity:0;pointer-events:none;padding:9px 20px 10px;border-radius:12px;color:#2a1c22;background:var(--weave),#fbf2df;box-shadow:0 5px 0 #0004,0 10px 18px #0005;outline:2px dashed #a32c45;outline-offset:-6px;line-height:1.2;text-align:center;transition:transform .18s cubic-bezier(.3,1.6,.5,1),opacity .12s}
 .tag strong{display:block;font:800 21px/1.15 Grandstander,sans-serif}.tag small{font-size:15px;font-weight:400}
-.pick[data-s=sc] .tag{top:-30px}.pick:not(.on) .tag{display:none}.pick.on .tag{animation:tag .2s cubic-bezier(.3,1.6,.5,1)}@keyframes tag{from{transform:translate(calc(-50% + var(--in,0px)),-40%) scale(.7);opacity:0}}.pick.on{z-index:130}.pick.on .tag{opacity:1;transform:translate(calc(-50% + var(--in,0px)),-50%)}
+.pick[data-s=sc] .tag,.pick[data-s=bio] .tag{top:-30px}.pick:not(.on) .tag{display:none}.pick.on .tag{animation:tag .2s cubic-bezier(.3,1.6,.5,1)}@keyframes tag{from{transform:translate(calc(-50% + var(--in,0px)),-40%) scale(.7);opacity:0}}.pick.on{z-index:130}.pick.on .tag{opacity:1;transform:translate(calc(-50% + var(--in,0px)),-50%)}
 #world .land,.spot[data-s]{transition:filter .15s}.spot.hot{filter:brightness(1.08) drop-shadow(0 0 3px #fff6cf) drop-shadow(0 0 13px #ffe28a)}#world .land.hot{filter:brightness(1.12) drop-shadow(0 0 3px #fff6cf) drop-shadow(0 0 13px #ffe28a)}
 .fly{animation:fly 64s linear infinite}@keyframes fly{0%{transform:translateX(var(--from))}84%,100%{transform:translateX(var(--to))}}.flysway{animation:flysway 7s ease-in-out infinite alternate}@keyframes flysway{0%{transform:translateY(12px)}50%{transform:translateY(-16px)}100%{transform:translateY(8px)}}
 .fly svg,.flysway>g{transform-box:fill-box}.flysway>g>*{transform-box:fill-box}
@@ -249,6 +249,48 @@ dialog:not([open]){display:none}#mine.old[open]{display:block;position:fixed;z-i
 @supports not (overflow:clip){body{overflow-x:hidden}}
 @supports not (aspect-ratio:1){.land0::before{content:"";display:block;padding-top:75%}
 header>*+*,.row>*+*,.lvl>*+*,.gain>*+*,.prize>*+*,.tabs>*+*,main button.wide>*+*{margin-left:9px}}
+.bubble.loose{position:static}.bubble.loose .words{max-height:none}
+.ledg{position:relative;z-index:1;background:#fffef8;border:2px dashed var(--edge);border-radius:12px;padding:8px 8px 10px;margin:0 0 12px}.box+.ledg{margin-top:-4px}
+.shtitle{margin:0 0 6px;text-align:center;font:800 18px/1.3 Grandstander,sans-serif}
+.ledg table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;margin:0}
+.ledg th,.ledg td{border:1px solid #cdb893;padding:4px 5px;text-align:right;vertical-align:middle;overflow-wrap:break-word;height:34px}
+.ledg th{background:#f0d6a4;font-size:13px}.ledg th:first-child,.ledg td:first-child{text-align:left}
+.ledg .c2 th:first-child{width:62%}.ledg .c3 th:first-child{width:44%}.ledg .c4 th:first-child{width:20%}
+.ledg .sec td{background:#f7ecd6;font-weight:700;text-align:left;height:auto}.ledg .tot td{font-weight:700;border-top:2px solid #7d1f35}
+main .ledg button.slot{display:block;width:100%;min-height:40px;padding:2px 3px;margin:0;font-size:14px;line-height:1.2;text-align:center;background:#fdeecb;border:2px dashed #8c2437;border-radius:8px;box-shadow:none;touch-action:manipulation}
+main .ledg button.slot::before{display:none}main .ledg button.slot.has{background:#f0d6a4;border-style:solid;touch-action:none}main .ledg button.slot.over{background:#cfe7b4;border-color:#4c7350}
+.slot.done{display:block;text-align:center;border-radius:8px;padding:4px 2px;font-size:14px;line-height:1.2}.slot.done.ok{background:#e7f0d2;border:2px solid #4c7350}.slot.done.no{background:#fbe2d6;border:2px solid #b8433a}.slot.done s{display:block;font-weight:400;font-size:12px}
+.bstage{position:relative;max-width:420px;margin:0 auto}.bstage>svg{display:block;width:100%;height:auto}
+.pin{position:absolute;width:31%;transform:translate(-50%,-50%)}.bstage.round .pin{width:17%}
+.pin{display:block}main .bstage .pin button.slot{width:100%;min-width:0;margin:0;font-size:11.5px;min-height:38px;padding:2px;overflow-wrap:break-word}
+main .bstage.round .pin button.slot{width:100%;height:auto;aspect-ratio:1;min-height:0;border-radius:50%;padding:0;background:#fff6ddaa;overflow:visible}main .bstage.round .pin button.slot.has{background:#fff6dd55;border-color:transparent}
+.bstage.round .pin .slot.done{width:100%;aspect-ratio:1;min-height:0;border-radius:50%;padding:0}
+.bstage.round .slot i{display:block;width:88%;aspect-ratio:1;margin:auto;font-style:normal}.bstage.round .slot i svg,.piece svg,.carried svg{display:block;width:100%;height:100%;overflow:visible}
+.bstage.round .slot b{position:absolute;left:50%;top:100%;transform:translate(-50%,-9px);font-size:11px;line-height:1.1;white-space:nowrap;background:#fff6dd;border-radius:6px;padding:0 4px}
+.bstage.round .slot{position:relative}
+main .tray2 button.piece svg,.carried svg{width:34px;height:34px;margin:0 auto}
+.beat{animation:beat 1s ease-in-out infinite}@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.18)}28%{transform:scale(.98)}}
+.breathe{animation:breathe 3.4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.18,1.14)}}
+.churn{animation:churn 1.8s ease-in-out infinite}@keyframes churn{25%{transform:rotate(-9deg) scale(1.05,.95)}75%{transform:rotate(9deg) scale(.95,1.05)}}
+.glimmer{animation:glimmer 2.4s ease-in-out infinite}@keyframes glimmer{50%{filter:brightness(1.2)}}
+.bstage .wiggle{animation:wiggle 2.2s ease-in-out infinite}@keyframes wiggle{50%{transform:translate(2px,-3px) rotate(4deg)}}
+.bstage .hop{animation:hop 2s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-7px)}}
+.bstage .spin{transform-origin:0 0}
+.baskets{display:flex;gap:6px;align-items:stretch}.basket{flex:1;min-width:0;background:repeating-linear-gradient(45deg,#d9a866 0 7px,#c8934f 7px 14px);border:2px solid #7a4a2b;border-radius:8px 8px 22px 22px;padding:5px 4px 12px}
+.basket p{margin:0 0 5px;font-weight:700;font-size:13px;line-height:1.2;text-align:center;background:#fff6dd;border-radius:6px;padding:3px 2px;min-height:38px;display:flex;align-items:center;justify-content:center}
+main .basket button.slot,.basket .slot.done{margin:0 0 5px;min-height:44px;font-size:12.5px;overflow-wrap:break-word}
+.steps0{margin:0;padding-left:24px}.steps0 li{margin:0 0 6px;font-weight:700}main .steps0 button.slot{min-height:44px}
+@media (max-width:340px){main .basket button.slot,.basket .slot.done{font-size:11px;padding-left:1px;padding-right:1px}}
+@media (prefers-reduced-motion:reduce){.beat,.breathe,.churn,.glimmer,.bstage .wiggle,.bstage .hop{animation:none}}
+.how{margin:0 0 8px;text-align:center;position:relative;z-index:1;min-height:0}
+.dock{position:sticky;bottom:4px;z-index:4;background:var(--weave),#fffaf0;border:2px dashed var(--edge);border-radius:12px;padding:8px 4px 2px;box-shadow:0 6px 16px #0004}.dock.flow{position:static}
+.tray2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+main .tray2 button.piece{margin:0 3px 9px;padding:4px 10px;min-height:40px;font-size:14px;touch-action:none}main .tray2 button.piece.held{outline:3px solid #0a4fb3;outline-offset:2px}
+.piece.lifted,.slot.lifted{opacity:.35}
+.carried{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:#f0d6a4;border:2px solid #7d1f35;border-radius:10px;padding:8px 14px;font-weight:700;box-shadow:0 8px 16px #0005;white-space:nowrap}
+main .tray2 button.check{margin:0 3px 9px;min-width:96px;min-height:40px;padding:4px 14px}main .tray2 button.check:disabled{opacity:.5}
+@media (max-width:720px){.ledg{margin-left:-14px;margin-right:-14px;padding:6px 4px 8px}.ledg table{font-size:14px}.ledg th,.ledg td{padding:3px 3px}.dock{margin:0 -14px}}
+@media (max-width:340px){.ledg table{font-size:13px}main .ledg button.slot,.slot.done{font-size:12px}}
 </style>
 </head>
 <body data-place="home">
@@ -260,7 +302,7 @@ header>*+*,.row>*+*,.lvl>*+*,.gain>*+*,.prize>*+*,.tabs>*+*,main button.wide>*+*
 <pattern id="plaid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 11h44M11 0v44" stroke="#1f2f55" stroke-width="13" opacity=".42"/><path d="M0 30h44M30 0v44" stroke="#dca53a" stroke-width="3" opacity=".7"/></pattern>
 <pattern id="quilt" width="86" height="86" patternUnits="userSpaceOnUse"><path d="M0 0L86 86M86 0L0 86" stroke="#6d1526" stroke-width="5" opacity=".5"/><path d="M0 0L86 86M86 0L0 86" stroke="#f3b9a0" stroke-width="1.8" stroke-dasharray="7 6" opacity=".6"/></pattern></defs></svg>
 <div id="world" aria-hidden="true"></div>
-<header><span id="ver">v4.2</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
+<header><span id="ver">v4.5</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
 <div id="wrap">
 <div id="stage"><svg id="back" aria-hidden="true"></svg><main id="main"></main><svg id="front" aria-hidden="true"></svg></div>
 <section id="calc" tabindex="-1" aria-label="Calculator" hidden>
@@ -1017,6 +1059,7 @@ const Snd=(()=>{let ac=null,out=null,on=true,hiss=null,asked=-1e9,stale=false,tr
     pricklyoops(){air(.34,.42,.2,500,2800);tone(500,.38,.22,.07,'sine',980);thud(1.22,.22,120);bell(hz(91),1.24,.3,.08);tone(240,1.45,.5,.07,'triangle',170,.06)},
     // the places on the menu, and Li'Ocean Mae
     sc(){S.maeyay()},
+    bio(){S.pricklyyay()},
     rev(){air(0,.5,.12,500,260,'lowpass',1,.12);[.18,.27,.4,.47].forEach(t=>air(t,.02,.22,2600+t*2000,0,'bandpass',4))},
     exp(){tone(92,0,.55,.13,'sawtooth',70,.16);[.5,.62,.76,.86].forEach((t,i)=>pop(520+i*130,t,.12))},
     ni(){[0,.24,.48,.72].forEach((t,i)=>{thud(t,.26,120);air(t+.12,.05,.08,7000,0,'highpass');tone(hz([60,63,67,70][i]+12),t+.12,.09,.05,'square')})},
@@ -1312,7 +1355,7 @@ Object.assign(SKILLS,{
  inv:{sc:1,name:'Inventory',formula:'Inventory turnover = cost of goods sold ÷ average inventory',idea:'Inventory turnover is how many times a business sells through its stock in a year. A higher number means goods sit around for less time.'},
  sc:{sc:1,name:'Supply Chain & Operations'}
 });
-const CHAIN=['prod','btl','sup','reo','inv'],EVERY=[...ORDER,...CHAIN];
+const CHAIN=['prod','btl','sup','reo','inv'],EVERY=[...ORDER,...CHAIN,'cell','body','germ'];
 const speeds=(b,n)=>{const w=rnd(2,5),lo=to(b.r[0]*w,1),o=[lo+rnd(0,6)];while(o.length<n){const x=o[0]+rnd(4,14)*o.length+rnd(0,5);if(!o.includes(x))o.push(x)}return o}; // slowest first
 const stepsOf=(b,n)=>{const i=b.steps.map((_,i)=>i),keep=new Set(shuffle(i).slice(0,n));return b.steps.filter((_,i)=>keep.has(i))}; // some of the steps, in working order
 const linesUp=(b,s)=>{const n=stepsOf(b,s.length),v=shuffle(s);return n.map((x,i)=>[x,v[i]])};
@@ -1475,7 +1518,7 @@ Object.assign(FLIPS,{
 });
 const metTerms=s=>{const t=termsOf(s),m=t.filter(x=>KNOWN[PAGE[x]]);return m.length?m:t};
 const three=l=>shuffle(l).slice(0,3),termsOf=s=>Object.keys(IDEAS).filter(t=>IDEAS[t][0]===s);
-for(const s of EVERY){
+for(const s of [...ORDER,...CHAIN]){
   KINDS[s+'.def']={s,l:1,c:1,label:'pick the meaning',f(){const t=pick(metTerms(s)),[,m,mix]=IDEAS[t],a=pick(m);return{term:t,
     ask:/s$/.test(t)&&!/(loss|Operations|Logistics|Customs|analysis)$/.test(t)?`What are ${low(t)}?`:`What is ${/(loss|Bottleneck|Supplier|chain|point|Warehouse|Distributor|Wholesaler|Retailer|Stockout|Backorder|Tariff)$/.test(t)?'a ':t==='Bullwhip effect'?'the ':''}${low(t)}?`,a,wrong:three(mix).map(x=>pick(IDEAS[x][1])),steps:[`${t}: ${low(a)}.`]}}};
   KINDS[s+'.term']={s,l:1,c:1,label:'pick the term',f(){const t=pick(metTerms(s)),[,m,mix]=IDEAS[t],d=pick(m);return{term:t,
@@ -2087,7 +2130,9 @@ function makeQuestion(kind,avoid=[]){
   q.kind=kind;q.skill=K.s;q.level=K.l;q.biz=b.n;
   q.concept=!!K.c;if(K.c)q.biz=null;
   q.format=K.c||Math.random()<.5?'choice':'type';
-  q.choices=K.c?shuffle([q.a,...q.wrong]):q.format==='choice'?choices(q):null;
+  if(K.board)q.format='sheet';
+  if(K.sheet)q.format='sheet';
+  q.choices=K.board?null:K.c?shuffle([q.a,...q.wrong]):q.format==='choice'?choices(q):null;
   delete q.wrong;
   return q;
 }
@@ -2184,12 +2229,12 @@ function mark(text,item){ // item: the thing being counted, which opens "Quantit
 }
 
 // ---------- Learning rules ----------
-const freshSave=()=>({level:Object.fromEntries(EVERY.map(s=>[s,1])),right:{},wrong:{},miss:{},seen:{},last:{},sc:0,known:{},cv:2});
-const upgrade=save=>{for(const s of EVERY)if(!save.level[s])save.level[s]=1;save.sc=save.sc||0;
+const freshSave=()=>({level:Object.fromEntries(EVERY.map(s=>[s,1])),right:{},wrong:{},miss:{},seen:{},last:{},sc:0,bio:0,known:{},did:{},cv:2});
+const upgrade=save=>{for(const s of EVERY)if(!save.level[s])save.level[s]=1;save.sc=save.sc||0;save.bio=save.bio||0;save.did=save.did||{};
   if(save.cv!==2){for(const s of CHAIN){save.level[s]=1;save.right[s]=save.wrong[s]=0;delete (save.last||{})[s]}for(const k in save.miss)if(KINDS[k]&&SKILLS[KINDS[k].s].sc)delete save.miss[k];save.cv=2}
   if(!save.known){ // a game from before the teaching pages: skip the ones easier than where each skill is now
     const K=save.known={};for(const s of EVERY)if(save.seen[s]){const L=save.level[s];if(FIRST[s])K[FIRST[s]]=1;
-      const own=Object.keys(KINDS).filter(k=>KINDS[k].s===s&&!KINDS[k].c);own.forEach((k,i)=>{if(!i||KINDS[k].l<L)K[k]=1});
+      const own=Object.keys(KINDS).filter(k=>KINDS[k].s===s&&!KINDS[k].c&&!KINDS[k].sheet);own.forEach((k,i)=>{if(!i||KINDS[k].l<L)K[k]=1});
       NEEDS[s].forEach((n,l)=>{if(l+1<L)n.split(/[ +]/).forEach(x=>{if(!LATER.has(x))K[x]=1})});if(L>1)K.fill=1;if(L>2)K.flip=1}}
   return save};
 // how it is going: last 5 answers in a skill. 0 = struggling, 1 = steady, 2 = strong
@@ -2236,7 +2281,7 @@ function weighted(list,w){let t=list.reduce((n,x)=>n+w(x),0)*Math.random();for(c
 // kinds at the current level, plus earlier kinds still being missed
 function pickKind(skill,save,last){
   const L=Math.min(3,save.level[skill]);
-  let pool=Object.keys(KINDS).filter(k=>KINDS[k].s===skill&&!KINDS[k].c&&(KINDS[k].l===L||(KINDS[k].l<L&&save.miss[k])));
+  let pool=Object.keys(KINDS).filter(k=>KINDS[k].s===skill&&!KINDS[k].c&&!KINDS[k].sheet&&(KINDS[k].l===L||(KINDS[k].l<L&&save.miss[k])));
   const varied=pool.filter(k=>k!==last||save.miss[k]);
   if(varied.length)pool=varied;
   return weighted(pool,k=>1+2*(save.miss[k]||0));
@@ -2267,6 +2312,11 @@ function planChainConcepts(slots,save){
   return{concepts,stories:fresh.concat(rest).slice(0,Math.max(1,concepts.length-1))}}
 // a math question from Li'Ocean Mae: mostly word problems, now and then an equation
 function pickMath(skill,save,last){const eq=Object.keys(KINDS).filter(k=>KINDS[k].s===skill&&/\.(fill|flip)$/.test(k)&&KINDS[k].l<=save.level[skill]);return eq.length&&Math.random()<.25?pick(eq):pickKind(skill,save,last)}
+function planSheet(slots,concepts,stories,save){
+  const can=slots.map((s,i)=>i).filter(i=>!SKILLS[slots[i]].sc&&(save.seen[slots[i]]||slots.indexOf(slots[i])<i));if(!can.length)return null;
+  const rank=i=>(slots[i]===slots[0]?0:4)+(concepts.includes(i)?2:0)+(i?0:1),low=Math.min(...can.map(rank)),i=pick(can.filter(x=>rank(x)===low));
+  if(concepts.includes(i)){concepts.splice(concepts.indexOf(i),1);const k=stories.indexOf(i);if(k>=0)stories.splice(k,1);if(!stories.length&&concepts.length)stories.push(pick(concepts))}
+  return i}
 const planStories=c=>shuffle(c).slice(0,c.length>2?2:Math.random()<.5?1:2);
 // a right answer with a hint never hurts, but does not count toward moving up
 function record(save,q,ok,hint){
@@ -2279,6 +2329,249 @@ function record(save,q,ok,hint){
     if(save.wrong[s]>=2){save.wrong[s]=0;if(save.level[s]>1){save.level[s]--;move=-1}}
   }
   return move;
+}
+// ---------- Fill the sheet: real accounting sheets with blanks to drag pieces into ----------
+let SH={lv:2,did:{}};
+const SHEETS={rev:['journal','ledger'],exp:['journal','ledger'],gp:['gross'],ni:['income'],ae:['balance','taccount','trial']};
+const nextSheet=(s,did)=>{const n=SHEETS[s].map(x=>s+'.sh_'+x);return n.reduce((a,k)=>(did[k]||0)<(did[a]||0)?k:a)};
+const amts=(n,lo,hi,step=10)=>shuffle([...Array(Math.floor((hi-lo)/step)+1)].map((_,i)=>lo+i*step)).slice(0,n);
+const RAISE='Debit raises Dividends, Expenses and Assets. Credit raises Liabilities, Equity and Revenue.';
+// d: {title, cols, rows:[{h}|{c:[..],total}], units:[{at:[[row,col]..],key,why}], decoys:[..], text}
+function blankOut(d,kind){
+  const lv=SH.lv,times=SH.did[kind]||0,n=lv<3?(times?2:1):(times<2?3:4),used=new Set(),take=[];
+  for(const u of shuffle(d.units)){if(take.length>=n)break;if(used.has(u.key))continue;used.add(u.key);take.push(u)}
+  take.sort((a,b)=>a.at[0][0]-b.at[0][0]||a.at[0][1]-b.at[0][1]);
+  const seen=new Set(d.rows.flatMap(r=>r.c||[])),slots=[];
+  for(const u of take)for(const[r,c]of u.at){const row=d.rows[r];slots.push({a:row.c[c],name:(typeof row.c[0]==='string'?row.c[0]:row.name)+(c?', '+d.cols[c]:'')});row.c[c]={s:slots.length-1}}
+  const need=slots.filter(s=>s.a!==''),decoys=shuffle([...new Set(d.decoys)].filter(x=>!seen.has(x))).slice(0,lv<3?1:2);
+  return{text:d.text,ask:need.length===1?'Drag the missing piece into the sheet.':'Drag the missing pieces into the sheet.',a:1,wrong:[],steps:take.map(u=>u.why),
+    topics:['sh_'+kind.split('_')[1]],sheet:{title:d.title,cols:d.cols,rows:d.rows,slots,pieces:shuffle(need.map(s=>s.a).concat(decoys))}};
+}
+const nameUnit=(r,key,why)=>({at:[[r,0]],key,why}),oneUnit=(r,c,key,why)=>({at:[[r,c]],key,why}),pairUnit=(r,key,why,c=1)=>({at:[[r,c],[r,c+1]],key,why});
+function journal(b,exp){
+  const lv=SH.lv,m=pick(MONTHS),day=rnd(2,12),[x,y]=amts(2,60,600),rows=[],units=[],facts=[];
+  const post=(d,dr,cr,amt,wd,wc)=>{rows.push({h:`${m} ${d}`});
+    [[dr,$(amt),'',wd],[cr,'',$(amt),wc]].forEach(([name,L,R,why])=>{const i=rows.push({name:L?'Debit line':'Credit line',c:[name,L,R]})-1;
+      units.push(nameUnit(i,'r'+i,why),pairUnit(i,'r'+i,`${name}: ${$(amt)} goes in the ${L?'Debit':'Credit'} column. ${why}`))})};
+  if(!exp){
+    facts.push(`On ${m} ${day}, a ${b.n} sells ${b.many} for ${$(x)} cash.`);
+    post(day,'Cash','Revenue',x,'Cash is an asset and it went up, so Cash is debited.','The sale earned money. Revenue went up, so it is credited.');
+    if(lv>2){facts.push(`On ${m} ${day+5}, it sells ${$(y)} of ${b.many} to a school that will pay next month.`);
+      post(day+5,'Accounts receivable','Revenue',y,'The school still owes this. Money owed to you is an asset called Accounts receivable, so it is debited.','The sale still counts as revenue now, so Revenue is credited.')}
+  }else{
+    const[what,name]=pick([['rent','Rent expense'],['wages','Wages expense'],['advertising','Advertising expense'],['insurance','Insurance expense']]);
+    facts.push(`On ${m} ${day}, a ${b.n} pays ${$(x)} in cash for ${what}.`);
+    post(day,name,'Cash',x,'An expense went up, so it is debited.','Cash is an asset and it went down, so Cash is credited.');
+    if(lv>2){facts.push(`On ${m} ${day+5}, it gets a ${$(y)} electricity bill that it will pay next month.`);
+      post(day+5,'Utilities expense','Accounts payable',y,'The electricity has been used, so the expense goes up and is debited.','The bill isn’t paid yet. What you owe is a liability called Accounts payable, so it is credited.')}
+  }
+  return{title:'Journal',cols:['Account','Debit','Credit'],rows,units,text:facts.join(' '),
+    decoys:exp?['Revenue','Equipment','Accounts receivable','Loan',$(x+y)]:['Rent expense','Equipment','Accounts payable','Loan',$(x+y)]};
+}
+function ledger(b,exp){
+  const lv=SH.lv,m=pick(MONTHS),[x,y,z]=amts(3,80,500),back=pick([20,30,40,50]),days=[rnd(2,5),rnd(8,11),rnd(14,17),rnd(21,26)];
+  const moves=exp?[[x,`it pays ${$(x)} in wages`],[y,`it pays ${$(y)} in wages`]]:[[x,`it sells ${$(x)} of ${b.many}`],[y,`it sells ${$(y)} of ${b.many}`]];
+  if(lv>2){moves.push([-back,exp?`a worker gives back ${$(back)} that was paid by mistake`:`it gives a ${$(back)} refund on a returned order`]);moves.push([z,exp?`it pays ${$(z)} in wages`:`it sells ${$(z)} of ${b.many}`])}
+  let bal=0;const rows=[],units=[],facts=[],bals=[];
+  moves.forEach(([v,t],i)=>{const up=v>0,amt=$(Math.abs(v)),left=exp?up:!up,date=`${m.slice(0,3)} ${days[i]}`;bal+=v;bals.push(bal);
+    facts.push(`${m} ${days[i]}: ${t}.`);const r=rows.push({c:[date,left?amt:'',left?'':amt,$(bal)]})-1;
+    units.push(pairUnit(r,'m'+r,`${date}: ${amt} is a ${left?'debit':'credit'}. ${exp?(up?'Debit raises an expense.':'The expense went down, so it is a credit.'):(up?'Credit raises revenue.':'The refund lowers revenue, so it is a debit.')}`));
+    units.push(oneUnit(r,3,'b'+r,`${date}: the balance is ${i?`${$(bals[i-1])} ${up?'+':'−'} ${amt} = `:''}${$(bal)}.`))});
+  return{title:(exp?'Wages expense':'Revenue')+' account (ledger)',cols:['Date','Debit','Credit','Balance'],rows,units,
+    text:`Here is what happened at a ${b.n}. ${facts.join(' ')}`,decoys:[$(bal+2*back),$(bals[1]+100),$(x+y+z+10),$(back)]};
+}
+function gross(b){
+  const lv=SH.lv,rent=rnd(9,30)*10,rows=[],units=[],add=(name,v,why,whyName,total)=>{const r=rows.push({name,total,c:[name,$(v)]})-1;units.push(nameUnit(r,'r'+r,whyName),oneUnit(r,1,'r'+r,why))};
+  let text,S,C;
+  if(lv<3){S=rnd(50,150)*10;C=to(S*(.35+Math.random()*.25),10);text=`A ${b.n} sold ${b.many} for ${$(S)}. Those ${b.many} cost it ${$(C)}. It also paid ${$(rent)} in rent.`;
+    add('Sales revenue',S,`Sales revenue is what customers paid: ${$(S)}.`,'The top line is Sales revenue, the money from sales.');
+    add('Cost of goods sold',C,`Cost of goods sold is what the sold items cost: ${$(C)}.`,'The cost of the items sold is called Cost of goods sold.');
+  }else{const[s1,s2]=amts(2,300,900),c1=to(s1*.4,10),half=to(s2*.5,10)+10,c2=half===c1?half+10:half;S=s1+s2;C=c1+c2;
+    text=`A ${b.n} sold ${$(s1)} of ${b.many} that cost it ${$(c1)}, and ${$(s2)} of ${b.b} that cost it ${$(c2)}. It also paid ${$(rent)} in rent.`;
+    add(`Sales: ${b.many}`,s1,`Sales of ${b.many} were ${$(s1)}.`,`${$(s1)} came from selling ${b.many}.`);add(`Sales: ${b.b}`,s2,`Sales of ${b.b} were ${$(s2)}.`,`${$(s2)} came from selling ${b.b}.`);
+    add('Total sales',S,`Total sales: ${$(s1)} + ${$(s2)} = ${$(S)}.`,'The two sales lines add up to Total sales.',1);
+    add(`Cost: ${b.many}`,c1,`The ${b.many} cost ${$(c1)}.`,`${$(c1)} is what the ${b.many} cost.`);add(`Cost: ${b.b}`,c2,`The ${b.b} cost ${$(c2)}.`,`${$(c2)} is what the ${b.b} cost.`);
+    add('Cost of goods sold',C,`Cost of goods sold: ${$(c1)} + ${$(c2)} = ${$(C)}.`,'The two costs add up to Cost of goods sold.',1);}
+  add('Gross profit',S-C,`Gross profit: ${$(S)} − ${$(C)} = ${$(S-C)}. Rent is not taken out yet.`,'Sales minus cost of goods sold is Gross profit.',1);
+  return{title:'Income statement (top part)',cols:['Line','Amount'],rows,units,text,decoys:['Rent expense',$(rent),'Net income',$(S+C),$(S-C+rent)]};
+}
+function income(b){
+  const lv=SH.lv,R=rnd(160,300)*10,[a,c,d]=amts(3,100,500),div=rnd(5,20)*10+5,costs=[['Rent expense',a],['Wages expense',c]];if(lv>2)costs.push(['Advertising expense',d]);
+  const E=costs.reduce((t,x)=>t+x[1],0),rows=[],units=[],add=(name,v,why,whyName,total)=>{const r=rows.push({name,total,c:[name,$(v)]})-1;units.push(nameUnit(r,'r'+r,whyName),oneUnit(r,1,'r'+r,why))};
+  add('Revenue',R,`Revenue was ${$(R)}.`,'Money earned from sales is Revenue, the top line.');
+  costs.forEach(([n,v])=>add(n,v,`${n} was ${$(v)}.`,`${$(v)} was spent on ${n.split(' ')[0].toLowerCase()}, so that line is ${n}.`));
+  add('Total expenses',E,`Total expenses: ${costs.map(x=>$(x[1])).join(' + ')} = ${$(E)}.`,'All the expense lines add up to Total expenses.',1);
+  add('Net income',R-E,`Net income: ${$(R)} − ${$(E)} = ${$(R-E)}. Dividends are not an expense, so they stay out.`,'Revenue minus total expenses is Net income.',1);
+  return{title:'Income statement',cols:['Line','Amount'],rows,units,
+    text:`Last month a ${b.n} earned ${$(R)} from sales. It paid ${$(a)} for rent and ${$(c)} in wages${lv>2?`, plus ${$(d)} for advertising`:''}. Its owners also took ${$(div)} as dividends.`,
+    decoys:['Dividends',$(div),'Cash',$(R+E),$(R-E+div)]};
+}
+function balance(b){
+  const lv=SH.lv,[cash,equip,sup]=amts(3,200,900),loan=rnd(10,40)*10,pay=rnd(3,9)*10+5,assets=[['Cash',cash],['Equipment',equip]],debts=[['Bank loan',loan]];
+  if(lv>2){assets.push(['Supplies',sup]);debts.push(['Accounts payable',pay])}
+  const A=assets.reduce((t,x)=>t+x[1],0),L=debts.reduce((t,x)=>t+x[1],0);
+  if(A-L<=0)return balance(b);
+  const rows=[],units=[],add=(name,v,why,whyName,total)=>{const r=rows.push({name,total,c:[name,$(v)]})-1;if(!total)units.push(nameUnit(r,'r'+r,whyName));units.push(oneUnit(r,1,'r'+r,why))};
+  rows.push({h:'Assets (what it owns)'});
+  assets.forEach(([n,v])=>add(n,v,`${n}: ${$(v)}.`,`${n} is something the business owns, so it is listed with the assets.`));
+  add('Total assets',A,`Total assets: ${assets.map(x=>$(x[1])).join(' + ')} = ${$(A)}.`,'',1);
+  rows.push({h:'Liabilities (what it owes)'});
+  debts.forEach(([n,v])=>add(n,v,`${n}: ${$(v)}.`,`The business still owes this, so ${n} is a liability.`));
+  rows.push({h:'Equity (the owner’s share)'});
+  add('Owner’s equity',A-L,`Owner’s equity: ${$(A)} − ${$(L)} = ${$(A-L)}.`,'What is left after debts is the Owner’s equity.');
+  add('Liabilities + equity',A,`Liabilities + equity: ${$(L)} + ${$(A-L)} = ${$(A)}, the same as total assets.`,'',1);
+  return{title:'Balance sheet',cols:['Account','Amount'],rows,units,
+    text:`Today a ${b.n} has ${$(cash)} in cash and equipment worth ${$(equip)}${lv>2?` and ${$(sup)} of supplies`:''}. It still owes ${$(loan)} on a bank loan${lv>2?` and ${$(pay)} to a supplier`:''}.`,
+    decoys:['Revenue','Rent expense','Dividends',$(A+L),$(A-L+100)]};
+}
+function taccount(b){
+  const lv=SH.lv,which=lv<3?'Cash':pick(['Cash','Equipment','Bank loan']),[x,y,z]=amts(3,100,500),inv=x+y+rnd(40,60)*10;
+  const ev=which==='Cash'?[['Owner puts money in',inv,`the owner puts in ${$(inv)}`],['Pays rent',-x,`it pays ${$(x)} rent`],['Cash sale',y,`it makes a ${$(y)} cash sale`]].concat(lv>2?[['Pays on a loan',-z,`it pays back ${$(z)} on a loan`]]:[])
+    :which==='Equipment'?[['Buys an oven',inv,`it buys an oven for ${$(inv)}`],['Sells an old table',-x,`it sells an old table for the ${$(x)} it was listed at`],['Buys a shelf',y,`it buys a shelf for ${$(y)}`]]
+    :[['Borrows money',inv,`it borrows ${$(inv)} from a bank`],['Pays some back',-x,`it pays ${$(x)} back`],['Borrows more',y,`it borrows ${$(y)} more`]];
+  const owes=which==='Bank loan',rows=[],units=[];let bal=0;
+  const side=up=>owes?!up:up; // true = the debit side
+  ev.forEach(([label,v])=>{const up=v>0,l=side(up),amt=$(Math.abs(v));bal+=v;const r=rows.push({c:[label,l?amt:'',l?'':amt]})-1;
+    units.push(pairUnit(r,'r'+r,`${label}: ${which} goes ${up?'up':'down'}, so ${amt} is a ${l?'debit':'credit'}. ${owes?'A loan is a liability, and credit raises it.':`${which} is an asset, and debit raises it.`}`))});
+  const r=rows.push({total:1,c:['Balance',owes?'':$(bal),owes?$(bal):'']})-1;
+  units.push(pairUnit(r,'r'+r,`Balance: ${ev.map((e,i)=>(i?(e[1]>0?'+ ':'− '):'')+$(Math.abs(e[1]))).join(' ')} = ${$(bal)}. It sits on the side that raises this account: ${owes?'credit':'debit'}.`));
+  return{title:which+' T-account',cols:['What happened','Debit','Credit'],rows,units,
+    text:`At a ${b.n}, ${ev.slice(0,-1).map(e=>e[2]).join(', ')}, and then ${ev[ev.length-1][2]}.`,decoys:[$(ev.reduce((t,e)=>t+Math.abs(e[1]),0)+10),$(bal+2*x),$(bal+55)]};
+}
+function trial(b){
+  const lv=SH.lv,[cash,equip,rev]=amts(3,300,900),rent=rnd(10,29)*10+5,div=rnd(5,9)*10+5,loan=rnd(10,29)*10;
+  const list=[['Cash',cash,1,'Cash is an asset'],['Equipment',equip,1,'Equipment is an asset'],['Bank loan',loan,0,'A bank loan is a liability'],['Owner’s equity',0,0,'Owner’s equity is the E in L.E.R.'],['Revenue',rev,0,'Revenue is money earned'],['Rent expense',rent,1,'Rent is an expense']];
+  if(lv>2)list.push(['Dividends',div,1,'Dividends are money paid to the owners']);
+  const dr=list.filter(a=>a[2]).reduce((t,a)=>t+a[1],0),own=dr-loan-rev;if(own<=0)return trial(b);list[3][1]=own;
+  const rows=[],units=[];
+  list.forEach(([n,v,d,what])=>{const r=rows.push({c:[n,d?$(v):'',d?'':$(v)]})-1;
+    units.push(pairUnit(r,'r'+r,`${what}, so the ${$(v)} balance for ${n} is a ${d?'debit':'credit'}.`))});
+  const r=rows.push({total:1,c:['Total',$(dr),$(dr)]})-1;
+  units.push(oneUnit(r,1,'t',`The debits add up to ${$(dr)}.`),oneUnit(r,2,'t',`The credits add up to ${$(dr)}, the same as the debits.`));
+  return{title:'Trial balance',cols:['Account','Debit','Credit'],rows,units,
+    text:`At month’s end a ${b.n} has these balances: ${list.map(a=>`${a[0]} ${$(a[1])}`).join(', ')}.`,decoys:[$(dr+div),$(dr-rent),$(dr+100)]};
+}
+const MAKE={'rev.sh_journal':b=>journal(b,0),'rev.sh_ledger':b=>ledger(b,0),'exp.sh_journal':b=>journal(b,1),'exp.sh_ledger':b=>ledger(b,1),'gp.sh_gross':gross,'ni.sh_income':income,'ae.sh_balance':balance,'ae.sh_taccount':taccount,'ae.sh_trial':trial};
+for(const k in MAKE){const[s,x]=k.split('.sh_');KINDS[k]={s,l:1,sheet:1,label:'fill the '+{journal:'journal',ledger:'ledger',gross:'income statement',income:'income statement',balance:'balance sheet',taccount:'T-account',trial:'trial balance'}[x],f:b=>blankOut(MAKE[k](b),k)}}
+// the lesson page for each sheet: [name, what it is, how to read it, a filled-in example]
+const ex=(title,cols,rows)=>({title,cols,rows:rows.map(c=>typeof c==='string'?{h:c}:{c,total:/^(Total|Balance|Gross|Net|Liabilities)/.test(c[0])}),slots:[]});
+Object.assign(TEACH,{
+ sh_journal:['The journal','The journal is the first place a business writes down each thing that happens. Every entry has a debit line and a credit line for the same amount.',
+  ['Debit is the left column and credit is the right one. They are sides, not good or bad.',RAISE,'To lower an account, use its other side.'],
+  ex('Journal',['Account','Debit','Credit'],['May 2: a $50 cash sale',['Cash','$50',''],['Revenue','','$50'],'May 6: pays $30 rent',['Rent expense','$30',''],['Cash','','$30']])],
+ sh_ledger:['The ledger','The ledger gives each account its own page. Entries are copied from the journal, and the balance shows where the account stands.',
+  ['Each row is one thing that happened.','Debit raises expenses. Credit raises revenue.','The balance is the old balance plus or minus the new amount.'],
+  ex('Revenue account (ledger)',['Date','Debit','Credit','Balance'],[['May 2','','$50','$50'],['May 9','','$70','$120'],['May 12','$20','','$100']])],
+ sh_gross:['The income statement: top part','An income statement shows whether a business made money over a period. The top part ends at gross profit.',
+  ['Sales revenue is what customers paid.','Cost of goods sold is what those items cost the business.','Gross profit is sales minus that cost. Rent and wages come later.'],
+  ex('Income statement (top part)',['Line','Amount'],[['Sales revenue','$900'],['Cost of goods sold','$400'],['Gross profit','$500']])],
+ sh_income:['The income statement','The whole income statement takes every expense away from revenue. What is left is net income.',
+  ['Revenue goes at the top.','Each expense gets a line, then they are added up.','Net income is revenue minus total expenses.','Dividends are money paid to the owners. They are not an expense, so they are not on this sheet.'],
+  ex('Income statement',['Line','Amount'],[['Revenue','$900'],['Rent expense','$200'],['Wages expense','$300'],['Total expenses','$500'],['Net income','$400']])],
+ sh_balance:['The balance sheet','A balance sheet shows what a business owns, what it owes, and the owner’s share on one day.',
+  ['Assets are what it owns.','Liabilities are what it owes.','Equity is the owner’s share.','Total assets always equal liabilities plus equity.'],
+  ex('Balance sheet',['Account','Amount'],['Assets (what it owns)',['Cash','$500'],['Equipment','$700'],['Total assets','$1,200'],'Liabilities (what it owes)',['Bank loan','$300'],'Equity (the owner’s share)',['Owner’s equity','$900'],['Liabilities + equity','$1,200']])],
+ sh_taccount:['The T-account','A T-account is a quick sketch of one account: debits on the left, credits on the right.',
+  [RAISE,'Cash is an asset, so money coming in is a debit and money going out is a credit.','The balance sits on the side that raises the account.'],
+  ex('Cash T-account',['What happened','Debit','Credit'],[['Owner puts money in','$500',''],['Pays rent','','$200'],['Cash sale','$100',''],['Balance','$400','']])],
+ sh_trial:['The trial balance','A trial balance lists every account’s balance to check the books. The two columns must add up to the same total.',
+  ['D.E.A. go in the debit column: Dividends, Expenses, Assets.','L.E.R. go in the credit column: Liabilities, Equity, Revenue.','If the totals don’t match, something was written down wrong.'],
+  ex('Trial balance',['Account','Debit','Credit'],[['Cash','$400',''],['Rent expense','$200',''],['Dividends','$100',''],['Bank loan','','$150'],['Owner’s equity','','$250'],['Revenue','','$300'],['Total','$700','$700']])],
+});
+// ---------- Biology with Princess Prickly: cells, body systems, germs ----------
+Object.assign(SKILLS,{bio:{name:'Biology',bio:1},cell:{name:'Cells and living things',bio:1},body:{name:'Body systems',bio:1},germ:{name:'Germs',bio:1}});
+Object.assign(TEACH,{
+ bio_cell:['Inside an animal cell','Every living thing is made of cells. Each part of a cell has its own job.','The nucleus holds the DNA, the cell’s instructions. The cell membrane lets things in and out. Mitochondria release energy from food. Ribosomes build proteins. Cytoplasm is the jelly the other parts sit in.',null,'animal'],
+ bio_plant:['What a plant cell adds','A plant cell has a nucleus, membrane and mitochondria too, plus three things of its own.','The cell wall is a stiff outer layer that holds the plant up. Chloroplasts make food using sunlight. A large vacuole stores water.',null,'plant'],
+ bio_life:['What makes something alive','Living things are made of cells. They use energy, grow, respond to what is around them and can reproduce.','A cactus, a mushroom and a dog are living. A rock, water and a spoon are not.'],
+ bio_organs:['Where the big organs are','Organs are body parts with their own jobs. Dogs, cats and cows have the same main organs as people.','The brain is in the head. The heart and lungs are in the chest. The liver, stomach and intestines are lower down, in the belly.',null,'human'],
+ bio_systems:['Body systems','Organs that work together make a body system.','Circulatory: the heart and blood vessels move blood. Respiratory: the windpipe and lungs move air. Digestive: the stomach and intestines break down food. Nervous: the brain and nerves send messages.'],
+ bio_cow:['A cow’s stomach','A cow has one stomach with four compartments. Animals like this are called ruminants, and they chew their food a second time.','The rumen is the largest part, where tiny microbes break down grass. Then come the reticulum, the omasum and the abomasum. The abomasum works most like your stomach.'],
+ bio_germ:['Four kinds of germs','Germs are living things or particles too small to see that can make you sick. Many tiny living things are harmless or helpful.','Bacteria are single cells. Viruses are far smaller and must get inside a cell to copy themselves. Fungi include yeasts and molds. Protozoa are single cells that often spread in water.',null,'germs'],
+ bio_medicine:['Which medicine for which germ','Different germs need different treatments.','Antibiotics treat infections caused by bacteria. They do not work on viruses, so they do not cure a cold or the flu.'],
+ bio_spread:['How germs travel','Germs ride from one person to another on hands, surfaces, coughs and sneezes.','A sneeze lands on a hand, the hand touches a doorknob, and the next person picks the germs up and rubs their eyes.',null,'spread'],
+ bio_wash:['Washing your hands','Five steps: wet and add soap, lather, scrub for at least 20 seconds, rinse, then dry.','No soap and water? Use a hand sanitizer with at least 60% alcohol.']
+});
+// scenes with blanks: x,y is where the blank sits, tx,ty the part it points to (in the picture's own units)
+const SCENES={
+ animal:{w:340,h:372,spots:{Nucleus:[58,30,152,178],'Cell membrane':[170,30,190,88],Mitochondrion:[282,30,236,150],Ribosomes:[58,342,103,238],Cytoplasm:[170,342,183,252]}},
+ plant:{w:340,h:372,spots:{'Cell wall':[58,30,62,90],Chloroplast:[170,30,135,114],Nucleus:[282,30,240,135],'Large vacuole':[58,342,128,208],Mitochondrion:[282,342,236,246],'Cell membrane':[170,342,170,276]}},
+ human:{w:340,h:420,round:1,spots:{Brain:[170,46],Lungs:[128,150],Heart:[204,156],Liver:[126,220],Stomach:[208,232],Intestines:[170,292]}},
+ dog:{w:340,h:270,round:1,spots:{Brain:[62,66],Lungs:[140,102],Heart:[128,170],Liver:[194,166],Stomach:[208,100],Intestines:[270,146]}},
+ germs:{w:340,h:360,spots:{}}
+};
+SCENES.cat=Object.assign({},SCENES.dog);SCENES.cow=Object.assign({},SCENES.dog);
+const GERMS=['Bacteria','Virus','Fungus','Protozoan'],GERMAT=[[105,100],[235,100],[105,232],[235,232]];
+const boardQ=(title,ask,scene,names,pieces,why,topics,more={})=>({title,ask,a:1,wrong:[],steps:why,topics,sheet:Object.assign({board:scene,title,
+  slots:names.map(n=>({a:n,name:n,at:SCENES[scene]&&SCENES[scene].spots[n]})),pieces:shuffle(pieces)},more)});
+const WHY={Nucleus:'The nucleus holds the DNA.','Cell membrane':'The cell membrane controls what goes in and out.',Mitochondrion:'Mitochondria release energy from food.',Ribosomes:'Ribosomes build proteins.',Cytoplasm:'Cytoplasm is the jelly the parts sit in.',
+ 'Cell wall':'The cell wall is the stiff outer layer of a plant cell.',Chloroplast:'Chloroplasts make food using sunlight.','Large vacuole':'The large vacuole stores water.',
+ Brain:'The brain sits in the head and controls the body.',Lungs:'The lungs fill the chest and take in air.',Heart:'The heart sits in the chest and pumps blood.',Liver:'The liver is just below the lungs.',Stomach:'The stomach breaks food down.',Intestines:'The intestines fill the lower belly and absorb nutrients and water.'};
+const lvl=()=>Math.min(3,SH.lv||1);
+function cellBoard(plant){
+  const all=plant?['Cell wall','Chloroplast','Large vacuole','Nucleus','Cell membrane','Mitochondrion']:['Nucleus','Cell membrane','Mitochondrion','Ribosomes','Cytoplasm'];
+  const n=Math.min(all.length,2+lvl()),names=plant?all.slice(0,3).concat(shuffle(all.slice(3)).slice(0,n-3)):shuffle(all).slice(0,n);
+  return boardQ(plant?'Stitch the plant cell':'Stitch the animal cell','Drag each name to the part it points to.',plant?'plant':'animal',names,names,names.map(x=>WHY[x]),[plant?'bio_plant':'bio_cell']);
+}
+function organBoard(who){
+  const names=['Brain','Lungs','Heart','Stomach'].concat(lvl()>1?['Intestines']:[],lvl()>2?['Liver']:[]);
+  return boardQ(who==='human'?'Fill the body':`Fill the ${who}`,`Drag each organ into its place in the ${who==='human'?'person':who}.`,who,names,names,names.map(x=>WHY[x]),['bio_organs'],{organs:1});
+}
+function sortBoard(title,ask,bins,why,topics){ // bins: [[name,[items]]]; two of each are dealt
+  const zone={},slots=[],pieces=[];
+  bins.forEach(([name,items],z)=>shuffle(items).slice(0,2).forEach(x=>{zone[x]=z;pieces.push(x);slots.push({z,a:'',name})}));
+  return{title,ask,a:1,wrong:[],steps:why,topics,sheet:{board:'sort',title,bins:bins.map(b=>b[0]),slots,zone,pieces:shuffle(pieces)}};
+}
+function orderBoard(title,ask,steps,why,topics){
+  return{title,ask,a:1,wrong:[],steps:why,topics,sheet:{board:'order',title,slots:steps.map((x,i)=>({a:x,name:`Step ${i+1}`})),pieces:shuffle(steps)}};
+}
+function germBoard(){
+  const order=shuffle(GERMS),q=boardQ('Look through the glass','Name each germ under the magnifying glass.','germs',[],GERMS,['Bacteria here are little rods with tails.','A virus is a tiny ball studded with spikes.','A fungus such as mold grows branching threads.','A protozoan is a single soft cell, often with tiny hairs.'],['bio_germ']);
+  q.sheet.order=order;q.sheet.slots=order.map((n,i)=>({a:n,name:`Germ ${i+1}`,at:[GERMAT[i][0],GERMAT[i][1]+66]}));return q;
+}
+const bk=(s,key,label,f,extra={})=>{KINDS[s+'.'+key]=Object.assign({s,l:1,c:1,bio:1,label,f},extra)};
+const board=(s,key,label,f)=>bk(s,key,label,f,{board:1});
+const quiz=(s,key,topic,ask,a,wrong,why)=>bk(s,key,'a question',()=>({title:SKILLS[s].name,ask,a,wrong:wrong.slice(),steps:[why],topics:[topic]}));
+board('cell','animal','animal cell parts',()=>cellBoard(false));
+board('cell','plant','plant cell parts',()=>cellBoard(true));
+board('cell','alive','living or not',()=>sortBoard('Sort the baskets','Is it alive? Put two things in each basket.',[['Living',['Cactus','Mushroom','Dog','Grass','Bee','Yeast']],['Not living',['Rock','Spoon','Water','Cloud','Coin','Sand']]],['Living things are made of cells, use energy, grow, respond and can reproduce.'],['bio_life']));
+board('cell','who','which cell has it',()=>sortBoard('Sort the baskets','Which basket does each part belong in?',[['Only plant cells',['Cell wall','Chloroplast','Large vacuole']],['Plant and animal cells',['Nucleus','Cell membrane','Mitochondrion','Ribosomes']]],['Plant cells have a cell wall, chloroplasts and a large vacuole. Both kinds have a nucleus, membrane, mitochondria and ribosomes.'],['bio_plant']));
+quiz('cell','q_dna','bio_cell','A kitten gets its fur color instructions from its parents. Where in each cell are most of those instructions kept?','In the nucleus, as DNA',['In the cell membrane','In the ribosomes, as fat','In the cytoplasm, as water'],'DNA carries the instructions, and most of it is in the nucleus.');
+quiz('cell','q_energy','bio_cell','A muscle cell works hard and needs lots of energy. Which part would it have many of?','Mitochondria',['Nuclei','Cell walls','Chloroplasts'],'Mitochondria release energy from food.');
+quiz('cell','q_door','bio_cell','Which part acts like a doorway, deciding what gets in and out of the cell?','Cell membrane',['Nucleus','Ribosome','Cytoplasm'],'The cell membrane controls what goes in and out.');
+quiz('cell','q_wall','bio_plant','A watered cactus stands firm. Which part of its cells is a stiff layer that helps hold it up?','Cell wall',['Ribosome','Nucleus','Mitochondrion'],'Plant cells have a stiff cell wall outside the membrane.');
+quiz('cell','q_sun','bio_plant','Which part lets a leaf make food from sunlight?','Chloroplast',['Mitochondrion','Nucleus','Cell membrane'],'Chloroplasts capture sunlight to make food.');
+quiz('cell','q_alive','bio_life','Which of these is made of cells?','A mushroom',['A glass of clean water','A metal spoon','A pebble'],'A mushroom is a living thing, so it is made of cells.');
+board('body','human','organs in a person',()=>organBoard('human'));
+board('body','dog','organs in a dog',()=>organBoard('dog'));
+board('body','cat','organs in a cat',()=>organBoard('cat'));
+board('body','cow','organs in a cow',()=>organBoard('cow'));
+board('body','systems','which system',()=>sortBoard('Sort the baskets','Put each part in its body system.',[['Digestive',['Stomach','Intestines','Food pipe']],['Respiratory',['Lungs','Windpipe','Nostrils']],['Circulatory',['Heart','Veins','Arteries']]],['Digestive parts handle food, respiratory parts move air and circulatory parts move blood.'],['bio_systems']));
+quiz('body','q_pump','bio_systems','A nurse feels a patient’s pulse. Which organ’s pumping is she feeling?','The heart',['The lungs','The stomach','The liver'],'Each beat of the heart pushes blood through the arteries.');
+quiz('body','q_air','bio_systems','When you breathe in, what does your blood pick up in the lungs?','Oxygen',['Protein','Carbon dioxide','Stomach acid'],'Blood picks up oxygen and drops off carbon dioxide in the lungs.');
+quiz('body','q_absorb','bio_systems','Where are most nutrients from food taken into the blood?','The small intestine',['The windpipe','The heart','The brain'],'The stomach breaks food down, and the small intestine absorbs most of the nutrients.');
+quiz('body','q_nerve','bio_systems','A dog yelps and lifts its paw off something hot. Which system carried that message so fast?','Nervous system',['Digestive system','Respiratory system','Circulatory system'],'Nerves carry messages between the body and the brain and spinal cord.');
+quiz('body','q_rumen','bio_cow','How is a cow’s stomach different from yours?','It has four compartments',['It has no acid anywhere','It is in the cow’s neck','It only holds water'],'A cow’s stomach has a rumen, reticulum, omasum and abomasum.');
+quiz('body','q_cud','bio_cow','A cow lies in the field chewing, though she has no fresh grass. What is she doing?','Chewing her food a second time',['Cleaning her teeth','Cooling her lungs','Making milk in her mouth'],'Ruminants bring food back up as cud and chew it again.');
+board('germ','glass','naming germs',()=>germBoard());
+board('germ','kind','sorting germs',()=>sortBoard('Sort the baskets','Which germ is each clue about?',[['Bacteria',['Antibiotics treat it','Causes strep throat']],['Virus',['Causes the flu','Copies itself inside cells']],['Fungus',['Yeasts and molds','Causes athlete’s foot']]],['Bacteria are single cells, viruses copy themselves inside cells, and yeasts and molds are fungi.'],['bio_germ']));
+board('germ','wash','handwashing steps',()=>orderBoard('Wash up','Put the handwashing steps in order.',['Wet hands and add soap','Lather, backs and between fingers','Scrub at least 20 seconds','Rinse under running water','Dry with a clean towel'],['Wet and soap, lather, scrub, rinse, dry.'],['bio_wash']));
+board('germ','chain','how germs spread',()=>orderBoard('Follow the germs','How does the cold get from one person to the next? Put it in order.',['A sick person sneezes into a hand','That hand touches a doorknob','A friend touches the doorknob','The friend rubs their eyes'],['Germs move from the sneeze to the hand, the doorknob, the next hand and then the face.'],['bio_spread']));
+quiz('germ','q_cold','bio_medicine','Someone has a common cold, which is caused by a virus. Will antibiotics cure it?','No, they don’t work on viruses',['Yes, in one day','Yes, if taken with food','Only if it is a bad cold'],'Antibiotics work against bacteria, not viruses.');
+quiz('germ','q_small','bio_germ','Which of these germs is the smallest and is not a cell at all?','A virus',['A bacterium','A protozoan','A yeast'],'Viruses are far smaller than cells and need one to make copies.');
+quiz('germ','q_good','bio_germ','Are all bacteria harmful?','No, many are harmless or helpful',['Yes, every one causes disease','Yes, unless it is frozen','No, because none of them can cause disease'],'Many bacteria are harmless, and some in the gut help digestion.');
+quiz('germ','q_gel','bio_wash','There is no sink nearby. What should a hand sanitizer have to do the job?','At least 60% alcohol',['A strong flower smell','Cold water in it','Bright coloring'],'Look for at least 60% alcohol, and wash with soap and water when you can.');
+quiz('germ','q_break','bio_spread','You just touched a doorknob that a sick person used. What best stops the germs before your lunch?','Wash your hands first',['Blow on your hands','Rub your eyes clean','Eat quickly'],'Washing your hands breaks the path from the doorknob to your mouth.');
+
+// a lesson is 5 questions: first cells, then body systems, then germs, then a mix. Least-practiced and missed ones come up first
+const BIO=['cell','body','germ'];
+function planBio(save){
+  const n=save.bio||0,did=save.did||{};
+  const best=(s,board,k,not=[])=>shuffle(Object.keys(KINDS).filter(x=>KINDS[x].s===s&&!!KINDS[x].board===board&&!not.includes(x))).map(x=>[(did[x]||0)-2*(save.miss[x]||0),x]).sort((a,b)=>a[0]-b[0]).slice(0,k).map(x=>x[1]);
+  let plan;
+  if(n<3){const s=BIO[n],first={cell:'cell.animal',body:'body.human',germ:'germ.glass'}[s],b=(did[first]?best(s,true,3):[first,...best(s,true,2,[first])]),c=best(s,false,2);plan=[b[0],c[0],b[1],b[2],c[1]]}
+  else{const [a,b,c]=shuffle(BIO);plan=[best(a,true,1)[0],best(b,false,1)[0],best(c,true,1)[0],best(a,false,1)[0],best(b,true,1)[0]]}
+  return{slots:plan.map(k=>KINDS[k].s),plan};
 }
 /*GEN-END*/
 </script>
@@ -2299,18 +2592,21 @@ const value=(q,n)=>q.concept?n:q.unit?`${num(n)} ${q.unit}`:$(n);
 // ---------- Quiz flow ----------
 function start(focus){
   S.confirm=S.home=false;S.check=null;
-  const slots=planSlots(focus,S.save);
+  const bio=focus==='bio'?planBio(S.save):null,slots=bio?bio.slots:planSlots(focus,S.save);
   S.quiz={focus,slots,concepts:[],stories:[],used:[],i:0,examples:0,taught:0,ask:null,due:rnd(1,8),sinceMiss:0,lastMiss:null,recent:[],lastKind:{},log:[],from:{...S.save.level},xp0:xpOf(S.save),xp:0,view:null};
-  if(focus==='sc')Object.assign(S.quiz,planChainConcepts(slots,S.save));else{S.quiz.concepts=planConcepts(slots,S.save);S.quiz.stories=planStories(S.quiz.concepts)}
+  if(bio)S.quiz.plan=bio.plan;else if(focus==='sc')Object.assign(S.quiz,planChainConcepts(slots,S.save));else{S.quiz.concepts=planConcepts(slots,S.save);S.quiz.stories=planStories(S.quiz.concepts);S.quiz.sheet=planSheet(slots,S.quiz.concepts,S.quiz.stories,S.save)}
   advance();
 }
 const learn=(...k)=>k.forEach(x=>{if(x)S.save.known[x]=1});
 function advance(){
-  const z=S.quiz;KNOWN=S.save.known;
-  if(z.i>=z.slots.length){if(z.sticker===undefined){award(z);if(z.focus==='sc')S.save.sc=(S.save.sc||0)+1}z.view={type:'end'};return show()}
+  const z=S.quiz;KNOWN=S.save.known;SH.did=S.save.did;
+  if(z.i>=z.slots.length){if(z.sticker===undefined){award(z);if(z.focus==='sc')S.save.sc=(S.save.sc||0)+1;if(z.focus==='bio')S.save.bio=(S.save.bio||0)+1}z.view={type:'end'};return show()}
   const ask=q=>{if(!q.concept)z.lastKind[q.skill]=q.kind;remember(z,q);z.ask=null;
     z.view={type:'question',...look(),q,typed:'',done:false,why:(mainPart(q.skill)?'the skill you chose':'mixed in from another skill')+(S.save.miss[q.kind]?', and you missed this kind before':'')};show()};
   if(z.ask)return ask(z.ask); // the question this teaching page was for
+  if(z.plan){const kind=z.plan[z.i],s=z.slots[z.i],first=!S.save.seen[s];S.save.seen[s]=1;SH.lv=Math.min(3,S.save.level[s]);
+    const q=makeQuestion(kind),x=unknown(q)[0];if(!x)return ask(q);
+    learn(x);z.ask=q;z.view={type:'teach',...look(),topic:x,skill:s,first:first?1:0};return show()}
   const skill=z.slots[z.i],isNew=!S.save.seen[skill],concept=(z.concepts||[]).includes(z.i)||(!!SKILLS[skill].sc&&!mathOpen(S.save));
   const newLeft=new Set(z.slots.slice(z.i).filter(s=>!S.save.seen[s])).size,afterPage=z.view&&z.view.type==='example';
   // a solved example of the same kind as q, with a different business and different numbers
@@ -2326,22 +2622,24 @@ function advance(){
     const q=makeQuestion(Object.keys(KINDS).find(k=>KINDS[k].s===skill),z.recent),e=likeIt(q);
     S.save.seen[skill]=1;learn(q.kind,FIRST[skill]);z.examples++;z.taught=(z.taught||0)+1;z.ask=q;
     z.view={type:'example',...look(),q:e,why:'first time you meet this skill',head:'full'};return show()}
-  if(!afterPage&&!concept&&z.i>0&&!z.taught&&z.examples+newLeft<1){
+  const sheetNow=z.sheet===z.i&&!isNew;
+  if(!sheetNow&&!afterPage&&!concept&&z.i>0&&!z.taught&&z.examples+newLeft<1){
     const forced=newLeft===0&&z.i>=z.due;
     if(forced||Math.random()<.05+.25*z.sinceMiss){
-      const m=z.sinceMiss&&z.lastMiss,s=m?KINDS[m].s:skill,kind=m&&!KINDS[m].c?m:pickKind(s,S.save,z.lastKind[s]);
+      const m=z.sinceMiss&&z.lastMiss,s=m?KINDS[m].s:skill,kind=m&&!KINDS[m].c&&!KINDS[m].sheet?m:pickKind(s,S.save,z.lastKind[s]);
       if(KNOWN[kind]){const e=makeQuestion(kind,z.recent);z.examples++;z.sinceMiss=0;remember(z,e);
         z.view={type:'example',...look(),q:e,why:m?'you missed this kind':'surprise example',head:S.save.level[s]===1?'eq':'none'};return show()}
     }
   }
   let q=null;NEWOK=SKILLS[skill].sc&&(z.taught||0)>2?0:1;const due=SKILLS[skill].sc&&concept&&(z.stories||[]).includes(z.i)&&!afterPage&&(z.taught||0)<2&&NEEDS[skill][0].split(/[ +]/).find(x=>!KNOWN[x]);
-  if(due){WANT=due;q=makeQuestion(skill+'.spot',z.recent);WANT=null}else q=choose();
-  if(SKILLS[skill].sc&&!due)for(let n=0;again(q)&&n<40;n++)q=choose();
-  if(afterPage){for(let n=0;unknown(q).length&&n<30;n++)q=choose();if(unknown(q).length)q=makeQuestion(z.view.q.kind,z.recent)} // never two pages in a row
+  if(sheetNow){SH.lv=Math.min(3,S.save.level[skill]);q=makeQuestion(nextSheet(skill,SH.did),z.recent)}
+  else if(due){WANT=due;q=makeQuestion(skill+'.spot',z.recent);WANT=null}else q=choose();
+  if(SKILLS[skill].sc&&!due&&!sheetNow)for(let n=0;again(q)&&n<40;n++)q=choose();
+  if(afterPage&&!q.sheet){for(let n=0;unknown(q).length&&n<30;n++)q=choose();if(unknown(q).length)q=makeQuestion(z.view.q.kind,z.recent)} // never two pages in a row
   if(q.concept){z.used=z.used||[];z.used.push(q.kind);if(SKILLS[skill].sc)note(q)}
   const x=unknown(q)[0];if(!x)return ask(q);
   learn(x);z.taught=(z.taught||0)+1;z.ask=q;
-  z.view=q.concept?{type:'teach',...look(),topic:x,skill}:{type:'example',...look(),q:likeIt(q),why:'new kind of question',head:'tip'};
+  z.view=q.concept||q.sheet?{type:'teach',...look(),topic:x,skill}:{type:'example',...look(),q:likeIt(q),why:'new kind of question',head:'tip'};
   show();
 }
 const ALL=Object.keys(KINDOF);
@@ -2360,17 +2658,144 @@ function answer(n){
   v.done=true;v.given=n;
   if(!calcBox.hidden)toggle(); // the calculator puts itself away
   v.ok=n===q.a||(q.kind==='ni.loss'&&n===-q.a);
-  const worth=q.concept?Math.min(3,S.save.level[q.skill]):KINDS[q.kind].l;
+  const worth=q.concept||q.sheet?Math.min(3,S.save.level[q.skill]):KINDS[q.kind].l;
   v.move=record(S.save,q,v.ok,v.hint);v.now=S.save.level[q.skill];
   if(!v.ok){z.sinceMiss++;z.lastMiss=q.kind}
   // XP: more for harder questions, a bonus once three in a row are right, and never taken away
   xpOf(S.save);S.save.hot=v.ok?(S.save.hot||0)+1:0;v.hot=S.save.hot;v.xp=v.bonus=0;
   if(v.ok){const was=levelOf(S.save.xp).level;v.xp=5+5*worth;v.bonus=v.hot>=3?5:0;S.save.xp+=v.xp+v.bonus;z.xp=(z.xp||0)+v.xp+v.bonus;v.up=levelOf(S.save.xp).level>was}
+  if(q.sheet||KINDS[q.kind].bio)S.save.did[q.kind]=(S.save.did[q.kind]||0)+1;
   z.log.push({skill:q.skill,kind:q.kind,ok:v.ok});z.i++;
   show(true);
   cheer(v);
 }
 
+// ---------- Biology pictures ----------
+const txt=(x,y,t,s=12,c='#2b1a2e')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="700" text-anchor="middle" fill="${c}" stroke="#fff6dd" stroke-width="3.5" paint-order="stroke" font-family="inherit">${t}</text>`;
+const bioFrame=(w,h)=>`<rect width="${w}" height="${h}" rx="14" fill="#f7e7c4"/><rect width="${w}" height="${h}" rx="14" fill="url(#weave)"/>`;
+const mito=(x,y,r)=>at(x,y,1,ap(ell(0,0,23,13),'#e58a4a',{w:4,sh:2})+line('M-15 0q4-10 8 0t8 0t8 0t6-1','#fff6dd',2,'',.9),r);
+const ORGAN={
+ Brain:ap('M-16 6C-24-2-18-16-8-14C-6-22 10-22 12-14C22-14 24 2 15 7C14 14 2 16 0 11C-6 16-16 14-16 6Z','#e89aa6',{w:4,sh:2})+line('M0-17C-6-8 6-4 0 10M-15-2q7 3 9-4M15-2q-7 3-9-4','#a94f66',1.8),
+ Heart:ap('M0 17C-24 0-20-18-8-17C-3-17 0-12 0-9C0-12 3-17 8-17C20-18 24 0 0 17Z','#d9434a',{w:4,sh:2})+line('M-2-14v-8M5-14q2-7 8-7','#8e2430',4),
+ Lungs:ap('M-4-12C-16-18-23 0-21 15C-14 20-6 16-4 10Z','#f0a5a0',{w:4,sh:2})+ap('M4-12C16-18 23 0 21 15C14 20 6 16 4 10Z','#f0a5a0',{w:4,sh:2})+line('M0-22V-6L-7 0M0-6L7 0','#7a94c9',3.4),
+ Stomach:ap('M-6-19C-4-10 2-12 10-10C24-6 22 14 6 18C-6 21-16 16-19 8C-12 6-4 10 2 6C6 0-10-2-13-18Z','#e8b04d',{w:4,sh:2}),
+ Intestines:ap(box(-21,-17,42,34,12),'#eda87f',{w:4,sh:2})+line('M-14-9h24q7 3 0 7h-20q-7 3 0 7h22q6 3 0 6h-16','#a85a3c',3.2),
+ Liver:ap('M-22-8C-8-18 14-16 22-8C16 0 4 2-4 8C-12 16-22 6-22-8Z','#9b4638',{w:4,sh:2})
+};
+const organIcon=n=>`<svg viewBox="-27 -27 54 54" aria-hidden="true">${ORGAN[n]}</svg>`;
+const BEATS={Heart:'beat',Lungs:'breathe',Stomach:'churn',Intestines:'churn',Brain:'glimmer',Liver:'glimmer'};
+const GERM={
+ Bacteria:an('wiggle',line('M26 6q10-10 16 0t16-2','#2f7a74',3)+at(0,0,1,ap(box(-34,-12,60,28,14),'#7fb04f',{w:6,sh:3})+[[-20,-2],[-6,6],[8,-3]].map(([x,y])=>dot(x,y,3,'#36561f')).join(''),-12)+at(-6,24,.62,ap(box(-30,-11,56,24,12),'#9cc766',{w:6,sh:2}),18)),
+ Virus:an('spin',Array.from({length:10},(_,i)=>{const a=i*TAU/10,x=Math.cos(a),y=Math.sin(a);return line(`M${Q(x*20)} ${Q(y*20)}L${Q(x*34)} ${Q(y*34)}`,'#5b2f7c',4)+dot(x*36,y*36,5,'#c9a7ff')}).join('')+ap(ell(0,0,23),'#8b6cd0',{w:6,sh:2})+line('M-9-5q6 8 12 0t7 6','#fff6dd',2.4,'4 3'),0,18),
+ Fungus:line('M0 34C-2 16 2 6-2-6M-1 14C-12 8-20 2-24-12M1 8C12 2 18-4 22-14M0 34q-14 4-24-2M0 34q14 4 24-2','#8a6a35',4.5)+[[-2,-16,11],[-25,-20,9],[23,-22,10]].map(([x,y,r])=>ap(ell(x,y,r),'#e2ac3c',{w:4,sh:2})+dot(x-3,y-2,2,'#8a5a1f')+dot(x+4,y+2,2,'#8a5a1f')).join(''),
+ Protozoan:an('wiggle',Array.from({length:18},(_,i)=>{const a=i*TAU/18,x=Math.cos(a),y=Math.sin(a);return line(`M${Q(x*33)} ${Q(y*22)}l${Q(x*9+y*3)} ${Q(y*9-x*3)}`,'#2f8f97',2.4)}).join('')+ap(sm([[-34,2],[-20,-20],[8,-24],[34,-8],[28,16],[2,24],[-24,18]],1),'#5fc0c9',{w:6,sh:3})+ap(ell(-8,-2,10),'#1f6b7e',{w:3,sh:0})+dot(14,6,5,'#d9f3f0')+dot(18,-8,3,'#d9f3f0'),1)
+};
+function quad(who){ // a felt animal seen from the side, head to the left
+  const c={dog:'#d9a066',cat:'#8f8a98',cow:'#fbf3e4'}[who],st=who==='cow'?'#5a4a42':'#fff6dd',o={st,w:8};
+  const leg=x=>ap(box(x,180,24,66,10),c,o);
+  let s=who==='cat'?ap(limb([[286,130],[322,96],[304,40]],18,12),c,o):who==='dog'?ap(limb([[284,120],[316,104],[326,66]],20,8),c,o):ap(limb([[288,108],[316,130],[314,190]],8,8),c,o)+ap(ell(314,196,10,14),'#4a3428',o);
+  s+=leg(112)+leg(146)+leg(232)+leg(264)+ap('M92 92C130 54 260 58 290 100C310 140 288 204 236 204L134 204C94 200 78 130 92 92Z',c,o);
+  if(who==='cow')s+=ap('M236 72C262 70 282 92 280 108C262 116 232 100 236 72Z','#4a3428',{w:4,sh:0})+ap('M108 160C128 150 142 176 126 196C110 196 100 176 108 160Z','#4a3428',{w:4,sh:0})+ap(ell(216,208,24,14),'#f0a5a0',{w:5,sh:2});
+  s+=ap(limb([[112,108],[78,86]],54,48),c,o);
+  if(who==='cat')s+=ap('M30 52L32 8L62 36Z',c,o)+ap('M70 34L102 8L100 56Z',c,o);
+  if(who==='cow')s+=line('M40 36q-10-18 4-26M88 36q10-18-4-26','#c9a06a',8)+ap(ell(20,52,18,9),c,o)+ap(ell(108,52,18,9),c,o);
+  s+=ap(ell(64,70,who==='cow'?42:46,who==='cow'?44:40),c,o);
+  if(who==='dog')s+=ap('M84 34C112 30 122 70 106 98C90 98 80 72 84 34Z','#8a5a33',o);
+  s+=ap(ell(38,92,who==='cow'?28:22,who==='cow'?18:14),who==='cow'?'#f0a5a0':who==='cat'?'#e9e4ee':'#f3d5ac',{w:5,sh:2})+dot(22,88,who==='cow'?3:5,'#2b1a2e')+(who==='cow'?dot(40,90,3,'#2b1a2e'):'')+line('M30 100q10 8 20 0','#2b1a2e',2.4)+dot(44,62,4.5,'#2b1a2e')+dot(80,66,4.5,'#2b1a2e');
+  if(who==='cat')s+=line('M18 92l-18-4M18 98l-16 4M54 92l18-6M54 98l18 2','#fff6dd',1.6);
+  return s;
+}
+function person(){const c='#e9b98a',o={w:8,st:'#fff6dd'};
+  return ap(limb([[122,122],[80,190],[68,270]],30,20),c,o)+ap(limb([[218,122],[260,190],[272,270]],30,20),c,o)+ap(limb([[146,300],[134,406]],40,26),'#3d6fb3',o)+ap(limb([[194,300],[206,406]],40,26),'#3d6fb3',o)
+   +ap('M118 108C140 92 200 92 222 108L214 210C224 262 224 300 210 326C186 338 154 338 130 326C116 300 116 262 126 210Z','#f6d7b4',o)+ap(box(154,72,32,30),c,{w:4,sh:0})+ap(ell(170,46,40,42),c,o)
+   +ap('M130 40C128-6 212-6 210 40C196 26 190 14 170 16C150 14 144 26 130 40Z','#6b3f22',{w:6,sh:0})+line('M154 68q16 10 32 0','#7c3a2a',3)+dot(148,56,3.6,'#2b1a2e')+dot(192,56,3.6,'#2b1a2e')}
+function cellArt(plant){
+  const rib=[[103,238],[112,250],[96,226],[236,200],[246,212],[120,130]];
+  if(!plant)return ap(sm([[46,190],[70,112],[150,86],[240,98],[296,168],[280,252],[196,292],[104,278]],1),'#f6c9a8',{w:14,st:'#a8553a',so:.9})
+    +ap(ell(150,178,42,40),'#8b6cd0',{w:8})+ap(ell(160,170,13),'#5b2f7c',{w:3,sh:0})+line('M126 190q12-16 22-2t24 2','#d9c6ff',3)
+    +mito(236,150,-22)+mito(232,238,28)+mito(108,128,34)+rib.map(([x,y])=>dot(x,y,4.5,'#7d1f35')).join('')+dot(188,252,3,'#c98d6a');
+  return ap(box(56,76,230,214,26),'#8fb55a',{w:16,st:'#36561f',so:.9,tex:'cord'})+ap(box(72,92,198,182,18),'#d9ecb4',{w:5,st:'#2f7a74',sh:0})
+    +ap(sm([[92,190],[120,150],[186,156],[206,212],[176,254],[112,250]],1),'#9fd3e0',{w:7,st:'#2f7a94'})+ap(ell(232,140,30,29),'#8b6cd0',{w:7})+ap(ell(238,134,9),'#5b2f7c',{w:3,sh:0})
+    +[[135,114,-14],[100,128,40],[250,196,76]].map(([x,y,r])=>at(x,y,1,ap(ell(0,0,22,12),'#4f8a3a',{w:4,sh:2,st:'#d9ecb4'})+line('M-12-3h24M-12 3h24','#d9ecb4',2),r)).join('')+mito(236,246,-30);
+}
+function spreadArt(){
+  const hand=(x,y,f)=>at(x,y,1,ap(limb([[0,44],[0,14]],30,30),'#e9b98a',{w:6})+ap(ell(0,0,21,20),'#e9b98a',{w:6})+[-15,-5,5,15].map(a=>ap(limb([[a,-8],[a*1.3,-36]],10,9),'#e9b98a',{w:4,sh:0})).join(''),0,f);
+  const g=(x,y,d)=>an('hop',at(x,y,.22,GERM.Virus),d);
+  return ap(box(146,34,58,116,8),'#a8703f',{w:6,tex:'cordh'})+dot(192,96,9,'#f3c64c')+hand(58,86,1)+hand(282,92,-1)+g(60,82,0)+g(74,100,.4)+g(188,94,.8)+g(178,78,1.2)+g(280,88,1.6)+line('M96 70q26-28 68-6M212 66q24-18 46 4','#8c2437',3,'7 7')+txt(58,160,'sick hand')+txt(175,166,'doorknob')+txt(284,160,'next hand');
+}
+function sceneSize(id){return id==='spread'?{w:340,h:176}:SCENES[id]}
+// show=true draws the names on, for the teaching page
+function sceneArt(id,show,sh){
+  seed=41;const{w,h}=sceneSize(id);let o=bioFrame(w,h);
+  if(id==='spread')return o+spreadArt();
+  if(id==='germs'){const order=sh?sh.order:GERMS;
+    o+=line('M262 288L322 346','#6b3f22',22)+ap(ell(170,168,160,160),'#d9f0ee',{w:12,st:'#8a5a1f',so:.9,sh:4})+order.map((n,i)=>at(GERMAT[i][0],GERMAT[i][1],1,GERM[n])).join('');
+    if(show)o+=order.map((n,i)=>txt(GERMAT[i][0],GERMAT[i][1]+58,n,14)).join('');return o}
+  const sp=SCENES[id].spots;
+  if(id==='animal'||id==='plant'){o+=cellArt(id==='plant');const names=sh?sh.slots.map(s=>s.a):Object.keys(sp);
+    for(const n of names){const[x,y,tx,ty]=sp[n];o+=line(`M${x} ${y}L${tx} ${ty}`,'#2b1a2e',2,'5 4')+dot(tx,ty,4.5,'#2b1a2e')+(show?txt(x,y+4,n,12.5):'')}
+    return o}
+  o+=id==='human'?person():quad(id);
+  if(show)for(const n of Object.keys(sp)){const[x,y]=sp[n];o+=at(x,y,.95,ORGAN[n])+txt(x,y+30,n,11.5)}
+  return o;
+}
+const picture=(id,sh,show)=>{const{w,h}=sceneSize(id);return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${id} picture">${sceneArt(id,show,sh)}</svg>`};
+// ---------- The sheet on screen: drag a piece into a blank, or tap a piece and then a blank ----------
+function sheetTable(s,cell){
+  const t=el('table',{className:'c'+s.cols.length});
+  t.append(el('thead',{},el('tr',{},...s.cols.map(c=>el('th',{textContent:c})))),el('tbody',{},...s.rows.map(r=>r.h?el('tr',{className:'sec'},el('td',{textContent:r.h,colSpan:s.cols.length})):el('tr',{className:r.total?'tot':''},...r.c.map(x=>typeof x==='string'?el('td',{textContent:x}):el('td',{},cell(x.s)))))));
+  return el('div',{className:'ledg'},el('p',{className:'shtitle',textContent:s.title}),t);
+}
+let carried=false;
+function boardView(s,cell){
+  const d=el('div',{className:'ledg board '+s.board},el('p',{className:'shtitle',textContent:s.title}));
+  if(s.board==='order')d.append(el('ol',{className:'steps0'},...s.slots.map((x,i)=>el('li',{},cell(i)))));
+  else if(s.board==='sort')d.append(el('div',{className:'baskets'},...s.bins.map((name,z)=>el('div',{className:'basket'},el('p',{textContent:name}),...s.slots.map((x,i)=>x.z===z?cell(i):null).filter(Boolean)))));
+  else{const{w,h}=SCENES[s.board],stage=el('div',{className:'bstage'+(SCENES[s.board].round?' round':'')});stage.innerHTML=picture(s.board,s);
+    s.slots.forEach((x,i)=>{const w0=el('span',{className:'pin'},cell(i));w0.style.left=x.at[0]/w*100+'%';w0.style.top=x.at[1]/h*100+'%';stage.append(w0)});d.append(stage)}
+  return d;
+}
+function sheetPlay(v){
+  const s=v.q.sheet,box=el('div',{className:'fill'}),need=s.slots.filter(x=>x.a!=='').length;
+  v.put=v.put||s.slots.map(()=>null);let held=null;
+  const given=i=>v.put[i]==null?'':s.pieces[v.put[i]];
+  const good=i=>s.slots[i].z!=null?given(i)!==''&&s.zone[given(i)]===s.slots[i].z:given(i)===s.slots[i].a;
+  const face=t=>s.organs?organIcon(t)+`<span>${t}</span>`:null,fill=(e,t)=>{if(s.organs)e.innerHTML=face(t);else e.textContent=t;return e};
+  const place=(p,i)=>{const was=v.put.indexOf(p),old=v.put[i];if(was===i)return;if(was>=0)v.put[was]=old;v.put[i]=p;held=null;Snd.play('lift');draw()};
+  const back=i=>{v.put[i]=null;held=null;draw()};
+  function carry(node,p,from){node.addEventListener('pointerdown',e=>{if(e.button||v.done)return;carried=false;const x0=e.clientX,y0=e.clientY;let g=null,at=null,roll=0,tm=null;
+    const near=(x,y)=>{const k0=box.querySelector('.dock').getBoundingClientRect();if(y>k0.top+8&&y<k0.bottom&&x>k0.left&&x<k0.right)return null;let best=null,d=30;for(const n of box.querySelectorAll('[data-slot]')){const r=n.getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),k=Math.hypot(dx,dy);if(k<d||(!k&&!best)){d=k;best=n}}return best};
+    const go=m=>{if(m.pointerId!==e.pointerId)return;if(!g){if(Math.hypot(m.clientX-x0,m.clientY-y0)<6)return;carried=true;g=fill(el('div',{className:'carried'}),s.pieces[p]);document.body.append(g);node.classList.add('lifted');Snd.play('lift');
+        tm=setInterval(()=>{if(roll)scrollBy(0,roll)},16)}
+      const x=m.clientX,y=m.clientY-(m.pointerType==='touch'?34:0);g.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(-3deg)`;roll=m.clientY<70&&m.clientY<y0-12?-7:m.clientY>innerHeight-22&&m.clientY>y0+12?7:0;
+      const n=near(x,y);if(at&&at!==n)at.classList.remove('over');at=n;if(n)n.classList.add('over')};
+    const end=m=>{if(m.pointerId!==e.pointerId)return;removeEventListener('pointermove',go);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);clearInterval(tm);if(!g)return;g.remove();node.classList.remove('lifted');
+      if(at)at.classList.remove('over');if(m.type==='pointerup'){if(at)place(p,Number(at.dataset.slot));else if(from!=null)back(from)}setTimeout(()=>carried=false,0)};
+    addEventListener('pointermove',go);addEventListener('pointerup',end);addEventListener('pointercancel',end)})}
+  function slot(i){
+    const t=given(i),right=good(i);
+    if(v.done){const want=s.slots[i].z!=null?t||'empty':s.slots[i].a||'empty',d=el('span',{className:'slot done '+(right?'ok':'no')});
+      if(s.organs){d.innerHTML=`<i class="${BEATS[want]}">${organIcon(want)}</i>`;d.title=want;d.append(el('b',{textContent:want}))}else d.append(el('b',{textContent:right?(t||'\u00a0'):want}),!right&&t&&s.slots[i].z==null?el('s',{textContent:t}):'');return d}
+    const b=el('button',{type:'button',className:'slot'+(t?' has':''),textContent:t,ariaLabel:`${s.slots[i].name}: ${t||'blank'}`});b.dataset.slot=i;
+    if(t&&s.organs){b.innerHTML=`<i class="${BEATS[t]}">${organIcon(t)}</i>`;b.append(el('b',{textContent:t}))}
+    b.onclick=()=>{if(carried)return;if(held!=null)place(held,i);else if(v.put[i]!=null)back(i)};
+    if(t)carry(b,v.put[i],i);return b}
+  function draw(){
+    const out=[s.board?boardView(s,slot):sheetTable(s,slot)];
+    if(!v.done){
+      const tray=el('div',{className:'tray2',role:'group',ariaLabel:'Pieces'});
+      s.pieces.forEach((t,p)=>{if(v.put.includes(p))return;const b=fill(el('button',{type:'button',className:'piece'+(held===p?' held':''),ariaPressed:String(held===p)}),t);b.onclick=()=>{if(carried)return;held=held===p?null:p;draw()};carry(b,p);tray.append(b)});
+      const n=v.put.filter(x=>x!=null).length,go=btn('Check',()=>answer(s.slots.every((x,i)=>good(i))?1:0),'check');go.disabled=n<need;
+      tray.append(go);
+      out[0].prepend(el('p',{className:'small how',textContent:held!=null?'Now tap the blank it belongs in.':n<need?(need>1?(s.board?'Drag each one there, or tap it and then a blank.':'Drag each piece to its blank, or tap a piece and then a blank. Not every piece belongs.'):(s.board?'Drag it there, or tap it and then the spot.':'Drag the right piece to the blank, or tap it and then the blank.')):'Press Check when you’re happy. Tap a filled blank to take it back.'}));
+      out.push(el('div',{className:'dock'},tray));
+    }
+    box.replaceChildren(...out);const d=box.querySelector('.dock'); // on a very short screen a tall tray scrolls with the page instead of covering the sheet
+    if(d){const fit=()=>d.classList.toggle('flow',d.offsetHeight>innerHeight*.36);d.isConnected?fit():requestAnimationFrame(fit)}
+    if(!v.done)store();
+  }
+  draw();return box;
+}
 // ---------- Screens ----------
 const tip=document.getElementById('tip'),calcBox=document.getElementById('calc');
 let tipFor=null;
@@ -2419,15 +2844,16 @@ function home(){
   if(z&&z.view){const m=z.slots.length,n=z.view.type==='end'?m:z.i,b=el('button',{type:'button',className:'sign go',ariaLabel:`Continue ${SKILLS[z.focus].name}, ${n} of ${m} answered`,onclick:()=>{S.home=S.confirm=false;S.check=null;show()}},el('strong',{textContent:`Continue ${SKILLS[z.focus].name}`}),el('span',{className:'mini'},Object.assign(el('i'),{style:`width:${n/m*100}%`})));b.style.cssText=ph?'left:50%;top:276px;width:270px':'left:21%;top:36%;width:300px';hero.append(b)}
   // each skill lives in a place. A mouse shows its name on hover; a finger shows it with the first tap and starts with the second
   const figH=c=>(ph?112:Math.min(1.3,innerWidth/1280)*178)*(c.id==='caleb'?.8:1),mae=CAST.find(c=>c.id==='mae');
+  const prick=CAST.find(c=>c.id==='prickly');if(prick){const[x,y]=MENU_SPOTS[ph?'phone':'wide'][1],fh=figH(prick),w=fh*prick.w/prick.h,W=document.documentElement.clientWidth,l=Math.max(0,x*W-w/2),e=Math.min(W,x*W+w/2);L.bio={cx:(l+e)/2,cy:(ph?y+3:y*H0+2)-fh/2,w:e-l,h:fh}}
   if(mae){const[x,y]=MENU_SPOTS[ph?'phone':'wide'][0],fh=figH(mae),w=fh*mae.w/mae.h,W=document.documentElement.clientWidth,l=Math.max(0,x*W-w/2),e=x*W+w/2;L.sc={cx:(l+e)/2,cy:(ph?y+3:y*H0+2)-fh/2,w:e-l,h:fh}}
-  [...ORDER,...(mae?['sc']:[])].forEach(s=>{const a=L[s],b=el('button',{type:'button',className:'pick',ariaLabel:SKILLS[s].name},el('span',{className:'tag'},el('strong',{textContent:SKILLS[s].name}),el('small',{textContent:'Click to play'})));
+  [...ORDER,...(mae?['sc']:[]),...(prick?['bio']:[])].forEach(s=>{const a=L[s],b=el('button',{type:'button',className:'pick',ariaLabel:SKILLS[s].name},el('span',{className:'tag'},el('strong',{textContent:SKILLS[s].name}),el('small',{textContent:'Click to play'})));
     b.dataset.s=s;b.style.cssText=`left:${Q(a.cx-a.w/2)}px;top:${Q(a.cy-a.h/2)}px;width:${Q(Math.min(a.w,document.documentElement.clientWidth-a.cx+a.w/2))}px;height:${Q(a.h)}px`;let touch=false,was=false;
     b.onpointerdown=e=>{touch=e.pointerType!=='mouse';was=tapped===s};
     b.onpointerenter=e=>{if(e.pointerType==='mouse')point(s)};b.onpointerleave=e=>{if(e.pointerType==='mouse')point(null)};
     b.onfocus=()=>{if(!touch&&b.matches(':focus-visible'))point(s)};b.onblur=()=>{if(armed===s)point(null)};
     b.onclick=()=>{if(touch&&!was){b.querySelector('small').textContent='Tap again to play';point(s);tapped=s;return}point(null);start(s)};
     hero.append(b)});
-  CAST.forEach((c,n)=>{const i=PEOPLE.indexOf(c.id),[x,y]=MENU_SPOTS[ph?'phone':'wide'][i],fh=figH(c),d=el('span',{className:'spot'});if(c.id==='mae')d.dataset.s='sc';d.innerHTML=figure(n,'think',fh);d.style.cssText=`left:${x*100}%;top:${(ph?y+3:y*H0+2)-fh}px;margin-left:${-fh*c.w/c.h/2}px;z-index:${Math.round(y*(ph?.1:100))}`;hero.append(d)});
+  CAST.forEach((c,n)=>{const i=PEOPLE.indexOf(c.id),[x,y]=MENU_SPOTS[ph?'phone':'wide'][i],fh=figH(c),d=el('span',{className:'spot'});if(c.id==='mae')d.dataset.s='sc';if(c.id==='prickly')d.dataset.s='bio';d.innerHTML=figure(n,'think',fh);d.style.cssText=`left:${x*100}%;top:${(ph?y+3:y*H0+2)-fh}px;margin-left:${-fh*c.w/c.h/2}px;z-index:${Math.round(y*(ph?.1:100))}`;hero.append(d)});
   const bk=bookBtn(),k0=ph?.82:Math.min(1.25,innerWidth/1280);bk.style.cssText=ph?`left:min(83%,calc(100% - 62px));top:856px;width:112px`:`left:42.5%;top:${H0*.91}px;width:${Q(132*k0)}px`;hero.append(bk);
   return[hero];
 }
@@ -2447,7 +2873,7 @@ function levelBar(top){const x=xpOf(S.save),from=Math.min(S.shown==null?x:S.show
   const a=levelOf(from).level,z=levelOf(x).level;
   if(from!==x){let L=a,t=350;const step=()=>{if(!b.isConnected)return;if(L===z)return put(x);b.style.setProperty('--f',1);setTimeout(()=>{if(!b.isConnected)return;L++;b.classList.add('up');Snd.play('level',900);sprinkle(b,26);let base=0;for(let i=1;i<L;i++)base+=xpNeed(i);put(base,true);setTimeout(()=>b.classList.remove('up'),1300);setTimeout(step,500)},900)};setTimeout(step,t)}
   return b}
-const mainPart=s=>S.quiz.focus==='sc'?!!SKILLS[s].sc:s===S.quiz.focus;
+const mainPart=s=>S.quiz.focus==='bio'?!!SKILLS[s].bio:S.quiz.focus==='sc'?!!SKILLS[s].sc:s===S.quiz.focus;
 const side=q=>mainPart(q.skill)?[]:[el('p',{className:'ask side',textContent:'Side-quest!'})];
 function perch(v,tuck){const ph=innerWidth<=720,H=ph?236:384,n=seatOf(v),C=CAST[n],p=el('div',{className:(C?'perch':'perch empty')+(v.done?' done':'')}),mood=v.done?(v.ok?'yay':'oops'):'think';
   if(v.done)p.append(el('div',{className:'verdict',role:'status'},v.xp?el('p',{className:'gain'},el('b',{textContent:`+${v.xp+v.bonus} XP`}),v.hot>=3?el('span',{textContent:`${v.hot} in a row!`}):null):null,el('h2',{textContent:v.ok?'Correct!':'Not quite'}),Object.assign(btn(S.quiz.i>=S.quiz.slots.length?'See results':'Next',advance),{id:'next'})));
@@ -2456,7 +2882,7 @@ function perch(v,tuck){const ph=innerWidth<=720,H=ph?236:384,n=seatOf(v),C=CAST[
   c.style.clipPath=`inset(-20px 0 ${Math.max(0,Math.round(H*tuck-34))}px 0)`; // nothing shows in the gaps between answers
   return p}
 function bubble(q,v){const b=el('section',{className:'bubble',ariaLabel:'Question'}),body=el('div',{className:'words'});body.append(problem(q));b.append(body);
-  if(!v.done&&!q.title)b.append(Object.assign(btn(calcBox.hidden?'Calculator':'Close calculator',()=>toggle()),{id:'calc2'}));return b}
+  if(!v.done&&!q.title&&!SKILLS[q.skill].bio)b.append(Object.assign(btn(calcBox.hidden?'Calculator':'Close calculator',()=>toggle()),{id:'calc2'}));return b}
 addEventListener('scroll',()=>{if(tipFor)closeTip()},{passive:true});
 function example(v){
   const q=v.q,k=SKILLS[q.skill];
@@ -2465,12 +2891,13 @@ function example(v){
     perch(v,.17),el('div',{className:'box'},fresh?el('p',{className:'ask eg',textContent:'Here’s one already solved'}):null,problem(q),steps(q),el('p',{className:'ask',textContent:`Answer: ${value(q,q.a)}`})),
     Object.assign(btn(fresh?'Got it':'Next',advance),{id:'next'})];
 }
-function teach(v){const[name,what,eg]=TEACH[v.topic];
-  return[top(v.first?'New skill':'Good to know'),...side(v),el('h2',{textContent:name}),el('p',{className:'what',textContent:what}),perch(v,.17),
-    el('div',{className:'box'},el('p',{className:'ask eg',textContent:'For example'}),el('p',{textContent:eg})),Object.assign(btn('Got it',advance),{id:'next'})]}
+function teach(v){const[name,what,eg,sheet,pic]=TEACH[v.topic];
+  return[top(v.first?'New skill':sheet?'New sheet':'Good to know'),...side(v),el('h2',{textContent:name}),el('p',{className:'what',textContent:what}),perch(v,sheet?.4:.17),
+    el('div',{className:'box'},el('p',{className:'ask eg',textContent:sheet?'How to read it':'For example'}),sheet?el('ul',{className:'rem'},...eg.map(t=>el('li',{textContent:t}))):el('p',{textContent:eg})),sheet?sheetTable(sheet):null,pic?Object.assign(el('div',{className:'bstage'}),{innerHTML:picture(pic,null,true)}):null,Object.assign(btn('Got it',advance),{id:'next'})].filter(Boolean)}
 function question(v){
-  const q=v.q,z=S.quiz,out=[top(),...side(q),bubble(q,v),perch(v,q.format==='choice'?.33:.17)];
-  if(q.format==='choice'){
+  const q=v.q,z=S.quiz,out=[top(),...side(q),bubble(q,v),perch(v,q.format==='choice'?.33:q.sheet?.42:.17)];
+  if(q.sheet){out[out.length-2].classList.add('loose');out.push(sheetPlay(v))}
+  else if(q.format==='choice'){
     q.choices.forEach((c,i)=>{const L=el('span',{className:'let'});L.innerHTML=(BADGE[v.place]||BADGE.reef)();L.append(el('b',{textContent:'ABCD'[i]}));
       const b=el('button',{type:'button',className:'wide',onclick:()=>answer(c)},L,el('span',{textContent:value(q,c)+(v.done?(c===q.a?'  (correct answer)':c===v.given?'  (your answer)':''):'')}));b.disabled=v.done;out.push(b)});
   }else{
@@ -2484,7 +2911,7 @@ function question(v){
   if(v.done){
 
     out.push(el('div',{className:'box '+(v.ok?'good':'bad')},el('h2',{textContent:v.ok?'Why it’s right':'How to get it'}),
-      v.ok?null:q.concept?el('div',{},el('p',{textContent:`Your answer: ${v.given}`}),el('p',{textContent:`Correct answer: ${q.a}`})):el('p',{textContent:`Your answer: ${value(q,v.given)}. Correct answer: ${value(q,q.a)}.`}),steps(q),more(q)),
+      v.ok?null:q.sheet?el('p',{textContent:!q.sheet.board?'The sheet above now shows where each piece belongs.':q.sheet.board==='sort'?'The ones marked red were in the wrong basket.':'The picture above now shows where each one belongs.'}):q.concept?el('div',{},el('p',{textContent:`Your answer: ${v.given}`}),el('p',{textContent:`Correct answer: ${q.a}`})):el('p',{textContent:`Your answer: ${value(q,v.given)}. Correct answer: ${value(q,q.a)}.`}),steps(q),more(q)),
       btn(z.i>=z.slots.length?'See results':'Next',advance));
   }
   return out;
@@ -2500,7 +2927,7 @@ function end(){
     el('p',{className:'gain big'},el('b',{textContent:`+${num(z.xp||0)} XP`})),levelBar(),reward(z)||'',
     el('table',{},el('thead',{},el('tr',{},el('th',{textContent:'Skill'}),el('th',{textContent:'Right'}))),el('tbody',{},...rows)),
     el('p',{textContent:names.length?`Missed most: ${names.join('; ')}. You’ll see more of ${names.length>1?'these':'this'}.`:'You didn’t miss any.'}),
-    el('div',{className:'row'},Object.assign(btn(z.focus==='sc'?'Play the next lesson':'Play this skill again',()=>start(z.focus)),{id:'next'}),btn('Back to menu',()=>{S.quiz=null;show()}))];
+    el('div',{className:'row'},Object.assign(btn(z.focus==='sc'||z.focus==='bio'?'Play the next lesson':'Play this skill again',()=>start(z.focus)),{id:'next'}),btn('Back to menu',()=>{S.quiz=null;show()}))];
 }
 // ---------- A walk through every place (no scores, no levels) ----------
 const STOPS=[...ALL,'finish'];
@@ -2605,8 +3032,8 @@ async function readGame(text){const old=text.replace(/\s/g,'');
   if(/^\d{5}(\d{4})?$/.test(old)){const c=fromCode(old);delete c.known;return{save:upgrade(c),quiz:null,book:null}};
   const m=new RegExp(TAG+'([uz]):([A-Za-z0-9+/]+):([0-9a-z]+)!').exec(old);if(!m)throw old.includes(TAG)?'cut':'none';if(sumOf(m[2])!==m[3])throw'cut';
   let u=from64(m[2]);if(m[1]==='z'){if(!window.DecompressionStream)throw'old';u=await pipe(u,new DecompressionStream('deflate-raw'))}const d=JSON.parse(new TextDecoder().decode(u)),n=(v,a,b,f)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):f;
-  const s=freshSave(),i=d.save||{};s.sc=Math.round(n(i.sc,0,1e6,0));for(const k of EVERY){s.level[k]=Math.round(n((i.level||{})[k],1,CHAIN.includes(k)?4:3,1));if((i.seen||{})[k])s.seen[k]=1;for(const f of['right','wrong'])if((i[f]||{})[k])s[f][k]=n(i[f][k],0,9,0);const l=(i.last||{})[k];if(Array.isArray(l))s.last[k]=l.slice(-5).map(x=>x?1:0)}
-  for(const k in i.miss||{})if(has(KINDS,k))s.miss[k]=n(i.miss[k],0,3,0);s.xp=Math.round(n(i.xp,0,1e6,0));s.hot=Math.round(n(i.hot,0,1e4,0));if(i.known&&typeof i.known==='object'){for(const k in i.known)if(has(KINDS,k)||has(TEACH,k))s.known[k]=1}else delete s.known;s.cv=i.cv;upgrade(s);
+  const s=freshSave(),i=d.save||{};s.sc=Math.round(n(i.sc,0,1e6,0));s.bio=Math.round(n(i.bio,0,1e6,0));for(const k of EVERY){s.level[k]=Math.round(n((i.level||{})[k],1,CHAIN.includes(k)?4:3,1));if((i.seen||{})[k])s.seen[k]=1;for(const f of['right','wrong'])if((i[f]||{})[k])s[f][k]=n(i[f][k],0,9,0);const l=(i.last||{})[k];if(Array.isArray(l))s.last[k]=l.slice(-5).map(x=>x?1:0)}
+  for(const k in i.miss||{})if(has(KINDS,k))s.miss[k]=n(i.miss[k],0,3,0);s.xp=Math.round(n(i.xp,0,1e6,0));s.hot=Math.round(n(i.hot,0,1e4,0));if(i.known&&typeof i.known==='object'){for(const k in i.known)if(has(KINDS,k)||has(TEACH,k))s.known[k]=1}else delete s.known;s.cv=i.cv;s.did={};for(const k in i.did||{})if(has(KINDS,k))s.did[k]=n(i.did[k],0,999,0);upgrade(s);
   const b=d.book||{},ok=x=>typeof x==='string'&&has(STICKERS,x),book={tray:[...new Set((b.tray||[]).filter(ok))],pages:[0,1,2,3].map(p=>((b.pages||[])[p]||[]).filter(x=>Array.isArray(x)&&ok(x[0])).map(x=>({id:x[0],x:n(x[1],.02,.98,.5),y:n(x[2],.02,.98,.5)}))),got:{},page:Math.round(n(b.page,0,3,0))};
   for(const k in b.got||{})if(ok(k))book.got[k]=n(b.got[k],0,1e6,1);
   const fine=q=>!!q&&has(KINDS,q.kind)&&Array.isArray(q.steps),z=d.quiz,good=z&&has(SKILLS,z.focus)&&Array.isArray(z.slots)&&[5,10].includes(z.slots.length)&&z.slots.every(x=>EVERY.includes(x))&&Array.isArray(z.log)&&z.view&&(['question','example'].includes(z.view.type)?fine(z.view.q):z.view.type==='teach'&&has(TEACH,z.view.topic)&&has(SKILLS,z.view.skill)&&fine(z.ask));if(good&&!fine(z.ask))z.ask=null;
