@@ -76,7 +76,7 @@ main button.term{display:inline;min-height:0;padding:3px 0;border:0;border-radiu
 .pick:focus-visible{outline:4px dashed #fff3da;outline-offset:2px}
 .tag{position:absolute;left:50%;top:50%;width:max-content;max-width:min(270px,64vw);transform:translate(-50%,-40%) scale(.7);opacity:0;pointer-events:none;padding:9px 20px 10px;border-radius:12px;color:#2a1c22;background:var(--weave),#fbf2df;box-shadow:0 5px 0 #0004,0 10px 18px #0005;outline:2px dashed #a32c45;outline-offset:-6px;line-height:1.2;text-align:center;transition:transform .18s cubic-bezier(.3,1.6,.5,1),opacity .12s}
 .tag strong{display:block;font:800 21px/1.15 Grandstander,sans-serif}.tag small{font-size:15px;font-weight:400}
-.pick[data-s=sc] .tag,.pick[data-s=bio] .tag{top:-30px}.pick:not(.on) .tag{display:none}.pick.on .tag{animation:tag .2s cubic-bezier(.3,1.6,.5,1)}@keyframes tag{from{transform:translate(calc(-50% + var(--in,0px)),-40%) scale(.7);opacity:0}}.pick.on{z-index:130}.pick.on .tag{opacity:1;transform:translate(calc(-50% + var(--in,0px)),-50%)}
+.pick[data-s=sc] .tag,.pick[data-s=bio] .tag,.pick[data-s=cal] .tag{top:-30px}.pick:not(.on) .tag{display:none}.pick.on .tag{animation:tag .2s cubic-bezier(.3,1.6,.5,1)}@keyframes tag{from{transform:translate(calc(-50% + var(--in,0px)),-40%) scale(.7);opacity:0}}.pick.on{z-index:130}.pick.on .tag{opacity:1;transform:translate(calc(-50% + var(--in,0px)),-50%)}
 #world .land,.spot[data-s]{transition:filter .15s}.spot.hot{filter:brightness(1.08) drop-shadow(0 0 3px #fff6cf) drop-shadow(0 0 13px #ffe28a)}#world .land.hot{filter:brightness(1.12) drop-shadow(0 0 3px #fff6cf) drop-shadow(0 0 13px #ffe28a)}
 .fly{animation:fly 64s linear infinite}@keyframes fly{0%{transform:translateX(var(--from))}84%,100%{transform:translateX(var(--to))}}.flysway{animation:flysway 7s ease-in-out infinite alternate}@keyframes flysway{0%{transform:translateY(12px)}50%{transform:translateY(-16px)}100%{transform:translateY(8px)}}
 .fly svg,.flysway>g{transform-box:fill-box}.flysway>g>*{transform-box:fill-box}
@@ -106,7 +106,17 @@ body[data-place=home] header{top:42px}
 .spark{position:fixed;left:-13px;top:-13px;z-index:60;width:26px;height:26px;pointer-events:none}.spark svg{display:block;width:100%;overflow:visible}
 #soundbtn{padding:9px 12px;line-height:0}
 /* my game */
-#mine{border:0;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px;color:var(--ink);background:var(--weave),#fbf2df;box-shadow:0 8px 0 #0004,0 18px 34px #0006}#mine::backdrop{background:#1a1230b8}
+#mine{border:0;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px;color:var(--ink);background:var(--weave),#fbf2df;box-shadow:0 8px 0 #0004,0 18px 34px #0006}.account{margin:0 0 14px;padding:0 0 12px;border-bottom:2px dashed #0003}.account label{display:block;font-weight:700;margin:6px 0 2px}.account input{box-sizing:border-box;width:100%;font:inherit;font-size:17px;padding:9px 10px;border:2px solid #7a4a2b;border-radius:10px;background:#fffdf7;color:inherit}
+#start{position:fixed;inset:0;z-index:2000;overflow:auto;-webkit-overflow-scrolling:touch;background:#7d1f35;display:flex;flex-direction:column;align-items:center;padding:34px 16px 40px;box-sizing:border-box}
+#start h1{margin:0 0 18px;flex:none;width:min(100%,520px)}#start h1 svg{max-width:100%;height:auto}#start .ver{position:absolute;left:8px;top:6px;font-size:12px;color:#f6e4bd}
+#start .card{flex:none;width:min(100%,340px);box-sizing:border-box;background:#f6e4bd;color:#3b2317;border:3px dashed #8c2437;border-radius:18px;padding:18px 18px 12px;text-align:center}
+#start .account{border:0;padding:0;margin:0 0 8px;text-align:left}#start .row{justify-content:center}#start .big{width:100%;font-size:22px;padding:12px;margin:4px 0 10px}#start .plain{background:none;border:0;box-shadow:none;text-decoration:underline;color:inherit;font-size:14px}
+.daily{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:1500;background:#f6e4bd;color:#3b2317;border:3px dashed #8c2437;border-radius:18px;padding:12px 26px;text-align:center;pointer-events:none;animation:daily 3.6s ease forwards}.daily strong{display:block;font-size:30px}
+@keyframes daily{0%{opacity:0;margin-top:24px}10%,80%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-30px}}
+.board.bar .pin{width:20.5%}.board.pie .pin{width:35%}.board.even .pin{width:30%}
+main .board.bar .pin button.slot,main .board.pie .pin button.slot,main .board.even .pin button.slot{font-size:12.5px;line-height:1.15;min-height:36px}
+.board.even .pin .slot{background:#fff6ddee}
+#mine::backdrop{background:#1a1230b8}
 .sheet{padding:18px 26px 22px;margin:7px;border:2px dashed #a32c45;border-radius:11px}.sheet h2{margin:10px 0 6px}.sheet p{margin:6px 0}.sheet .big{width:100%;min-height:54px;margin:8px 0 4px;font-size:19px;--btn:#ffd668;--btn2:#c98d2a}
 .sheet textarea{display:block;width:100%;margin:6px 0;padding:9px 11px;font:16px/1.4 Lexend,sans-serif;color:var(--ink);background:#fffdf6;border:2px solid #7d1f35;border-radius:8px;resize:vertical;overflow-wrap:anywhere}.sheet textarea:focus-visible{outline:3px solid #0a4fb3;outline-offset:2px}
 .sheet .small{min-height:0}.sheet hr{border:0;border-top:2px dashed #a32c4566;margin:18px 0 10px}
@@ -302,7 +312,7 @@ main .tray2 button.check{margin:0 3px 9px;min-width:96px;min-height:40px;padding
 <pattern id="plaid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 11h44M11 0v44" stroke="#1f2f55" stroke-width="13" opacity=".42"/><path d="M0 30h44M30 0v44" stroke="#dca53a" stroke-width="3" opacity=".7"/></pattern>
 <pattern id="quilt" width="86" height="86" patternUnits="userSpaceOnUse"><path d="M0 0L86 86M86 0L0 86" stroke="#6d1526" stroke-width="5" opacity=".5"/><path d="M0 0L86 86M86 0L0 86" stroke="#f3b9a0" stroke-width="1.8" stroke-dasharray="7 6" opacity=".6"/></pattern></defs></svg>
 <div id="world" aria-hidden="true"></div>
-<header><span id="ver">v4.5</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
+<header><span id="ver">v4.7</span><span class="gap"></span><button id="soundbtn" type="button"></button><button id="minebtn" type="button">My game</button><button id="calcbtn" type="button" aria-expanded="false" aria-controls="calc">Calculator</button></header>
 <div id="wrap">
 <div id="stage"><svg id="back" aria-hidden="true"></svg><main id="main"></main><svg id="front" aria-hidden="true"></svg></div>
 <section id="calc" tabindex="-1" aria-label="Calculator" hidden>
@@ -1059,7 +1069,7 @@ const Snd=(()=>{let ac=null,out=null,on=true,hiss=null,asked=-1e9,stale=false,tr
     pricklyoops(){air(.34,.42,.2,500,2800);tone(500,.38,.22,.07,'sine',980);thud(1.22,.22,120);bell(hz(91),1.24,.3,.08);tone(240,1.45,.5,.07,'triangle',170,.06)},
     // the places on the menu, and Li'Ocean Mae
     sc(){S.maeyay()},
-    bio(){S.pricklyyay()},
+    bio(){S.pricklyyay()},cal(){S.calebyay()},
     rev(){air(0,.5,.12,500,260,'lowpass',1,.12);[.18,.27,.4,.47].forEach(t=>air(t,.02,.22,2600+t*2000,0,'bandpass',4))},
     exp(){tone(92,0,.55,.13,'sawtooth',70,.16);[.5,.62,.76,.86].forEach((t,i)=>pop(520+i*130,t,.12))},
     ni(){[0,.24,.48,.72].forEach((t,i)=>{thud(t,.26,120);air(t+.12,.05,.08,7000,0,'highpass');tone(hz([60,63,67,70][i]+12),t+.12,.09,.05,'square')})},
@@ -1355,7 +1365,7 @@ Object.assign(SKILLS,{
  inv:{sc:1,name:'Inventory',formula:'Inventory turnover = cost of goods sold ÷ average inventory',idea:'Inventory turnover is how many times a business sells through its stock in a year. A higher number means goods sit around for less time.'},
  sc:{sc:1,name:'Supply Chain & Operations'}
 });
-const CHAIN=['prod','btl','sup','reo','inv'],EVERY=[...ORDER,...CHAIN,'cell','body','germ'];
+const CHAIN=['prod','btl','sup','reo','inv'],EVERY=[...ORDER,...CHAIN,'cell','body','germ','books','stmt','chart'];
 const speeds=(b,n)=>{const w=rnd(2,5),lo=to(b.r[0]*w,1),o=[lo+rnd(0,6)];while(o.length<n){const x=o[0]+rnd(4,14)*o.length+rnd(0,5);if(!o.includes(x))o.push(x)}return o}; // slowest first
 const stepsOf=(b,n)=>{const i=b.steps.map((_,i)=>i),keep=new Set(shuffle(i).slice(0,n));return b.steps.filter((_,i)=>keep.has(i))}; // some of the steps, in working order
 const linesUp=(b,s)=>{const n=stepsOf(b,s.length),v=shuffle(s);return n.map((x,i)=>[x,v[i]])};
@@ -2229,8 +2239,8 @@ function mark(text,item){ // item: the thing being counted, which opens "Quantit
 }
 
 // ---------- Learning rules ----------
-const freshSave=()=>({level:Object.fromEntries(EVERY.map(s=>[s,1])),right:{},wrong:{},miss:{},seen:{},last:{},sc:0,bio:0,known:{},did:{},cv:2});
-const upgrade=save=>{for(const s of EVERY)if(!save.level[s])save.level[s]=1;save.sc=save.sc||0;save.bio=save.bio||0;save.did=save.did||{};
+const freshSave=()=>({level:Object.fromEntries(EVERY.map(s=>[s,1])),right:{},wrong:{},miss:{},seen:{},last:{},sc:0,bio:0,cal:0,known:{},did:{},cv:2});
+const upgrade=save=>{for(const s of EVERY)if(!save.level[s])save.level[s]=1;save.sc=save.sc||0;save.bio=save.bio||0;save.cal=save.cal||0;save.did=save.did||{};
   if(save.cv!==2){for(const s of CHAIN){save.level[s]=1;save.right[s]=save.wrong[s]=0;delete (save.last||{})[s]}for(const k in save.miss)if(KINDS[k]&&SKILLS[KINDS[k].s].sc)delete save.miss[k];save.cv=2}
   if(!save.known){ // a game from before the teaching pages: skip the ones easier than where each skill is now
     const K=save.known={};for(const s of EVERY)if(save.seen[s]){const L=save.level[s];if(FIRST[s])K[FIRST[s]]=1;
@@ -2573,6 +2583,113 @@ function planBio(save){
   else{const [a,b,c]=shuffle(BIO);plan=[best(a,true,1)[0],best(b,false,1)[0],best(c,true,1)[0],best(a,false,1)[0],best(b,true,1)[0]]}
   return{slots:plan.map(k=>KINDS[k].s),plan};
 }
+// ---------- Sheets & Charts with Kickstarter Caleb: everything is drag and drop ----------
+Object.assign(SKILLS,{cal:{name:'Sheets & Charts',bio:1,cal:1},books:{name:'Book pages',bio:1,cal:1},stmt:{name:'Statements',bio:1,cal:1},chart:{name:'Charts',bio:1,cal:1}});
+function cashflow(b){
+  const lv=SH.lv,sales=rnd(90,160)*10,[wages,rent]=amts(2,100,350),gear=rnd(10,40)*10+5,loan=rnd(5,30)*10+50,rows=[],units=[],m=v=>v<0?'−'+$(-v):$(v);
+  const add=(name,v,why,whyName,total)=>{const r=rows.push({name,total,c:[name,m(v)]})-1;units.push(nameUnit(r,'r'+r,whyName),oneUnit(r,1,'r'+r,why))};
+  const ops=sales-wages-(lv>2?rent:0);
+  rows.push({h:'Day to day (operating)'});
+  add('Cash from customers',sales,`Customers paid ${$(sales)} in cash. Money coming in is a plus.`,'Money customers hand over is Cash from customers.');
+  add('Wages paid',-wages,`Wages took ${$(wages)} out, so it has a minus sign.`,'Money paid to workers is Wages paid.');
+  if(lv>2)add('Rent paid',-rent,`Rent took ${$(rent)} out, so it has a minus sign.`,'Money paid for the space is Rent paid.');
+  add('Cash from operations',ops,`Day to day cash: ${$(sales)} − ${$(wages)}${lv>2?` − ${$(rent)}`:''} = ${$(ops)}.`,'The day to day lines add up to Cash from operations.',1);
+  rows.push({h:'Big purchases (investing)'});
+  add('Equipment bought',-gear,`Buying equipment took ${$(gear)} out.`,'Buying a long-lasting thing belongs under investing: Equipment bought.');
+  rows.push({h:'Loans and owners (financing)'});
+  add('Bank loan received',loan,`The loan brought ${$(loan)} in.`,'Borrowed money belongs under financing: Bank loan received.');
+  const net=ops-gear+loan;
+  add('Net change in cash',net,`All three parts: ${$(ops)} − ${$(gear)} + ${$(loan)} = ${m(net)}.`,'The three parts together are the Net change in cash.',1);
+  return{title:'Cash flow statement',cols:['Line','Amount'],rows,units,
+    text:`This month a ${b.n} collected ${$(sales)} from customers. It paid ${$(wages)} in wages${lv>2?` and ${$(rent)} in rent`:''}, bought equipment for ${$(gear)} and borrowed ${$(loan)} from a bank.`,
+    decoys:['Net income','Revenue',$(sales+wages),m(-ops),$(ops+gear+loan)]};
+}
+const CMAKE={'books.sh_journal':b=>journal(b,rnd(0,1)),'books.sh_ledger':b=>ledger(b,rnd(0,1)),'books.sh_taccount':taccount,'books.sh_trial':trial,'stmt.sh_gross':gross,'stmt.sh_income':income,'stmt.sh_balance':balance,'stmt.sh_cash':cashflow};
+for(const k in CMAKE)KINDS[k]={s:k.split('.')[0],l:1,c:0,sheet:1,label:'fill the sheet',f:b=>blankOut(CMAKE[k](b),k)};
+
+// ----- charts -----
+const FELT=['#8c2437','#2f7d80','#d98f2e','#6b4a9c'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const txt=(x,y,t,size=12,extra='')=>`<text x="${x}" y="${y}" font-size="${size}" font-family="Lexend,sans-serif" font-weight="700" fill="#3b2317" text-anchor="middle" ${extra}>${t}</text>`;
+const stitch='stroke="#fff6dd" stroke-width="1.6" stroke-dasharray="5 4"';
+const rule=(x1,y1,x2,y2,c='#7a4a2b',w=2,da='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${da?` stroke-dasharray="${da}"`:''}/>`;
+const barX=i=>86+i*70,pieAt=i=>[i%2?268:100,i<2?0:56];
+const EVENAT={'Revenue':[268,22,308,50],'Total cost':[282,146,300,117],'Fixed cost':[268,240,268,210],'Break-even point':[100,114,185,157],'Profit':[136,46,262,108],'Loss':[118,262,76,224]};
+const chartSpec={w:340,bar:308,pie:340,percent:366,even:300};
+function chartSvg(c){ // c holds only the numbers and words needed to draw it
+  const t=c.type,H=chartSpec[t==='amount'?'bar':t];let o='';
+  const esc=s=>String(s).replace(/[<>&"]/g,'');
+  if(t==='bar'||t==='amount'){
+    for(let v=0;v<=600;v+=100){const y=232-v*.34;o+=rule(46,y,332,y,'#7a4a2b',v?1:2.5,v?'3 5':'')+txt(24,y+4,'$'+v,11)}
+    c.v.slice(0,4).forEach((v,i)=>{v=Number(v)||0;const h=v*.34,x=barX(i)-23;o+=`<rect x="${x}" y="${232-h}" width="46" height="${h}" rx="4" fill="${FELT[i]}"/><rect x="${x+4}" y="${236-h}" width="38" height="${Math.max(0,h-8)}" rx="3" fill="none" ${stitch}/>`;
+      if(c.under)o+=txt(barX(i),252,esc(c.under[i]),13)});
+  }else if(t==='pie'||t==='percent'){
+    let a=-Math.PI/2;const tot=c.v.reduce((s,v)=>s+Number(v),0),P=(ang,r)=>[170+Math.cos(ang)*r,116+Math.sin(ang)*r].map(n=>n.toFixed(1));
+    c.v.slice(0,4).forEach((v,i)=>{const d=Number(v)/tot*Math.PI*2,b=a+d,[x1,y1]=P(a,108),[x2,y2]=P(b,108),[lx,ly]=P(a+d/2,70);
+      o+=`<path d="M170 116L${x1} ${y1}A108 108 0 ${d>Math.PI?1:0} 1 ${x2} ${y2}Z" fill="${FELT[i]}" stroke="#fff6dd" stroke-width="3"/>`+`<circle cx="${lx}" cy="${ly}" r="11" fill="#fff6dd"/>`+txt(lx,Number(ly)+4,'ABCD'[i],12);a=b});
+    [0,1,2,3].forEach(i=>{const[x,dy]=pieAt(i),y=t==='percent'?282+(i<2?0:62):262+dy,sx=x-78;
+      o+=`<rect x="${sx-11}" y="${y-11}" width="22" height="22" rx="5" fill="${FELT[i]}"/>`+txt(sx,y+4,'ABCD'[i],12,'style="fill:#fff6dd"');
+      if(t==='percent')o+=txt(x,y-25,esc(c.names[i]),12);else if(c.names)o+=txt(x,y+4,esc(c.names[i]),13)});
+  }else{
+    o+=rule(30,14,30,290)+rule(30,290,332,290)+txt(16,150,'Dollars',11,'transform="rotate(-90 16 150)"')+txt(290,298,'Units sold',10);
+    o+=`<path d="M185 157L320 40L320 110Z" fill="#3a8a4a" opacity=".22"/><path d="M30 210L185 157L30 290Z" fill="#b3261e" opacity=".2"/>`;
+    o+=rule(30,210,320,210,'#d98f2e',4,'8 6')+rule(30,210,320,110,'#8c2437',4)+rule(30,290,320,40,'#2f7d80',4)+`<circle cx="185" cy="157" r="6" fill="#fff6dd" stroke="#3b2317" stroke-width="2.5"/>`;
+    for(const n of c.show||[]){const p=Object.prototype.hasOwnProperty.call(EVENAT,n)&&EVENAT[n];if(!p)continue;o+=rule(p[0],p[1],p[2],p[3],'#3b2317',1.2,'2 3')+`<circle cx="${p[2]}" cy="${p[3]}" r="3" fill="#3b2317"/>`;if(c.named)o+=txt(p[0],p[1]+4,n,12,'style="paint-order:stroke;stroke:#fff6dd;stroke-width:5px"')}
+  }
+  return`<svg viewBox="0 0 340 ${H}" role="img" aria-label="chart">${o}</svg>`;
+}
+const chartQ=(title,text,ask,board,chart,slots,pieces,why,topic)=>({text,ask,a:1,wrong:[],steps:why,topics:[topic],sheet:{board,title,chart,slots,pieces:shuffle(pieces)}});
+const chartVals=()=>{const step=SH.lv>1?50:100;return amts(4,100,600,step)};
+function barQ(b,amount){
+  const lv=SH.lv,start=rnd(0,8),mon=MON.slice(start,start+4),v=chartVals();
+  if(amount){const h=amts(12,100,600,lv>1?50:100).filter(x=>!v.includes(x))[0],pieces=v.map($).concat(lv>1&&h?[$(h)]:[]);
+    return chartQ('Sales by month',`A ${b.n} drew its sales as a bar chart.`,'Read each bar against the lines, and drag its amount under it.','bar',{type:'amount',v,under:mon},
+      v.map((x,i)=>({a:$(x),name:mon[i],at:[barX(i),280]})),pieces,v.map((x,i)=>`The ${mon[i]} bar reaches ${$(x)}.`),'ch_bar')}
+  const told=shuffle([0,1,2,3]).map(i=>`${mon[i]} ${$(v[i])}`).join(', ');
+  return chartQ('Sales by month',`A ${b.n} had these sales: ${told}.`,'Drag each month under its bar.','bar',{type:'bar',v},
+    mon.map((n,i)=>({a:n,name:`Bar ${i+1}`,at:[barX(i),270]})),mon,mon.map((n,i)=>`${n} was ${$(v[i])}, so it goes under the bar that reaches ${$(v[i])}.`),'ch_bar');
+}
+const SPEND=['Rent','Wages','Supplies','Advertising'],SHARES=[[50,25,15,10],[40,30,20,10],[45,25,20,10],[35,30,20,15]];
+function pieQ(b,percent){
+  const share=shuffle(pick(SHARES)),total=SH.lv>2?pick([2000,4000]):1000,v=share.map(p=>p*total/100),names=shuffle(SPEND);
+  const told=shuffle([0,1,2,3]).map(i=>`${names[i].toLowerCase()} ${$(v[i])}`).join(', ');
+  const at=i=>{const[x,dy]=pieAt(i);return[x,percent?282+(i<2?0:62):262+dy]};
+  if(percent){const extra=[5,60,55,12].find(x=>!share.includes(x));
+    return chartQ('Where the money went',`A ${b.n} spent ${$(total)} in all: ${told}.`,'What percent of the spending is each slice? Drag it in.','pie',{type:'percent',v,names},
+      share.map((p,i)=>({a:p+'%',name:names[i],at:at(i)})),share.map(p=>p+'%').concat(SH.lv>1?[extra+'%']:[]),share.map((p,i)=>`${names[i]}: ${$(v[i])} ÷ ${$(total)} = ${p}%.`),'ch_percent')}
+  return chartQ('Where the money went',`A ${b.n} spent this much last month: ${told}.`,'Which cost is each slice? Bigger cost, bigger slice.','pie',{type:'pie',v},
+    names.map((n,i)=>({a:n,name:`Slice ${'ABCD'[i]}`,at:at(i)})),names,names.map((n,i)=>`${n} was ${$(v[i])}, which is ${share[i]}% of the pie: slice ${'ABCD'[i]}.`),'ch_pie');
+}
+const EVENWHY={'Revenue':'Revenue starts at zero and climbs with every sale.','Total cost':'Total cost starts at the fixed cost and climbs as more is made.','Fixed cost':'Fixed cost is flat. It is the same however much is sold.','Break-even point':'At the break-even point revenue equals total cost.','Profit':'Past break-even, revenue is above total cost: profit.','Loss':'Before break-even, total cost is above revenue: loss.'};
+function evenQ(b){
+  const names=['Revenue','Total cost','Break-even point'].concat(SH.lv>1?['Fixed cost']:[],SH.lv>2?['Profit','Loss']:[]);
+  return chartQ('Break-even graph',`A ${b.n} draws what it takes in and what it spends as sales grow.`,'Drag each name to the part it points to.','even',{type:'even',show:names},
+    names.map(n=>({a:n,name:n,at:[EVENAT[n][0],EVENAT[n][1]]})),names,names.map(n=>EVENWHY[n]),'ch_even');
+}
+const chartKind=(k,label,f)=>{KINDS['chart.'+k]={s:'chart',l:1,c:0,sheet:1,label,f}};
+chartKind('bar','bar chart',b=>barQ(b,0));chartKind('amount','reading a bar chart',b=>barQ(b,1));chartKind('pie','pie chart',b=>pieQ(b,0));chartKind('percent','percents on a pie chart',b=>pieQ(b,1));chartKind('even','break-even graph',evenQ);
+Object.assign(TEACH,{
+ sh_cash:['The cash flow statement','It follows the cash itself: what came in, what went out, and why, over a period.',
+  ['Operating is the day to day: customers, wages, rent.','Investing is buying or selling long-lasting things like equipment.','Financing is loans and the owners’ money.','Money going out has a minus sign.'],
+  ex('Cash flow statement',['Line','Amount'],['Day to day (operating)',['Cash from customers','$900'],['Wages paid','−$300'],['Cash from operations','$600'],'Big purchases (investing)',['Equipment bought','−$400'],'Loans and owners (financing)',['Bank loan received','$100'],['Net change in cash','$300']])],
+ ch_bar:['Bar charts','A bar chart compares amounts side by side. The taller the bar, the bigger the amount.','The numbers up the side are the scale. Follow the top of a bar across to read it. A bar halfway between $300 and $400 is $350.',null,'ch_bar'],
+ ch_pie:['Pie charts','A pie chart shows how one whole is split. Each slice is one part, and a bigger slice means a bigger part.','If rent is half of all spending, rent gets half of the pie.',null,'ch_pie'],
+ ch_percent:['Percent of the pie','A slice’s percent is its amount divided by the whole, times 100. All the slices add up to 100%.','$250 out of $1,000 is 250 ÷ 1,000 = 0.25, which is 25%.',null,'ch_pie'],
+ ch_even:['The break-even graph','It shows money in and money out as sales grow. Where the two lines cross, the business has broken even.','Fixed cost is flat. Total cost starts there and climbs. Revenue starts at zero and climbs faster. Left of the crossing is a loss and right of it is a profit.',null,'ch_even']
+});
+const CHARTEG={ch_bar:{type:'amount',v:[200,350,500,400],under:['Jan','Feb','Mar','Apr']},ch_pie:{type:'pie',v:[50,25,15,10],names:['Rent','Wages','Supplies','Ads']},ch_even:{type:'even',named:1,show:['Revenue','Total cost','Fixed cost','Break-even point','Profit','Loss']}};
+
+// a lesson is 5 questions. Sheets he may have met come first, then charts, then a mix with the least practiced first
+const CALSTART=[['books.sh_journal','books.sh_ledger','books.sh_journal','stmt.sh_gross','books.sh_ledger'],
+  ['stmt.sh_gross','stmt.sh_income','stmt.sh_balance','stmt.sh_income','stmt.sh_balance'],
+  ['books.sh_taccount','books.sh_trial','books.sh_taccount','books.sh_journal','books.sh_trial'],
+  ['chart.bar','chart.pie','chart.amount','stmt.sh_cash','chart.bar'],
+  ['chart.even','chart.percent','stmt.sh_cash','chart.pie','chart.even']];
+function planCal(save){
+  const n=save.cal||0,did=save.did||{};let plan=CALSTART[n];
+  if(!plan){const best=(s,k)=>shuffle(Object.keys(KINDS).filter(x=>KINDS[x].s===s)).map(x=>[(did[x]||0)-2*(save.miss[x]||0),x]).sort((a,b)=>a[0]-b[0]).slice(0,k).map(x=>x[1]);
+    const b=best('books',2),s=best('stmt',1),c=best('chart',2);plan=[b[0],c[0],s[0],c[1],b[1]]}
+  return{slots:plan.map(k=>KINDS[k].s),plan:plan.slice()};
+}
 /*GEN-END*/
 </script>
 <script>
@@ -2592,7 +2709,7 @@ const value=(q,n)=>q.concept?n:q.unit?`${num(n)} ${q.unit}`:$(n);
 // ---------- Quiz flow ----------
 function start(focus){
   S.confirm=S.home=false;S.check=null;
-  const bio=focus==='bio'?planBio(S.save):null,slots=bio?bio.slots:planSlots(focus,S.save);
+  const bio=focus==='bio'?planBio(S.save):focus==='cal'?planCal(S.save):null,slots=bio?bio.slots:planSlots(focus,S.save);
   S.quiz={focus,slots,concepts:[],stories:[],used:[],i:0,examples:0,taught:0,ask:null,due:rnd(1,8),sinceMiss:0,lastMiss:null,recent:[],lastKind:{},log:[],from:{...S.save.level},xp0:xpOf(S.save),xp:0,view:null};
   if(bio)S.quiz.plan=bio.plan;else if(focus==='sc')Object.assign(S.quiz,planChainConcepts(slots,S.save));else{S.quiz.concepts=planConcepts(slots,S.save);S.quiz.stories=planStories(S.quiz.concepts);S.quiz.sheet=planSheet(slots,S.quiz.concepts,S.quiz.stories,S.save)}
   advance();
@@ -2600,7 +2717,7 @@ function start(focus){
 const learn=(...k)=>k.forEach(x=>{if(x)S.save.known[x]=1});
 function advance(){
   const z=S.quiz;KNOWN=S.save.known;SH.did=S.save.did;
-  if(z.i>=z.slots.length){if(z.sticker===undefined){award(z);if(z.focus==='sc')S.save.sc=(S.save.sc||0)+1;if(z.focus==='bio')S.save.bio=(S.save.bio||0)+1}z.view={type:'end'};return show()}
+  if(z.i>=z.slots.length){if(z.sticker===undefined){award(z);if(z.focus==='sc')S.save.sc=(S.save.sc||0)+1;if(z.focus==='bio')S.save.bio=(S.save.bio||0)+1;if(z.focus==='cal')S.save.cal=(S.save.cal||0)+1}z.view={type:'end'};return show()}
   const ask=q=>{if(!q.concept)z.lastKind[q.skill]=q.kind;remember(z,q);z.ask=null;
     z.view={type:'question',...look(),q,typed:'',done:false,why:(mainPart(q.skill)?'the skill you chose':'mixed in from another skill')+(S.save.miss[q.kind]?', and you missed this kind before':'')};show()};
   if(z.ask)return ask(z.ask); // the question this teaching page was for
@@ -2751,7 +2868,7 @@ function boardView(s,cell){
   const d=el('div',{className:'ledg board '+s.board},el('p',{className:'shtitle',textContent:s.title}));
   if(s.board==='order')d.append(el('ol',{className:'steps0'},...s.slots.map((x,i)=>el('li',{},cell(i)))));
   else if(s.board==='sort')d.append(el('div',{className:'baskets'},...s.bins.map((name,z)=>el('div',{className:'basket'},el('p',{textContent:name}),...s.slots.map((x,i)=>x.z===z?cell(i):null).filter(Boolean)))));
-  else{const{w,h}=SCENES[s.board],stage=el('div',{className:'bstage'+(SCENES[s.board].round?' round':'')});stage.innerHTML=picture(s.board,s);
+  else{const{w,h}=s.chart?{w:340,h:chartSpec[s.chart.type==='amount'?'bar':s.chart.type]}:SCENES[s.board],stage=el('div',{className:'bstage'+(!s.chart&&SCENES[s.board].round?' round':'')});stage.innerHTML=s.chart?chartSvg(s.chart):picture(s.board,s);
     s.slots.forEach((x,i)=>{const w0=el('span',{className:'pin'},cell(i));w0.style.left=x.at[0]/w*100+'%';w0.style.top=x.at[1]/h*100+'%';stage.append(w0)});d.append(stage)}
   return d;
 }
@@ -2845,15 +2962,16 @@ function home(){
   // each skill lives in a place. A mouse shows its name on hover; a finger shows it with the first tap and starts with the second
   const figH=c=>(ph?112:Math.min(1.3,innerWidth/1280)*178)*(c.id==='caleb'?.8:1),mae=CAST.find(c=>c.id==='mae');
   const prick=CAST.find(c=>c.id==='prickly');if(prick){const[x,y]=MENU_SPOTS[ph?'phone':'wide'][1],fh=figH(prick),w=fh*prick.w/prick.h,W=document.documentElement.clientWidth,l=Math.max(0,x*W-w/2),e=Math.min(W,x*W+w/2);L.bio={cx:(l+e)/2,cy:(ph?y+3:y*H0+2)-fh/2,w:e-l,h:fh}}
+  const cal=CAST.find(c=>c.id==='caleb');if(cal){const[x,y]=MENU_SPOTS[ph?'phone':'wide'][2],fh=figH(cal),w=fh*cal.w/cal.h,W=document.documentElement.clientWidth,l=Math.max(0,x*W-w/2),e=Math.min(W,x*W+w/2);L.cal={cx:(l+e)/2,cy:(ph?y+3:y*H0+2)-fh/2,w:e-l,h:fh}}
   if(mae){const[x,y]=MENU_SPOTS[ph?'phone':'wide'][0],fh=figH(mae),w=fh*mae.w/mae.h,W=document.documentElement.clientWidth,l=Math.max(0,x*W-w/2),e=x*W+w/2;L.sc={cx:(l+e)/2,cy:(ph?y+3:y*H0+2)-fh/2,w:e-l,h:fh}}
-  [...ORDER,...(mae?['sc']:[]),...(prick?['bio']:[])].forEach(s=>{const a=L[s],b=el('button',{type:'button',className:'pick',ariaLabel:SKILLS[s].name},el('span',{className:'tag'},el('strong',{textContent:SKILLS[s].name}),el('small',{textContent:'Click to play'})));
+  [...ORDER,...(mae?['sc']:[]),...(prick?['bio']:[]),...(cal?['cal']:[])].forEach(s=>{const a=L[s],b=el('button',{type:'button',className:'pick',ariaLabel:SKILLS[s].name},el('span',{className:'tag'},el('strong',{textContent:SKILLS[s].name}),el('small',{textContent:'Click to play'})));
     b.dataset.s=s;b.style.cssText=`left:${Q(a.cx-a.w/2)}px;top:${Q(a.cy-a.h/2)}px;width:${Q(Math.min(a.w,document.documentElement.clientWidth-a.cx+a.w/2))}px;height:${Q(a.h)}px`;let touch=false,was=false;
     b.onpointerdown=e=>{touch=e.pointerType!=='mouse';was=tapped===s};
     b.onpointerenter=e=>{if(e.pointerType==='mouse')point(s)};b.onpointerleave=e=>{if(e.pointerType==='mouse')point(null)};
     b.onfocus=()=>{if(!touch&&b.matches(':focus-visible'))point(s)};b.onblur=()=>{if(armed===s)point(null)};
     b.onclick=()=>{if(touch&&!was){b.querySelector('small').textContent='Tap again to play';point(s);tapped=s;return}point(null);start(s)};
     hero.append(b)});
-  CAST.forEach((c,n)=>{const i=PEOPLE.indexOf(c.id),[x,y]=MENU_SPOTS[ph?'phone':'wide'][i],fh=figH(c),d=el('span',{className:'spot'});if(c.id==='mae')d.dataset.s='sc';if(c.id==='prickly')d.dataset.s='bio';d.innerHTML=figure(n,'think',fh);d.style.cssText=`left:${x*100}%;top:${(ph?y+3:y*H0+2)-fh}px;margin-left:${-fh*c.w/c.h/2}px;z-index:${Math.round(y*(ph?.1:100))}`;hero.append(d)});
+  CAST.forEach((c,n)=>{const i=PEOPLE.indexOf(c.id),[x,y]=MENU_SPOTS[ph?'phone':'wide'][i],fh=figH(c),d=el('span',{className:'spot'});if(c.id==='mae')d.dataset.s='sc';if(c.id==='prickly')d.dataset.s='bio';if(c.id==='caleb')d.dataset.s='cal';d.innerHTML=figure(n,'think',fh);d.style.cssText=`left:${x*100}%;top:${(ph?y+3:y*H0+2)-fh}px;margin-left:${-fh*c.w/c.h/2}px;z-index:${Math.round(y*(ph?.1:100))}`;hero.append(d)});
   const bk=bookBtn(),k0=ph?.82:Math.min(1.25,innerWidth/1280);bk.style.cssText=ph?`left:min(83%,calc(100% - 62px));top:856px;width:112px`:`left:42.5%;top:${H0*.91}px;width:${Q(132*k0)}px`;hero.append(bk);
   return[hero];
 }
@@ -2873,7 +2991,7 @@ function levelBar(top){const x=xpOf(S.save),from=Math.min(S.shown==null?x:S.show
   const a=levelOf(from).level,z=levelOf(x).level;
   if(from!==x){let L=a,t=350;const step=()=>{if(!b.isConnected)return;if(L===z)return put(x);b.style.setProperty('--f',1);setTimeout(()=>{if(!b.isConnected)return;L++;b.classList.add('up');Snd.play('level',900);sprinkle(b,26);let base=0;for(let i=1;i<L;i++)base+=xpNeed(i);put(base,true);setTimeout(()=>b.classList.remove('up'),1300);setTimeout(step,500)},900)};setTimeout(step,t)}
   return b}
-const mainPart=s=>S.quiz.focus==='bio'?!!SKILLS[s].bio:S.quiz.focus==='sc'?!!SKILLS[s].sc:s===S.quiz.focus;
+const mainPart=s=>S.quiz.focus==='cal'?!!SKILLS[s].cal:S.quiz.focus==='bio'?!!SKILLS[s].bio:S.quiz.focus==='sc'?!!SKILLS[s].sc:s===S.quiz.focus;
 const side=q=>mainPart(q.skill)?[]:[el('p',{className:'ask side',textContent:'Side-quest!'})];
 function perch(v,tuck){const ph=innerWidth<=720,H=ph?236:384,n=seatOf(v),C=CAST[n],p=el('div',{className:(C?'perch':'perch empty')+(v.done?' done':'')}),mood=v.done?(v.ok?'yay':'oops'):'think';
   if(v.done)p.append(el('div',{className:'verdict',role:'status'},v.xp?el('p',{className:'gain'},el('b',{textContent:`+${v.xp+v.bonus} XP`}),v.hot>=3?el('span',{textContent:`${v.hot} in a row!`}):null):null,el('h2',{textContent:v.ok?'Correct!':'Not quite'}),Object.assign(btn(S.quiz.i>=S.quiz.slots.length?'See results':'Next',advance),{id:'next'})));
@@ -2882,7 +3000,7 @@ function perch(v,tuck){const ph=innerWidth<=720,H=ph?236:384,n=seatOf(v),C=CAST[
   c.style.clipPath=`inset(-20px 0 ${Math.max(0,Math.round(H*tuck-34))}px 0)`; // nothing shows in the gaps between answers
   return p}
 function bubble(q,v){const b=el('section',{className:'bubble',ariaLabel:'Question'}),body=el('div',{className:'words'});body.append(problem(q));b.append(body);
-  if(!v.done&&!q.title&&!SKILLS[q.skill].bio)b.append(Object.assign(btn(calcBox.hidden?'Calculator':'Close calculator',()=>toggle()),{id:'calc2'}));return b}
+  if(!v.done&&!q.title&&(!SKILLS[q.skill].bio||SKILLS[q.skill].cal))b.append(Object.assign(btn(calcBox.hidden?'Calculator':'Close calculator',()=>toggle()),{id:'calc2'}));return b}
 addEventListener('scroll',()=>{if(tipFor)closeTip()},{passive:true});
 function example(v){
   const q=v.q,k=SKILLS[q.skill];
@@ -2893,7 +3011,7 @@ function example(v){
 }
 function teach(v){const[name,what,eg,sheet,pic]=TEACH[v.topic];
   return[top(v.first?'New skill':sheet?'New sheet':'Good to know'),...side(v),el('h2',{textContent:name}),el('p',{className:'what',textContent:what}),perch(v,sheet?.4:.17),
-    el('div',{className:'box'},el('p',{className:'ask eg',textContent:sheet?'How to read it':'For example'}),sheet?el('ul',{className:'rem'},...eg.map(t=>el('li',{textContent:t}))):el('p',{textContent:eg})),sheet?sheetTable(sheet):null,pic?Object.assign(el('div',{className:'bstage'}),{innerHTML:picture(pic,null,true)}):null,Object.assign(btn('Got it',advance),{id:'next'})].filter(Boolean)}
+    el('div',{className:'box'},el('p',{className:'ask eg',textContent:sheet?'How to read it':'For example'}),sheet?el('ul',{className:'rem'},...eg.map(t=>el('li',{textContent:t}))):el('p',{textContent:eg})),sheet?sheetTable(sheet):null,pic?Object.assign(el('div',{className:'bstage'}),{innerHTML:CHARTEG[pic]?chartSvg(CHARTEG[pic]):picture(pic,null,true)}):null,Object.assign(btn('Got it',advance),{id:'next'})].filter(Boolean)}
 function question(v){
   const q=v.q,z=S.quiz,out=[top(),...side(q),bubble(q,v),perch(v,q.format==='choice'?.33:q.sheet?.42:.17)];
   if(q.sheet){out[out.length-2].classList.add('loose');out.push(sheetPlay(v))}
@@ -2927,7 +3045,7 @@ function end(){
     el('p',{className:'gain big'},el('b',{textContent:`+${num(z.xp||0)} XP`})),levelBar(),reward(z)||'',
     el('table',{},el('thead',{},el('tr',{},el('th',{textContent:'Skill'}),el('th',{textContent:'Right'}))),el('tbody',{},...rows)),
     el('p',{textContent:names.length?`Missed most: ${names.join('; ')}. You’ll see more of ${names.length>1?'these':'this'}.`:'You didn’t miss any.'}),
-    el('div',{className:'row'},Object.assign(btn(z.focus==='sc'||z.focus==='bio'?'Play the next lesson':'Play this skill again',()=>start(z.focus)),{id:'next'}),btn('Back to menu',()=>{S.quiz=null;show()}))];
+    el('div',{className:'row'},Object.assign(btn(z.focus==='sc'||z.focus==='bio'||z.focus==='cal'?'Play the next lesson':'Play this skill again',()=>start(z.focus)),{id:'next'}),btn('Back to menu',()=>{S.quiz=null;show()}))];
 }
 // ---------- A walk through every place (no scores, no levels) ----------
 const STOPS=[...ALL,'finish'];
@@ -3032,7 +3150,7 @@ async function readGame(text){const old=text.replace(/\s/g,'');
   if(/^\d{5}(\d{4})?$/.test(old)){const c=fromCode(old);delete c.known;return{save:upgrade(c),quiz:null,book:null}};
   const m=new RegExp(TAG+'([uz]):([A-Za-z0-9+/]+):([0-9a-z]+)!').exec(old);if(!m)throw old.includes(TAG)?'cut':'none';if(sumOf(m[2])!==m[3])throw'cut';
   let u=from64(m[2]);if(m[1]==='z'){if(!window.DecompressionStream)throw'old';u=await pipe(u,new DecompressionStream('deflate-raw'))}const d=JSON.parse(new TextDecoder().decode(u)),n=(v,a,b,f)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):f;
-  const s=freshSave(),i=d.save||{};s.sc=Math.round(n(i.sc,0,1e6,0));s.bio=Math.round(n(i.bio,0,1e6,0));for(const k of EVERY){s.level[k]=Math.round(n((i.level||{})[k],1,CHAIN.includes(k)?4:3,1));if((i.seen||{})[k])s.seen[k]=1;for(const f of['right','wrong'])if((i[f]||{})[k])s[f][k]=n(i[f][k],0,9,0);const l=(i.last||{})[k];if(Array.isArray(l))s.last[k]=l.slice(-5).map(x=>x?1:0)}
+  const s=freshSave(),i=d.save||{};s.sc=Math.round(n(i.sc,0,1e6,0));if(i.day)s.day=Math.round(n(i.day,0,99999999,0));s.bio=Math.round(n(i.bio,0,1e6,0));s.cal=Math.round(n(i.cal,0,1e6,0));for(const k of EVERY){s.level[k]=Math.round(n((i.level||{})[k],1,CHAIN.includes(k)?4:3,1));if((i.seen||{})[k])s.seen[k]=1;for(const f of['right','wrong'])if((i[f]||{})[k])s[f][k]=n(i[f][k],0,9,0);const l=(i.last||{})[k];if(Array.isArray(l))s.last[k]=l.slice(-5).map(x=>x?1:0)}
   for(const k in i.miss||{})if(has(KINDS,k))s.miss[k]=n(i.miss[k],0,3,0);s.xp=Math.round(n(i.xp,0,1e6,0));s.hot=Math.round(n(i.hot,0,1e4,0));if(i.known&&typeof i.known==='object'){for(const k in i.known)if(has(KINDS,k)||has(TEACH,k))s.known[k]=1}else delete s.known;s.cv=i.cv;s.did={};for(const k in i.did||{})if(has(KINDS,k))s.did[k]=n(i.did[k],0,999,0);upgrade(s);
   const b=d.book||{},ok=x=>typeof x==='string'&&has(STICKERS,x),book={tray:[...new Set((b.tray||[]).filter(ok))],pages:[0,1,2,3].map(p=>((b.pages||[])[p]||[]).filter(x=>Array.isArray(x)&&ok(x[0])).map(x=>({id:x[0],x:n(x[1],.02,.98,.5),y:n(x[2],.02,.98,.5)}))),got:{},page:Math.round(n(b.page,0,3,0))};
   for(const k in b.got||{})if(ok(k))book.got[k]=n(b.got[k],0,1e6,1);
@@ -3040,6 +3158,75 @@ async function readGame(text){const old=text.replace(/\s/g,'');
   return{save:s,quiz:good?z:null,book}}
 const about=g=>{const n=g.book?g.book.tray.length+g.book.pages.reduce((t,p)=>t+p.length,0):0,w=g.book?g.book.tray.length:0;return[`Level ${levelOf(g.save.xp||0).level}`,g.book?`${n} ${n===1?'sticker':'stickers'}${n&&w<n?` (${n-w} placed)`:''}`:null,g.quiz?`a paused ${SKILLS[g.quiz.focus].name} lesson`:null].filter(Boolean).join(', ')};
 const mine=document.getElementById('mine'),mineBtn=document.getElementById('minebtn');
+// ---------- Sign in: the game is also kept online ----------
+const CLOUD='https://business-saves.aquaeloi.workers.dev/',ACC='business-account';
+const cloudOn=/^http/.test(CLOUD)&&!/claude/.test(location.hostname)&&!!(window.crypto&&crypto.subtle);
+let account=(()=>{try{return JSON.parse(localStorage.getItem(ACC))}catch(e){return null}})(),sent='',syncing=false,again=false,timer=0,netState='';
+const keepAccount=()=>{try{account?localStorage.setItem(ACC,JSON.stringify(account)):localStorage.removeItem(ACC)}catch(e){}};
+async function api(body){const r=await fetch(CLOUD,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(d.error)throw d.error;return d}
+// no password: the key comes from the username alone, so whoever knows the username can open that game
+async function keyFor(name){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode('username-only:'+name),'PBKDF2',false,['deriveBits']);
+  return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('business-interests:'+name),iterations:100000},k,256))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+function useGame(g){const bk=S.book;S=empty(g.save);S.quiz=g.quiz;S.book=g.book||bk;S.home=true;S.shown=null;try{show()}catch(_){S.quiz=null;show()}}
+// sends the game if it changed. If the account is further along (played on another phone), that game comes here instead
+async function sync(){
+  clearTimeout(timer);if(!cloudOn||!account)return;if(syncing){again=true;return}syncing=true;
+  try{const who=account,code=await packGame();
+    if(code!==sent||who.force){const r=await api({action:'save',name:who.name,key:who.key,code,xp:xpOf(S.save),force:!!who.force});
+      if(r.older){const g=await readGame(r.code);if(account===who){useGame(g);sent=''}}else{sent=code;if(who.force){delete who.force;keepAccount()}}}
+    netState='ok'}
+  catch(e){netState=e==='wrong'?'wrong':'off'}
+  syncing=false;if(again){again=false;soon()}
+}
+const soon=()=>{if(cloudOn&&account){clearTimeout(timer);timer=setTimeout(sync,1500)}};
+const overwrite=()=>{if(account){account.force=true;keepAccount();soon()}}; // after Reset progress or loading a copied game on purpose
+if(cloudOn){document.addEventListener('visibilitychange',()=>{sync()});addEventListener('online',sync)}
+const WHYNOT={taken:'That username is taken. Try another, or sign in.',wrong:'No account has that username. Check the spelling, or create it.',locked:'Too many tries. Wait 15 minutes and try again.',full:'No more new accounts can be made.',bad:'Use 3 to 20 characters for the username.'};
+function accountBox(done){
+  if(!cloudOn)return null;
+  const box=el('div',{className:'account'}),draw=()=>{
+    if(account){box.replaceChildren(el('p',{className:'ask',textContent:`Signed in as ${account.name}`}),
+      el('p',{className:'small',role:'status',textContent:netState==='off'?'Can’t reach the internet right now. Your game is saved on this phone and will go online later.':netState==='wrong'?'This username isn’t online any more. Sign out, then create it again.':'Your game saves online by itself.'}),
+      btn('Sign out',()=>{account=null;sent='';keepAccount();draw()}));return}
+    const name=el('input',{id:'uname',autocomplete:'username',autocapitalize:'none',spellcheck:false,maxLength:20}),err=el('p',{className:'small',role:'alert'});
+    let busy=false;
+    const go=async action=>{if(busy)return;const n=name.value.trim().toLowerCase();err.textContent='';
+      if(n.length<3){err.textContent='Your username needs at least 3 characters.';return}
+      busy=true;err.textContent='One moment…';
+      try{const key=await keyFor(n);if(action==='signup')await api({action,name:n,key});
+        const r=await api({action:'signin',name:n,key}),g=r.code?await readGame(r.code):null,who={name:n,key};
+        const enter=take=>{account=who;sent='';netState='ok';if(take)useGame(g);else who.force=true;keepAccount();draw();sync();if(done)done()};
+        if(g&&xpOf(S.save)>r.xp){box.replaceChildren(el('p',{textContent:`This phone is at level ${levelOf(xpOf(S.save)).level} and your account is at level ${levelOf(r.xp).level}. Which one do you want to keep?`}),
+          el('div',{className:'row'},btn('This phone',()=>enter(false)),btn('My account',()=>enter(true))));return}
+        enter(!!g)}
+      catch(e){err.textContent=WHYNOT[e]||'Couldn’t reach the internet. Try again.'}
+      busy=false};
+    const form=el('form',{},el('label',{htmlFor:'uname',textContent:'Username'}),name,err,
+      el('div',{className:'row'},el('button',{type:'submit',id:'signin',textContent:'Sign in'}),btn('Create account',()=>go('signup'))));
+    form.onsubmit=e=>{e.preventDefault();go('signin')};
+    box.replaceChildren(el('p',{className:'small',textContent:'Sign in to keep your level safe and play on any phone.'}),form)};
+  draw();return box}
+
+// ---------- Start screen: shown before the subjects ----------
+let starting=false;
+function openStart(){
+  starting=true;const ph=innerWidth<=720,scr=el('div',{id:'start'}),h=el('h1',{ariaLabel:'Business Interests'});h.innerHTML=titleArt(ph);
+  const play=()=>{starting=false;scr.remove();S.home=true;S.confirm=false;S.check=null;S.tour=null;show()},card=el('div',{className:'card'}),
+    draw=()=>{if(account)card.replaceChildren(el('p',{className:'ask',textContent:`Welcome back, ${account.name}`}),el('button',{type:'button',id:'play',className:'big',textContent:'Play',onclick:play}),
+      btn('Not you? Sign out',()=>{account=null;sent='';keepAccount();draw()},'plain'));
+    else card.replaceChildren(accountBox(play),btn('Play without an account',play,'plain'))};
+  draw();scr.append(el('span',{className:'ver',textContent:'v4.7'}),h,card);document.body.append(scr);
+  if(account)sync(); // fetch a further-along game before he taps Play
+}
+// ---------- Daily bonus: once on each new day he reaches the subjects ----------
+const DAILY=20,today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+function daily(){
+  const t=today(),last=S.save.day;if(last>=t)return;S.save.day=t;if(!last)return; // the first visit only starts the count
+  const was=xpOf(S.save);S.save.xp=was+DAILY;if(S.shown==null)S.shown=was;
+  const up=levelOf(S.save.xp).level>levelOf(was).level,pop=el('div',{className:'daily',role:'status'},el('strong',{textContent:`+${DAILY} XP`}),el('span',{textContent:up?`Daily visit. Level ${levelOf(S.save.xp).level}!`:'Daily visit'}));
+  document.body.append(pop);setTimeout(()=>pop.remove(),3600);if(up)Snd.play('level');
+}
+addEventListener('visibilitychange',()=>{if(!document.hidden&&!starting&&!cur()&&S.save.day<today())show(true)});
 function openMine(){if(!calcBox.hidden)toggle();drawMine();mine.showModal()}
 mineBtn.onclick=openMine;mine.addEventListener('click',e=>{if(e.target===mine)mine.close()});mine.addEventListener('keydown',e=>e.stopPropagation());
 function drawMine(){xpOf(S.save);const now={save:S.save,quiz:S.quiz&&S.quiz.view&&S.quiz.view.type!=='end'?S.quiz:null,book:B0()};let packed=null;const ready=packGame().then(t=>packed=t).catch(()=>{});
@@ -3051,10 +3238,10 @@ function drawMine(){xpOf(S.save);const now={save:S.save,quiz:S.quiz&&S.quiz.view
   const form=el('form',{},el('label',{htmlFor:'paste',textContent:'Paste your copied game here:'}),box,err,el('button',{type:'submit',textContent:'Check it'}));
   form.onsubmit=async e=>{e.preventDefault();err.textContent='';if(!box.value.trim()){err.textContent='Paste your game first.';box.focus();return}
     let g;try{g=await readGame(box.value)}catch(x){err.textContent=x==='old'?'This phone or browser is too old to load a copied game. Updating it should fix that.':x==='none'?'That doesn’t look like a copied game. It should start with '+TAG+'.':'Part of the text is missing. Copy all of it and paste it again.';box.focus();return}
-    const yes=el('button',{type:'button',id:'load',textContent:'Load this game',onclick:()=>{const bk=S.book;S=empty(g.save);S.quiz=g.quiz;S.book=g.book||bk;S.home=true;S.shown=null;try{show()}catch(_){S.quiz=null;show()}mine.close();Snd.play('level')}});
+    const yes=el('button',{type:'button',id:'load',textContent:'Load this game',onclick:()=>{const bk=S.book;S=empty(g.save);S.quiz=g.quiz;S.book=g.book||bk;S.home=true;S.shown=null;try{show()}catch(_){S.quiz=null;show()}overwrite();mine.close();Snd.play('level')}});
     form.hidden=true;slot.replaceChildren(el('div',{className:'box',id:'preview'},el('p',{},el('strong',{textContent:'Found: '}),about(g)+'.'),el('p',{textContent:`Loading it replaces the game on this device (${about(now)}).${g.book?'':' Your stickers stay.'}`}),el('div',{className:'row'},yes,btn('Cancel',()=>{slot.replaceChildren();form.hidden=false;box.focus()}))));yes.focus()};
-  const wipe=el('div',{className:'row'}),ask=()=>wipe.replaceChildren(btn('Reset progress',()=>{wipe.replaceChildren(el('span',{textContent:'Erase your level and XP and start over? Your stickers stay.'}),btn('Yes, erase',()=>{const bk=S.book;S=empty(freshSave());S.book=bk;show();mine.close()}),btn('Cancel',ask))}));ask();
-  mine.replaceChildren(el('div',{className:'sheet'},el('div',{className:'row top'},el('h2',{textContent:'My game'}),btn('Close',()=>mine.close())),el('p',{className:'small',textContent:'Your game saves by itself on this device. To play on another one, copy it here and load it there.'}),el('p',{className:'ask',textContent:about(now)}),copy,said,hold,el('h2',{textContent:'Load a game'}),form,slot,el('hr'),wipe))}
+  const wipe=el('div',{className:'row'}),ask=()=>wipe.replaceChildren(btn('Reset progress',()=>{wipe.replaceChildren(el('span',{textContent:'Erase your level and XP and start over? Your stickers stay.'}),btn('Yes, erase',()=>{const bk=S.book;S=empty(freshSave());S.book=bk;show();overwrite();mine.close()}),btn('Cancel',ask))}));ask();
+  mine.replaceChildren(el('div',{className:'sheet'},el('div',{className:'row top'},el('h2',{textContent:'My game'}),btn('Close',()=>mine.close())),accountBox(),el('p',{className:'small',textContent:'Your game saves by itself on this device. To play on another one, copy it here and load it there.'}),el('p',{className:'ask',textContent:about(now)}),copy,said,hold,el('h2',{textContent:'Load a game'}),form,slot,el('hr'),wipe))}
 const world=document.getElementById('world'),backS=document.getElementById('back'),frontS=document.getElementById('front');
 let painted='';
 function titleArt(ph){const L=ph?[['Business',70],['Interests',128]]:[['Business Interests',96]],W=ph?390:1280,fs=ph?58:76,t=(x,a)=>x.map(([s,y])=>`<text x="${W/2}" y="${y+(ph?44:40)}" text-anchor="middle" ${a}>${s}</text>`).join('');
@@ -3089,8 +3276,9 @@ function show(stay){
   closeTip();
   const w0=S.quiz&&S.quiz.view;if(w0&&w0.type!=='end'){if(!KINDOF[w0.place])Object.assign(w0,look());if(!PEOPLE.includes(w0.who)||(HOME[w0.place]&&HOME[w0.place]!==w0.who))w0.who=castFor(w0.place)}
   const v=cur();
+  if(!v&&!starting)daily();
   main.replaceChildren(...(!v?home():v.type==='tour'?tour(v):v.type==='end'?end():v.type==='example'?example(v):v.type==='teach'?teach(v):question(v)));
-  paint();store();act();if(v&&v.type==='end'&&!v.rung){v.rung=1;Snd.play('end');if(S.quiz.sticker)Snd.play('prize');store()}
+  paint();store();act();soon();if(v&&v.type==='end'&&!v.rung){v.rung=1;Snd.play('end');if(S.quiz.sticker)Snd.play('prize');store()}
   if(!stay)scrollTo(0,0);
   const next=document.getElementById('next'),inp=document.getElementById('answer');
   if(v&&next)next.focus({preventScroll:true});
@@ -3144,7 +3332,7 @@ addEventListener('keydown',e=>{
 });
 
 // ---------- Boot ----------
-function boot(d){S=(d&&d.save?d:null)||load()||S;upgrade(S.save);if(S.deal&&typeof S.deal==='object')DECKS=S.deal;S.tour=null;show()}
+function boot(d){S=(d&&d.save?d:null)||load()||S;upgrade(S.save);if(S.deal&&typeof S.deal==='object')DECKS=S.deal;S.tour=null;if(cloudOn){S.home=true;openStart()}show()}
 
 
 const hot=window.claude&&window.claude.hot;
